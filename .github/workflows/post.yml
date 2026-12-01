@@ -7,6 +7,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: cloud-posts
   cancel-in-progress: false
@@ -16,6 +17,17 @@ jobs:
     timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
+      - name: Line up the next job (1 Dec 2026)
+        # 1 Dec: GitHub skipped every timed start from 04:34 to 07:48, so the 05:00 posts waited for the laptop.
+        # Now each job books the next one itself: it waits in line and starts the moment this one ends.
+        # Stop it all: GitHub > Actions > Cloud posts (laptop off) > Disable workflow.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -s -o /dev/null -w "next job booked: HTTP %{http_code}\n" -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/post.yml/dispatches" \
+            -d '{"ref":"${{ github.ref_name }}"}' || true
       - name: Picture maker
         run: pip install --quiet pillow || true
       - name: Post what is due, every minute
