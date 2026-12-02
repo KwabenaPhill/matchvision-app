@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<title>Match Vision 3.69</title>
+<title>Match Vision 3.70</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -953,7 +953,7 @@ html,body{overflow-x:hidden;max-width:100%}img,video{max-width:100%}
 // (after every review, every finished match and the results). The app never sends anything back: the bot is the boss.
 // Live scores: the app asks YOUR API-Football (the same key as the laptop) itself while it is open (3.66).
 // Storage: only keys that start with "mv_app_" (never touches other apps).
-const VERSION='3.69';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '3.69' (the laptop reads this line for its "APP UPDATED" message)
+const VERSION='3.70';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '3.70' (the laptop reads this line for its "APP UPDATED" message)
 try{document.getElementById('tver').textContent='v'+VERSION;}catch(e){}
 // 3.51 (Philip, 9 Nov, #MV19/#MV31): Top Picks follow the laptop switch TOPPICKS_ALL_ON (Off = hidden in the app too)
 function tpOn(){try{const x=((typeof feed!=='undefined'&&feed&&feed.settings)||[]).find(s=>s.k==='TOPPICKS_ALL_ON');return !x||x.v!==false;}catch(e){return true;}}
@@ -1104,7 +1104,7 @@ function settleAny(text,home,away,L){const gh=+L.gh,ga=+L.ga,hh=L.hh!=null?+L.hh
    .replace(/\bbtts\s*[-:]?\s*yes\b/g,'btts').replace(/\bbtts\s*[-:]?\s*no\b|\bng\b/g,'btts_no').replace(/\b(home|away) team\b/g,'$1')
    .replace(/\bto win\b|\bwins?\b|\bvictory\b/g,' win ').replace(/\bdraw no bet\b|\bdnb\b/g,' dnb ').replace(/[|:;,]/g,' ').replace(/\s+/g,' ').trim();
   const ah=(mg,l)=>{const one=x=>{const v=mg+x;return v>0?'w':v<0?'l':'v';};if(Math.abs(((l*4)%2+2)%2-1)<1e-9){const x=one(l-.25),y=one(l+.25);return x===y?x:(x==='w'||y==='w'?'w':'l');}return one(l);};
-  const one=(q,gh,ga,hh,ha)=>{q=q.trim();const tot=gh+ga;let m;if(!q||/corner|card|booking|offside|shot|foul|throw/.test(q))return null;
+  const one=(q,gh,ga,hh,ha)=>{q=q.trim();const tot=gh+ga;let m;if(!q||/\b(corners?|cards?|bookings?|offsides?|shots?|fouls?|throw-?ins?|throws?)\b/i.test(q))return null;
     if(/\b(2nd half|second half|2h)\b/.test(q)){if(hh==null)return null;return one(q.replace(/\b(2nd half|second half|2h)\b/g,' '),gh-hh,ga-ha,null,null);}
     if(/\b(1st half|first half|half ?time|ht|1h)\b/.test(q)&&!/\bht ?\/ ?ft\b/.test(q)){if(hh==null)return null;return one(q.replace(/\b(1st half|first half|half ?time|ht|1h)\b/g,' '),hh,ha,null,null);}
     if((m=q.match(/^(?:correct score\s*)?(\d{1,2})\s*[-:]\s*(\d{1,2})$/))||(/correct score/.test(q)&&(m=q.match(/(\d{1,2})\s*[-:]\s*(\d{1,2})/))))return gh===+m[1]&&ga===+m[2]?'w':'l';
@@ -1337,7 +1337,7 @@ function legSheet(d,m){
     $('sheetBox').innerHTML=`<div class="modal-title">${esc(m.home)} vs ${esc(m.away)}</div><p class="muted" style="margin-bottom:10px"><b class="lgname">${esc(m.league||'')}</b> · ${esc(m.kickoff||'')} · Match ${m.n}</p>
     ${L&&L.st&&!['NS','NF'].includes(L.st)?`<div class="statrow"><span>Score</span><b>${L.st==='LIVE'?(L.min?L.min+"'":'Live'):L.st==='PST'?'Postponed':L.st} ${L.st==='PST'?'':`${L.gh??0}-${L.ga??0}`}</b></div>${L.hh!=null?`<div class="statrow"><span>Half time</span><b>${L.hh}-${L.ha}</b></div>`:''}${L.corners!=null?`<div class="statrow"><span>Corners</span><b>${L.corners}</b></div>`:''}${L.cards!=null?`<div class="statrow"><span>Cards</span><b>${L.cards}</b></div>`:''}<div class="statrow"><span>From</span><b>${L.src==='phone-af'?'Your API (this phone)':esc(L.src||'The laptop')} · ${fmtT(new Date(L.at||Date.now()))}</b></div>`:`<p class="muted">${L&&L.st==='NF'?'No scoreboard has this match. Mark the picks yourself below.':'Not started yet. The score comes in by itself.'}</p>`}
     ${m.score?`<div class="statrow"><span>Correct score</span><b>${esc(m.score)}</b></div>`:''}
-    ${(m.picks||[]).slice(0,3).map((p,i)=>{const s=pickState(p,i,m,d,L);const mk=markOf(d,m,i);return `<div class="mkrow"><div class="mkt"><span class="pnum">${i+1}</span><span><b>${esc(p.text)}</b><small>${s==='w'?'<em class="okc">✔ Won</em>':s==='l'?'<em class="noc">✘ Lost</em>':s==='up'?'↑ Winning now':s==='dn'?'↓ Losing now':/corner|card/i.test(p.text)?'Waiting for the match numbers':'Waiting'}${mk?' · set by you':p.mine?' · set by you (laptop)':s?' · automatic':''}</small></span></div>
+    ${(m.picks||[]).slice(0,3).map((p,i)=>{const s=pickState(p,i,m,d,L);const mk=markOf(d,m,i);return `<div class="mkrow"><div class="mkt"><span class="pnum">${i+1}</span><span><b>${esc(p.text)}</b><small>${s==='w'?'<em class="okc">✔ Won</em>':s==='l'?'<em class="noc">✘ Lost</em>':s==='up'?'↑ Winning now':s==='dn'?'↓ Losing now':/\b(corners?|cards?)\b/i.test(p.text)?'Waiting for the match numbers':'Waiting'}${mk?' · set by you':p.mine?' · set by you (laptop)':s?' · automatic':''}</small></span></div>
       <div class="btn-row"><button class="res-btn w ${mk==='w'?'on':''}" data-mk="w" data-i="${i}">Won</button><button class="res-btn l ${mk==='l'?'on':''}" data-mk="l" data-i="${i}">Lost</button><button class="res-btn ${!mk?'on':''}" data-mk="auto" data-i="${i}">Auto</button></div></div>`;}).join('')}
     ${unsent?`<button class="btn-save w100" data-a="send" style="margin-top:6px">Send my marks to the laptop (results and posts)</button>`:''}
     <div class="btn-row"><button class="btn-half" data-a="web">Live score ↗</button><button class="btn-half" data-a="no">Close</button></div>`;};
