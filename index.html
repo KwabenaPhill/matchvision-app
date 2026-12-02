@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<title>Match Vision 3.71</title>
+<title>Match Vision 3.72</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -663,6 +663,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .kick.live{border-color:var(--accLine);color:var(--acc)}
 .mtag{font-size:9.5px;font-weight:800;letter-spacing:.8px;padding:2px 7px;border-radius:99px;background:var(--accSoft);color:var(--acc);border:1px solid var(--accLine);margin-right:6px;vertical-align:1px}
 .mtag.gold{background:var(--goldSoft);color:var(--gold);border-color:var(--goldLine)}
+.t10f{margin:8px 2px 2px;padding:8px 10px;border-radius:12px;background:var(--goldSoft);border:1px solid var(--goldLine);color:var(--gold);font-size:11px;font-weight:900;letter-spacing:.8px;text-align:center}
+.cpill{font-size:9.5px;font-weight:900;letter-spacing:.3px;padding:2px 7px;border-radius:99px;background:var(--accSoft);color:var(--acc);border:1px solid var(--accLine);margin-left:6px;vertical-align:1px;white-space:nowrap;flex:0 0 auto}
+.bkr.one .t b{display:flex;align-items:center;min-width:0}
+.bkr.one .t b .pkn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .game .tm .leg{margin:0;font-size:18px;display:block;text-align:center}
 .game .tm .leg.wait{color:#555}.game .tm .leg.up{color:#30D158;opacity:.75}.game .tm .leg.dn{color:#FF453A;opacity:.75}
 .game .od{font-size:12.5px;color:var(--mute);font-weight:600;flex:none;text-align:right;font-variant-numeric:tabular-nums}
@@ -954,7 +958,7 @@ html,body{overflow-x:hidden;max-width:100%}img,video{max-width:100%}
 // (after every review, every finished match and the results). The app never sends anything back: the bot is the boss.
 // Live scores: the app asks YOUR API-Football (the same key as the laptop) itself while it is open (3.66).
 // Storage: only keys that start with "mv_app_" (never touches other apps).
-const VERSION='3.71';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '3.71' (the laptop reads this line for its "APP UPDATED" message)
+const VERSION='3.72';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '3.72' (the laptop reads this line for its "APP UPDATED" message)
 try{document.getElementById('tver').textContent='v'+VERSION;}catch(e){}
 // 3.51 (Philip, 9 Nov, #MV19/#MV31): Top Picks follow the laptop switch TOPPICKS_ALL_ON (Off = hidden in the app too)
 function tpOn(){try{const x=((typeof feed!=='undefined'&&feed&&feed.settings)||[]).find(s=>s.k==='TOPPICKS_ALL_ON');return !x||x.v!==false;}catch(e){return true;}}
@@ -983,9 +987,10 @@ const jget=(k,d)=>{try{const v=JSON.parse(store.get(k)||'null');return v==null?d
 const DEF={live:true,every:1,fast:true,bot:'MatchVision707Bot',channel:'https://t.me/matchvision707',youtube:'https://www.youtube.com/@MatchVision707',url:'feed.json',
   apps:{wa:true,x:true,ig:true,tt:true,th:true,fb:true,yt:true,tg:false},
   bold:true,boldTitle:true,boldBrand:false,boldLeague:false,capWords:true,boldWatch:true,uniBold:true,tags:true,igTags:5,hand:true,tgBold:'letters',tagsOff:{tg:true},
-  showOdds:true,showChance:false,showPred:true,showFin:true,sort:'video',pickOrder:'video',homeView:'posts',groups:{morning:true,video:true,swipe:true,shorts:true,results:true},
+  showOdds:true,showChance:true,showPred:true,showFin:true,sort:'video',pickOrder:'video',homeView:'posts',groups:{morning:true,video:true,swipe:true,shorts:true,results:true},
   vidCards:true,recRange:'week',premMembers:true};
 let SET=Object.assign({},DEF,jget(K.set,{}));if(!SET.v360){SET.v360=1;SET.every=1;try{localStorage.setItem(K.set,JSON.stringify(SET));}catch(e){}}   /* 3.60 (Philip 15 Nov): live check every minute = the default, set now */
+if(!SET.v372){SET.v372=1;SET.showChance=true;try{localStorage.setItem(K.set,JSON.stringify(SET));}catch(e){}}   /* 3.72 (Philip 2 Dec): our confidence shows on every pick */
 if(!SET.v332){SET.v332=1;SET.apps=Object.assign({fb:true},SET.apps||{});}   // 3.32: Facebook Page button
 if(!SET.v323){SET.v323=1;SET.sort='video';SET.pickOrder='video';}if(!SET.v37){SET.v37=1;SET.showFin=false;}if(!SET.v3110){SET.v3110=1;SET.boldBrand=false;}if(!SET.v328){SET.v328=1;SET.capWords=true;}if(!SET.v36){SET.v36=1;SET.boldLeague=false;SET.tgBold=SET.tgBold||'letters';SET.tagsOff=Object.assign({tg:true},SET.tagsOff||{});}SET.apps=Object.assign({},DEF.apps,SET.apps||{});SET.groups=Object.assign({},DEF.groups,SET.groups||{});
 const saveSet=()=>store.set(K.set,JSON.stringify(SET));
@@ -1312,7 +1317,7 @@ function matchCard(m,d){const L=liveOf(m,d),live=L&&['LIVE','HT'].includes(L.st)
   const sc=L&&L.gh!=null?`<div class="mscore ${live?'live':''}">${L.gh}-${L.ga}${SET.showPred&&m.score?`<small>Predicted ${esc(m.score)}</small>`:''}</div>`:(SET.showPred&&m.score?`<div class="mscore pred">${esc(m.score)}<small>Correct score</small></div>`:'');
   const ord=(m.picks||[]).slice(0,3).map((p,i)=>({p,i,s:pickState(p,i,m,d,L)}));const lostN=ord.filter(x=>x.s==='l').length;if(lostN&&SET.pickOrder==='won')ord.sort((a,b)=>(a.s==='l')-(b.s==='l')||a.i-b.i);
   const picks=ord.map(({p,i,s},j)=>{const isP=pr.some(x=>x.n===m.n&&x.text===p.text);
-    return `<div class="game pkrow ${s==='l'?'pklost':''}"><span class="pnum ${i===0?'first':''}">${i+1}</span><div class="gm"><b class="oneline">${i===0?'<span class="mtag">SAFEST</span>':''}${isP?'<span class="mtag gold">👑</span>':''}${esc(shortPk(p.text,m))}</b><small>${esc(i===0?(KIND[(p.rule||{}).t]||'Prediction'):marketOf(p,i))}${SET.showChance&&p.chance?` · ${Math.round(p.chance*100)}% chance`:''}</small></div>${SET.showOdds&&p.odds?`<span class="od">${Number(p.odds).toFixed(2)}</span>`:''}<div class="tm" style="width:auto">${(!s&&L&&['FT','NF'].includes(L.st))?quickMark(d,m,i):legMark(s)}</div></div>`;}).join('');
+    return `<div class="game pkrow ${s==='l'?'pklost':''}"><span class="pnum ${i===0?'first':''}">${i+1}</span><div class="gm"><b class="oneline">${i===0?'<span class="mtag">SAFEST</span>':''}${isP?'<span class="mtag gold">👑</span>':''}${esc(shortPk(p.text,m))}${cPill(p.chance)}</b><small>${esc(i===0?(KIND[(p.rule||{}).t]||'Prediction'):marketOf(p,i))}</small></div>${SET.showOdds&&p.odds?`<span class="od">${Number(p.odds).toFixed(2)}</span>`:''}<div class="tm" style="width:auto">${(!s&&L&&['FT','NF'].includes(L.st))?quickMark(d,m,i):legMark(s)}</div></div>`;}).join('');
   const ht=L&&L.hh!=null&&L.st!=='NS'?` · HT ${L.hh}-${L.ha}`:'';
   return `<div class="card slipc" data-m="${m.n}" data-dk="${d.date}" style="padding:14px"><div class="sliphd" style="margin-bottom:8px"><div class="sn"><b class="lgname">${esc(m.league||'')}</b><span>Match ${m.n} · ${esc(m.kickoff||'')}${m.date&&m.date!==d.date?' · '+shortDate(m.date):''}${ht}</span></div><div style="flex:none;margin-left:auto">${statePill(L,m)}</div></div>
     <div class="mrow2"><button class="minicard" data-big="${m.n}" data-dk="${d.date}" aria-label="The match card">${mvCard(m,d,(d.matches||[]).length,true)}</button><div class="mright"><div class="tms one"><b>${esc(shortTeam(m.home))} <i class="vsx">vs</i> ${esc(shortTeam(m.away))}</b></div><div class="mrow scoreonly">${sc}</div></div></div><div class="glist" style="margin-top:10px">${picks}</div></div>`;}
@@ -1329,9 +1334,9 @@ function matchesView(d){if(!d)return `<div class="card"><p class="empty">No Matc
   const allFin=ns=>SET.showFin!==true&&ns.length>0&&ns.every(m=>m&&mState(m,d)==='fin');   // 3.43: a slip whose games are all over moves to Results
   const fm=n=>(d.matches||[]).find(x=>x.n===n);
   const pDone=ptd&&allFin((ptd.picks||[]).map(g=>findM(d,g))),tDone=allFin((d.top_picks||[]).map(g=>fm(g.n))),bDone=d.banker&&allFin((d.banker.games||[]).map(g=>fm(g.n)));
-  const pinP=(ptd&&!pDone?premLive(ptd):'')+(tDone?'':topPin(d))+(d.banker&&(d.banker.games||[]).length&&SET.bankPin!==false&&!bDone?`<div class="sechd" style="margin:0 0 8px"><span class="sect" style="margin:0">🏦 2 odds banker · pinned</span></div>`+bankerBlock(d,bst)+`<button class="btn-half w100" data-card="banker" data-dk="${d.date}" style="margin:-6px 0 14px">↗ Share the banker picture</button>`:'');
-  if(matchFilter==='vip')return banner+chips+(ptd?premLive(ptd):`<div class="card"><p class="empty">${prem?'No Vision Premium slip for this day.':'Vision Premium is locked: open the Premium tab and type your PIN.'}</p></div>`);
-  const finP=matchFilter==='fin'&&SET.finSlips!==false?((ptd&&pDone?premBlock(ptd,true):'')+(tDone?topPin(d,true):'')+(bDone?`<div class="sechd" style="margin:0 0 8px"><span class="sect" style="margin:0">🏦 2 odds banker · finished</span></div>`+bankerBlock(d,bst):'')):'';   // 3.71 (Philip 2 Dec #8)
+  const pinP=(ptd?top10Block(ptd,false):'')+(ptd&&!pDone?premLive(ptd):'')+(tDone?'':topPin(d))+(d.banker&&(d.banker.games||[]).length&&SET.bankPin!==false&&!bDone?`<div class="sechd" style="margin:0 0 8px"><span class="sect" style="margin:0">🏦 2 odds banker · pinned</span></div>`+bankerBlock(d,bst)+`<button class="btn-half w100" data-card="banker" data-dk="${d.date}" style="margin:-6px 0 14px">↗ Share the banker picture</button>`:'');
+  if(matchFilter==='vip')return banner+chips+(ptd?top10Block(ptd,false)+premLive(ptd):`<div class="card"><p class="empty">${prem?'No Vision Premium slip for this day.':'Vision Premium is locked: open the Premium tab and type your PIN.'}</p></div>`);
+  const finP=matchFilter==='fin'&&SET.finSlips!==false?((ptd?top10Block(ptd,true):'')+(ptd&&pDone?premBlock(ptd,true):'')+(tDone?topPin(d,true):'')+(bDone?`<div class="sechd" style="margin:0 0 8px"><span class="sect" style="margin:0">🏦 2 odds banker · finished</span></div>`+bankerBlock(d,bst):'')):'';   // 3.71 (Philip 2 Dec #8)
   return banner+chips+finP+pinP+(list.length?list.map(m=>matchCard(m,d)).join(''):`<div class="card"><p class="empty">${matchFilter==='all'&&ms.length?'Every game is over: see Results.':'No matches here.'}</p></div>`)+`<button class="btn-half w100" data-act="copypicks" style="margin-top:2px">📋 Copy the picks</button>`;}
 function legSheet(d,m){
   // 3.3: like Sure Stake - tap Won or Lost on any pick; your tap always wins. "Send to the laptop" puts it in the results and posts.
@@ -1377,9 +1382,13 @@ function premDone(td){const dd=dayOf(td.date);return (td.picks||[]).length>0&&(t
 function premBlock(td,done){return `<div class="sechd" style="margin:0 0 8px"><span class="sect goldc" style="margin:0">👑 Vision Premium slip · ${done?'finished':'pinned'}</span></div><div class="pst-${esc(SET.premStyle||'gold')}">${premPicture(td)}</div>`+(done&&(td.picks||[]).some(g=>premWon(g,dayOf(td.date))===true)?`<button class="btn-save w100" data-card="premwon" data-dk="${td.date}" style="margin:0 0 14px">✅ Share the Premium WINS</button>`:'<div style="height:12px"></div>');}
 // 3.37 (Philip, 7 Nov): Vision Premium, Top picks and Banker pinned at the top of Matches, each followed LIVE (score, minute, tick)
 const shortPk=(t,m)=>{t=String(t||'');if(m){for(const k of ['home','away'])if(m[k]&&shortTeam(m[k])!==m[k])t=t.split(m[k]).join(shortTeam(m[k]));}return t;};
-function pinRow(d,m,text,odds,s,sg){const gr=sg&&(s==='l'||s==='v');   // 3.57 (Philip, 14 Nov): sg = Singles card: lost grey, postponed last
+// 3.72 (Philip 2 Dec): OUR CONFIDENCE on every pick, the same % as the video card and the posts (feed: pick p / chance)
+const cPct=p=>{p=Number(p);if(!(p>0))return null;const v=Math.round(p<=1?p*100:p);return v>0&&v<=100?v:null;};
+const cPill=p=>{const v=cPct(p);return (v&&SET.showChance!==false)?`<span class="cpill">${v}%</span>`:'';};
+const cfOf=(d,m,text)=>{const p=(((m||{}).picks)||[]).find(x=>x&&x.text===text);return p?p.chance:null;};
+function pinRow(d,m,text,odds,s,sg,cf){const gr=sg&&(s==='l'||s==='v');   // 3.57 (Philip, 14 Nov): sg = Singles card: lost grey, postponed last
   const L=m&&m.n?liveOf(m,d):null;   // 3.40 (Philip): every row = 2 short lines, no wasted space
-  return `<div class="bkr one${gr?' pklost':''}"${m&&m.n?` data-pin="${m.n}" data-dk="${d.date}"`:''}>${pinCrests(m)}<span class="t"><b>${esc(shortPk(text,m))}</b><small class="rowl"><span class="tmn">${esc(shortTeam((m&&m.home)||''))}</span>${L&&L.gh!=null?`<b class="sc ${mState(m,d)==='live'?'lv':''}">${L.gh}-${L.ga}</b>`:'<i class="vsx">vs</i>'}<span class="tmn">${esc(shortTeam((m&&m.away)||''))}</span>${m&&m.n?statePill(L,m):''}</small></span>${sg&&s==='v'?'<span class="o" style="font-size:11px;color:#8C8C94">POSTPONED</span>':odds?`<span class="o"${gr?' style="color:#8C8C94"':''}>${Number(odds).toFixed(2)}</span>`:''}${sg&&s==='l'?'<span class="leg" style="color:#8C8C94">✕</span>':sg&&s==='v'?'<span class="leg" style="color:#8C8C94">⏸</span>':legMark(s)}</div>`;}
+  return `<div class="bkr one${gr?' pklost':''}"${m&&m.n?` data-pin="${m.n}" data-dk="${d.date}"`:''}>${pinCrests(m)}<span class="t"><b><span class="pkn">${esc(shortPk(text,m))}</span>${cPill(cf!=null?cf:cfOf(d,m,text))}</b><small class="rowl"><span class="tmn">${esc(shortTeam((m&&m.home)||''))}</span>${L&&L.gh!=null?`<b class="sc ${mState(m,d)==='live'?'lv':''}">${L.gh}-${L.ga}</b>`:'<i class="vsx">vs</i>'}<span class="tmn">${esc(shortTeam((m&&m.away)||''))}</span>${m&&m.n?statePill(L,m):''}</small></span>${sg&&s==='v'?'<span class="o" style="font-size:11px;color:#8C8C94">POSTPONED</span>':odds?`<span class="o"${gr?' style="color:#8C8C94"':''}>${Number(odds).toFixed(2)}</span>`:''}${sg&&s==='l'?'<span class="leg" style="color:#8C8C94">✕</span>':sg&&s==='v'?'<span class="leg" style="color:#8C8C94">⏸</span>':legMark(s)}</div>`;}
 const pinCrests=m=>m&&m.home?`<span class="pcr">${crestHTML(m.hc,m.home)}${crestHTML(m.ac,m.away)}</span>`:'';   // 3.38: team badges, like the posts
 // 3.46 (Philip, 9 Nov): PROFIT AND LOSS, 1 unit on every pick as a single at its own odds: won = odds - 1, lost = -1,
 // no odds = not counted. Correct scores are never counted. Total = all picks + banker + Vision Premium.
@@ -1398,15 +1407,24 @@ function topPin(d,fin){const tp=(d.top_picks||[]);if(!tp.length||SET.topPin===fa
   /* 3.57 (Philip, 14 Nov): like the results picture: won at the top, then the rest, then lost (grey), postponed last and not counted */
   const it=tp.map((g,i)=>{const m=(d.matches||[]).find(x=>x.n===g.n);if(g.odds)tot*=g.odds;const s=pickStateOf(d,m,g.text);const L=m&&m.n?liveOf(m,d):null;const v=s!=='w'&&s!=='l'&&!!L&&['PST','CANC'].includes(L.st);if(s==='w')w++;if(s==='l')l++;if(v)nv++;return {g,m,s,v,i};});
   const rk=x=>x.v?3:x.s==='w'?0:x.s==='l'?2:1;if(SET.singlesOrder!==false)it.sort((a,b)=>rk(a)-rk(b)||a.i-b.i);
-  const rows=it.map(x=>pinRow(d,x.m,x.g.text,x.g.odds,x.v?'v':x.s,true)).join('');const np=tp.length-nv;
+  const rows=it.map(x=>pinRow(d,x.m,x.g.text,x.g.odds,x.v?'v':x.s,true,x.g.p)).join('');const np=tp.length-nv;
   const st=np&&w===np?'w':null;
-  return `<div class="sechd" style="margin:0 0 8px"><span class="sect" style="margin:0">⭐ Singles of the day · ${fin?'finished':'pinned'}</span></div><div class="bkcard ${st==='w'?'won':st==='l'?'lost':''}"><div class="bkh col"><b style="white-space:nowrap">SINGLES OF THE DAY</b><span class="pill ${st==='w'?'won':'wait'}">${w}/${np} WON</span></div>${rows}</div><button class="btn-half w100" data-card="picks" data-dk="${d.date}" style="margin:-6px 0 14px">↗ Share the singles picture</button>`;}
+  const one=d.one_single===true&&tp.length===1;   // 3.72 (Philip 2 Dec): ONE single = THE SINGLE OF THE DAY; 5 singles stay as before
+  return `<div class="sechd" style="margin:0 0 8px"><span class="sect" style="margin:0">⭐ ${one?'Single':'Singles'} of the day · ${fin?'finished':'pinned'}</span></div><div class="bkcard ${st==='w'?'won':st==='l'?'lost':''}"><div class="bkh col"><b style="white-space:nowrap">${one?'SINGLE OF THE DAY':'SINGLES OF THE DAY'}</b><span class="pill ${st==='w'?'won':'wait'}">${w}/${np} WON</span></div>${rows}${one?'<div class="t10f">PLAY IT ON ITS OWN</div>':''}</div><button class="btn-half w100" data-card="picks" data-dk="${d.date}" style="margin:-6px 0 14px">↗ Share the ${one?'single':'singles'} picture</button>`;}
+// 3.72 (Philip 2 Dec): THE VISION PREMIUM TOP 10 MOST CONFIDENT. It comes inside the Premium lock, so without the
+// PIN there is nothing to see, exactly like the VIP picks. After the games every pick has its tick or cross.
+function top10Block(td,done){const rows=(td&&td.top10)||[];if(!rows.length||SET.top10Pin===false)return '';
+  const d=dayOf(td.date);let w=0,n=0;
+  const body=rows.map(g=>{const m=d?findM(d,g):null;const s=g.won===true?'w':g.won===false?'l':(d?premState(g,d):null);
+    if(g.won!=null){n++;if(g.won===true)w++;}return pinRow(d,m,g.text,g.odds,s,false,g.p);}).join('');
+  const all=n>0&&w===n;const av=(()=>{const v=rows.map(g=>cPct(g.p)).filter(Boolean);return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):null;})();
+  return `<div class="sechd" style="margin:0 0 8px"><span class="sect goldc" style="margin:0">👑 Top 10 most confident · ${done?'finished':'pinned'}</span></div><div class="bkcard ${all&&n===rows.length?'won':''}"><div class="bkh col"><b style="white-space:nowrap">👑 TOP 10 MOST CONFIDENT</b><span class="pill ${all&&n===rows.length?'won':'wait'}">${n?`${w}/${n} WON`:`${rows.length} PICKS`}</span></div>${body}${av?`<div class="t10f">AVERAGE CONFIDENCE ${av}%</div>`:''}</div><div style="height:12px"></div>`;}
 function premLive(td){const d=dayOf(td.date);if(!d)return '';let w=0;
   const rows=(td.picks||[]).map(g=>{const m=findM(d,g);const s=premState(g,d);if(s==='w')w++;return pinRow(d,m,g.text,g.odds,s);}).join('');
   return `<div class="sechd" style="margin:0 0 8px"><span class="sect goldc" style="margin:0">👑 Vision Premium · pinned</span></div><div class="bkcard"><div class="bkh col"><b style="white-space:nowrap">👑 VISION PREMIUM ${((td.picks||[]).reduce((a,g)=>a*(g.odds||1),1)).toFixed(2)}</b><span class="pill wait">${w}/${(td.picks||[]).length} WON</span></div>${rows}</div>`;}
 function winTicket(m,d){return `<button class="btn-save w100" data-winshare2="${m.n}" data-dk="${d.date}" style="margin:-4px 0 14px">↗ Share this win (picture + text)</button>`;}
 function bankerBlock(d,st){const bk=d.banker;const rows=bk.games.map(g=>{const m=(d.matches||[]).find(x=>x.n===g.n)||{};const i=(m.picks||[]).findIndex(p=>p.text===(g.pick&&g.pick.text));const s=i<0?null:pickState(m.picks[i],i,m,d,liveOf(m,d));const L=m.n?liveOf(m,d):null;
-    return `<div class="bkr one"${m.n?` data-pin="${m.n}" data-dk="${d.date}"`:''}>${pinCrests(m)}<span class="t"><b>${esc(shortPk((g.pick||{}).text||'',m))}</b><small class="rowl"><span class="tmn">${esc(shortTeam(m.home||''))}</span>${L&&L.gh!=null?`<b class="sc ${mState(m,d)==='live'?'lv':''}">${L.gh}-${L.ga}</b>`:'<i class="vsx">vs</i>'}<span class="tmn">${esc(shortTeam(m.away||''))}</span>${m.n?statePill(L,m):''}</small></span>${g.odds?`<span class="o">${Number(g.odds).toFixed(2)}</span>`:''}${(!s&&i>=0&&L&&['FT','NF'].includes(L.st))?quickMark(d,m,i):legMark(s)}</div>`;}).join('');
+    return `<div class="bkr one"${m.n?` data-pin="${m.n}" data-dk="${d.date}"`:''}>${pinCrests(m)}<span class="t"><b><span class="pkn">${esc(shortPk((g.pick||{}).text||'',m))}</span>${cPill((g.pick||{}).p!=null?(g.pick||{}).p:cfOf(d,m,(g.pick||{}).text))}</b><small class="rowl"><span class="tmn">${esc(shortTeam(m.home||''))}</span>${L&&L.gh!=null?`<b class="sc ${mState(m,d)==='live'?'lv':''}">${L.gh}-${L.ga}</b>`:'<i class="vsx">vs</i>'}<span class="tmn">${esc(shortTeam(m.away||''))}</span>${m.n?statePill(L,m):''}</small></span>${g.odds?`<span class="o">${Number(g.odds).toFixed(2)}</span>`:''}${(!s&&i>=0&&L&&['FT','NF'].includes(L.st))?quickMark(d,m,i):legMark(s)}</div>`;}).join('');
   return `<div class="bkcard ${st==='w'?'won':st==='l'?'lost':''}"><div class="bkh"><b>${Number(bk.total||0).toFixed(2)} ODDS BANKER</b><span class="pill ${st==='w'?'won':'wait'}">${st==='w'?'✔ WON':st==='l'?'✘ LOST':'WAITING'}</span></div>${rows}${st==='w'?`<button class="btn-save w100" data-card="bankerwon" data-dk="${d.date}" style="margin-top:10px">↗ Share the banker WIN</button>`:''}</div>`;}
 async function shareWin(d,n,p){const m=(d.matches||[]).find(x=>String(x.n)===String(n));if(!m||!m.win)return;toast('Getting the picture…',1400);const f=await fileOf(m.win.img,`win-${d.date}-${n}`);await shareTo(p==='wa'?'wa':'ig',winFmt(m.win.text||'',p==='wa'?'wa':'tg'),f?[f]:[]);}
 
@@ -1759,7 +1777,7 @@ function folderRows(f){const appsOn=APPS.filter(p=>SET.apps[p]);const upd=feed&&
     srow('templates','Texts and captions (laptop)','Titles, captions, channel posts, Vision Premium',feed&&feed.templates?Object.keys(feed.templates).length+' parts':'',gi('textbold'));
   if(f==='matches')return srow('livepage','Live scores',`Your API ${SET.live?'on':'off'} · every ${SET.every} min${SET.fast!==false?' · 30 s while a game is live':''}`,'',gi('ball'))+
     srow('showPred','Show the correct score','',SET.showPred,gi('scoreboard'))+srow('showOdds','Show odds','',SET.showOdds,gi('ticket'))+
-    srow('showChance','Show the chance (%)','From the builder',SET.showChance,gi('pie'))+srow('shortNames','Short team names','So everything fits',SET.shortNames,gi('badge'))+
+    srow('showChance','Show our confidence (%)','On every pick, like the video card',SET.showChance!==false,gi('pie'))+srow('shortNames','Short team names','So everything fits',SET.shortNames,gi('badge'))+
     srow('showFin','Show finished matches','Off = finished games and slips move to Results',SET.showFin,gi('flag'))+srow('sort','Order of matches',SET.sort==='video'?'Like the video':SET.sort==='league'?'By league':'By kick-off time','',gi('sort'))+srow('pickOrder','Order of picks',SET.pickOrder==='won'?'Won first':'Like the video (1, 2, 3)','',gi('sort'))+
     srow('winstyle','Win ticket style',{lime:'1 Lime',gold:'2 Gold',green:'3 Green',blue:'4 Blue',white:'5 White'}[SET.winStyle||'lime']+(SET.winShape==='wide'?' · wide':' · my old card'),'',gi('ticket'))+
     srow('wintext','Win ticket text','First mark, last line, BIG WIN line, extra line, brand','',gi('textbold'))+
