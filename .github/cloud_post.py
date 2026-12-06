@@ -80,6 +80,12 @@ def post(item):
     return tg('sendMessage', {'chat_id': chat, 'text': text[:4000], 'disable_web_page_preview': 'true', **extra})
 
 
+def _ids(r):
+    """4.51.0 (N2): the message ids Telegram gave a post, so the laptop's results can reply to it."""
+    rs = r if isinstance(r, list) else [r]
+    return [x['message_id'] for x in rs if isinstance(x, dict) and isinstance(x.get('message_id'), int)]
+
+
 def unlock(enc):
     """3.25: the Vision Premium post is locked in the public file with the bot key; only this job can open it."""
     import base64
@@ -226,12 +232,13 @@ def main():
                 continue                               # 3.25: 10 minutes after the last post on this channel
             try:
                 if it.get('enc'):                      # 3.25: Vision Premium (locked)
-                    post_locked(it, day)
+                    r = post_locked(it, day)
                 else:
                     if it.get('id') in ('games', 'video'):
                         sticker(day, it['id'], it.get('chat'))
-                    post(it)
+                    r = post(it)
                     gap_mark(day, it.get('chat'), now)
+                it['msg_ids'] = _ids(r)                # 4.51.0 N2: results reply to this post
                 it.pop('enc', None)                    # opened and posted: the locked words leave the file
                 it['posted'] = 'cloud'
                 it['posted_at'] = now.isoformat(timespec='minutes')
@@ -258,6 +265,10 @@ def main():
                     if gap_wait(day, chat_w, now):         # 3.25: the gap: the next round posts it
                         raise RuntimeError('waiting for the gap between posts')
                     sticker(day, 'results', chat_w)
+                    _g = next((x for x in day.get('posts') or [] if x.get('id') == 'games' and x.get('msg_ids')), None)
+                    if _g and day.get('reply_results', True) and 'reply_to_message_id' not in params:
+                        params = dict(params, reply_to_message_id=_g['msg_ids'][0],   # 4.51.0 N2: a reply to the
+                                      allow_sending_without_reply='true')              # day's games post
                     r = tg(method, params, files)
                     gap_mark(day, chat_w, now)
                     return r
