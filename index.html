@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<title>Match Vision 3.86</title>
+<title>Match Vision 3.87</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -721,6 +721,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .mvc .pk .ck.w{background:#30D158;color:#000}.mvc .pk .ck.l{background:#FF453A;color:#fff}.mvc .pk .ck.wait{background:rgba(255,255,255,.12);color:#999}
 .mvc .pk .ck.up{background:rgba(48,209,88,.35);color:#fff}.mvc .pk .ck.dn{background:rgba(255,69,58,.35);color:#fff}
 .mvc .pk .po{font-size:11px;font-weight:700;color:#C9C9C9;flex:none}
+.mvc .pk .mk{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center;flex:none}
+.mvc .pk .mk svg{width:15px;height:15px}.mvc .pk .mk.em{font-size:12px;line-height:1}
 .vthumb{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block;border:1px solid var(--line);margin-bottom:10px;background:#0A0B0A}
 .vthumb.sh{aspect-ratio:9/16;width:46%;margin:0 auto 10px}
 .shrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -959,7 +961,7 @@ html,body{overflow-x:hidden;max-width:100%}img,video{max-width:100%}
 // (after every review, every finished match and the results). The app never sends anything back: the bot is the boss.
 // Live scores: the app asks YOUR API-Football (the same key as the laptop) itself while it is open (3.66).
 // Storage: only keys that start with "mv_app_" (never touches other apps).
-const VERSION='3.86';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '3.86' (the laptop reads this line for its "APP UPDATED" message)
+const VERSION='3.87';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '3.87' (the laptop reads this line for its "APP UPDATED" message)
 try{document.getElementById('tver').textContent='v'+VERSION;}catch(e){}
 // 3.51 (Philip, 9 Nov, #MV19/#MV31): Top Picks follow the laptop switch TOPPICKS_ALL_ON (Off = hidden in the app too)
 function tpOn(){try{const x=((typeof feed!=='undefined'&&feed&&feed.settings)||[]).find(s=>s.k==='TOPPICKS_ALL_ON');return !x||x.v!==false;}catch(e){return true;}}
@@ -1009,13 +1011,16 @@ let feed=null,source='',prem=null,premErr='',lastLoad=0;
 function fetchT(url,opt,ms){const c=new AbortController();const tm=setTimeout(()=>c.abort(),ms||20000);return fetch(url,Object.assign({},opt||{},{signal:c.signal})).finally(()=>clearTimeout(tm));}
 let feedBusy=0,feedOkAt=0,afOkAt=0;
 async function loadFeed(quiet){
-  if(feedBusy&&Date.now()-feedBusy<60000){if(!quiet)toast('Still loading, one moment…');return;}feedBusy=Date.now();
+  if(feedBusy&&Date.now()-feedBusy<60000){if(!quiet)toast('Still loading, one moment…');return;}feedBusy=Date.now();let same=false;
   try{const u=SET.url||'feed.json';const r=await fetchT(u+(u.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'},45000);if(!r.ok)throw new Error(r.status);
     const j=await r.json();if(!j||j.app!=='Match Vision')throw new Error('not a Match Vision feed');
-    feed=j;source='online';lastLoad=Date.now();feedOkAt=Date.now();store.set(K.feed,JSON.stringify(j));await unlockPremium(true);if(!quiet)toast('Updated ✓');warmPics();}
+    // 3.87 (#240): the same feed as the one on screen (checked every 2 minutes) = nothing saved again and nothing redrawn,
+    // so a tap never waits for a 1.4 MB save and a full redraw that change nothing
+    same=!!(feed&&source==='online'&&j.updated&&feed.updated===j.updated);
+    if(!same){feed=j;source='online';store.set(K.feed,JSON.stringify(j));await unlockPremium(true);}lastLoad=Date.now();feedOkAt=Date.now();if(!quiet)toast('Updated ✓');if(!same)warmPics();}
   catch(e){if(!feed){const s=store.get(K.feed);if(s){try{feed=JSON.parse(s);source='saved';await unlockPremium(true);}catch(_){}}}if(!quiet)toast(feed?'Slow network: showing the last saved picks, trying again':'No picks yet');}
   finally{feedBusy=0;}
-  refresh();}
+  if(!same||!quiet)refresh();}
 /* 3.80 (Philip 10 Dec 13:53, #193 "save everything on my phone"): every team logo in the feed and the pictures of
    yesterday, today and tomorrow are saved on the phone in the background (sw.js keeps them), so they show at once. */
 let warmBusy=false,warmDone='',saving=0;   /* 3.82 (#202): saving>0 = a Save is running, the background picture saving waits */
@@ -1201,9 +1206,16 @@ function openSub(title,render,nested=false){nested=nested||$('sub').classList.co
 function rerenderSub(){if(subRender)subRender();}
 $('subBack').onclick=()=>popLayer();
 let sheetClose=null;
-function openSheet(html,onClick,onClose){const box=$('sheetBox');box.innerHTML=html;box.onclick=onClick||null;$('sheet').classList.add('open');sheetClose=onClose||null;
-  pushLayer(()=>{$('sheet').classList.remove('open');box.innerHTML='';const f=sheetClose;sheetClose=null;if(f)f();if(!subRender)refresh(true);else rerenderSub();});}
-function closeSheet(){popLayer();}
+// 3.87 (#240, Philip 12 Dec 05:16 "If I click on a thing ... and I click on the close, it can take like three, even 5
+// seconds"): the cause = every close waited for the browser's history round trip, then rebuilt the WHOLE page (40 match
+// cards) even when nothing had changed. Now the sheet goes away at once, and the page is rebuilt only if something was
+// saved while the sheet was open (after the sheet is gone, so the tap never waits for it).
+let mvDirty=0;try{const _si=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){mvDirty++;return _si.call(this,k,v);};}catch(e){}
+let sheetSig=0;
+function openSheet(html,onClick,onClose){const box=$('sheetBox');box.innerHTML=html;box.onclick=onClick||null;$('sheet').classList.add('open');sheetClose=onClose||null;sheetSig=mvDirty;
+  pushLayer(()=>{$('sheet').classList.remove('open');const f=sheetClose;sheetClose=null;if(f)f();const changed=mvDirty!==sheetSig;
+    setTimeout(()=>{if(!$('sheet').classList.contains('open'))box.innerHTML='';if(!changed)return;if(!subRender)refresh(true);else rerenderSub();},30);});}
+function closeSheet(){$('sheet').classList.remove('open');popLayer();}
 $('sheet').onclick=e=>{if(e.target.id==='sheet')closeSheet();};
 function editField(title,value,cb,opts={}){
   openSheet(`<div class="modal-title">${esc(title)}</div>${opts.img?`<img src="${esc(opts.img)}" alt="" style="width:100%;border-radius:14px;margin-bottom:10px">`:''}${opts.note?`<p class="muted" style="margin-bottom:10px">${esc(opts.note)}</p>`:''}${opts.multi?`<textarea id="efIn" rows="11">${esc(value)}</textarea>`:`<input id="efIn" type="${opts.type||'text'}" value="${esc(value)}">`}
@@ -1500,15 +1512,16 @@ function premLive(td){const d=dayOf(td.date);if(!d)return '';let w=0;
 // 3.78 (Philip 9 Dec, #121 #131): Vision Premium = THREE slips, 1 unit each: every slip its own card (odds, WON / LOST,
 // units) and the day's units under them, like the room's slips picture and the SLIPS RESULT post
 function premSlips(td,d){const P=td.picks||[];const G={};P.forEach(g=>{const k=g.slip||1;(G[k]=G[k]||[]).push(g);});
-  const ks=Object.keys(G).sort((a,b)=>a-b);let dayU=0,allDone=true,wonN=0;let h=`<div class="sechd" style="margin:0 0 8px"><span class="sect goldc" style="margin:0">👑 Vision Premium · ${ks.length} slips · 1 unit each</span></div>`;
+  const ks=Object.keys(G).sort((a,b)=>a-b);let dayU=0,allDone=true,wonN=0,winO=0;let h=`<div class="sechd" style="margin:0 0 8px"><span class="sect goldc" style="margin:0">👑 Vision Premium · ${ks.length} slips</span></div>`;
   for(const k of ks){const sl=G[k];let w=0,lost=false,done=true;
     const rows=sl.map(g=>{const m=findM(d,g);const s=premState(g,d);if(s==='w'||s==='v')w++;else if(s==='l')lost=true;else done=false;return pinRow(d,m,g.text,g.odds,s);}).join('');
     const odds=sl.reduce((a,g)=>a*((g.void?1:g.odds)||1),1);
-    let pill;if(lost){pill='<span class="pill" style="background:#EF4444;color:#fff">LOST · -1 UNIT</span>';dayU-=1;}
-    else if(done){pill=`<span class="pill" style="background:#22C55E;color:#fff">WON · +${(odds-1).toFixed(2)} UNITS</span>`;dayU+=odds-1;wonN++;}
+    let pill;if(lost){pill='<span class="pill" style="background:#EF4444;color:#fff">LOST</span>';dayU-=1;}
+    else if(done){pill=`<span class="pill" style="background:#22C55E;color:#fff">WON</span>`;dayU+=odds-1;wonN++;winO+=odds;}
     else{pill=`<span class="pill wait">${w}/${sl.length} WON</span>`;allDone=false;}
     h+=`<div class="bkcard" style="margin-bottom:10px"><div class="bkh col"><b style="white-space:nowrap">SLIP ${esc(k)} · ${odds.toFixed(2)} ODDS</b>${pill}</div>${rows}</div>`;}
-  if(allDone)h+=`<div class="card" style="text-align:center;margin:0 0 12px"><b>TODAY · ${wonN} OF ${ks.length} SLIPS WON · ${dayU>=0?'+':''}${dayU.toFixed(2)} UNITS</b></div>`;
+  // 4.90.0 app 3.87 (#232, Philip 12 Dec 04:36 "No more unit"): the winning slips' odds ADDED, 0 won = WE GO AGAIN
+  if(allDone)h+=wonN?`<div class="card" style="display:flex;justify-content:space-between;align-items:center;margin:0 0 12px;background:#14532D;border:2px solid #16A34A"><b>WINNING ODDS</b><b style="font-size:20px">${winO.toFixed(2)}</b></div>`:`<div class="card" style="text-align:center;margin:0 0 12px;background:#3B1010;border:2px solid #EF4444"><b>WE GO AGAIN</b></div>`;
   return h;}
 function winTicket(m,d){return `<button class="btn-save w100" data-winshare2="${m.n}" data-dk="${d.date}" style="margin:-4px 0 14px">↗ Share this win (picture + text)</button>`;}
 function bankerBlock(d,st){const bk=d.banker;const rows=bk.games.map(g=>{const m=(d.matches||[]).find(x=>x.n===g.n)||{};const i=(m.picks||[]).findIndex(p=>p.text===(g.pick&&g.pick.text));const s=i<0?null:pickState(m.picks[i],i,m,d,liveOf(m,d));const L=m.n?liveOf(m,d):null;
@@ -1655,7 +1668,7 @@ function renderHistory(){const el=$('p-history');if(!feed){el.innerHTML='<div cl
       for(const g of tp){const m=(d.matches||[]).find(x=>x.n===g.n);const s=pickStateOf(d,m,g.text);if(s==='w'){w++;dec++;}else if(s==='l')dec++;}
       tw2+=w;tn2+=dec;if(dec===tp.length){dn++;if(w===tp.length)dw++;}}
     let pw=0,pn=0;if(prem)for(const x of (prem.days||[]).filter(x=>inRange(x.date)&&x.date<=t)){const r=premSlipRec(x);pw+=r.w;pn+=r.n;}   // 3.79 (#141): slips won of slips, like the room
-    return `<div class="summary-grid g2" style="margin-top:8px;grid-template-columns:repeat(2,minmax(0,1fr))!important">${tpOn()?box('Singles',pct(tw2,tn2),`${tw2} of ${tn2}`,3,PL.top):''}${box('Vision Premium',prem?(pn?`${pw}/${pn}`:'-'):'🔒',prem?(pn?'slips won · 1 unit each':'no VIP yet'):'PIN',5,prem?PL.prem:null)}</div>`;})()}
+    return `<div class="summary-grid g2" style="margin-top:8px;grid-template-columns:repeat(2,minmax(0,1fr))!important">${tpOn()?box('Singles',pct(tw2,tn2),`${tw2} of ${tn2}`,3,PL.top):''}${box('Vision Premium',prem?(pn?`${pw}/${pn}`:'-'):'🔒',prem?(pn?'slips won':'no VIP yet'):'PIN',5,prem?PL.prem:null)}</div>`;})()}
   ${(()=>{const tot=PL.all+PL.bank+PL.prem;return `<div class="pltotal" data-stake="1"><span>Total profit ${recRange==='week'?'this week':recRange==='month'?'this month':'all time'}<small>1 unit per pick · at each pick's odds${Number(SET.stake||1)!==1?' · stake '+SET.stake:''}</small></span><b class="${tot>=0?'up':'down'}">${plTxt(tot)}</b></div>`;})()}
   <div class="pltotal"><span>Correct scores right<small>${recRange==='week'?'This week':recRange==='month'?'This month':'All time'} · from the 23:45 results</small></span><b class="${cs?'up':'flat'}">${cs||'-'}</b></div>
   <div class="streak32"><span><span class="ct">Banker streak</span><small>Bankers won in a row</small></span><b>${feed.banker_streak||0}</b></div>
@@ -1692,13 +1705,21 @@ $('p-history').addEventListener('click',e=>{const b=e.target.closest('button');i
 let vday=null;
 function ytId(u){return (String(u||'').match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/))([\w-]{11})/)||[])[1]||'';}
 function crestHTML(path,name){const ini=words(name).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'?';return path?`<img src="${esc(media(path))}" alt="" loading="lazy" onerror="this.outerHTML='<span class=&quot;ini&quot;>${esc(ini)}</span>'">`:`<span class="ini">${esc(ini)}</span>`;}
+// 3.87 (#241, Philip 12 Dec 05:16-05:17, his pick 1 05:33): a small round mark just left of the odds on every pick
+// that is in the VIP slips (gold crown, only with the Vision Premium PIN in), the banker (🏦), the single of the day
+// (⭐, the app's own star) or the Telegram bonus (the Telegram plane). Setting: pickMarks (on).
+function pkMark(d,m,p){try{if(SET.pickMarks===false||!m||!p)return '';const t=String(p.text||''),nm=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+  const td=premDay(d);if(td&&(td.picks||[]).some(g=>(g.n===m.n||(nm(g.home)===nm(m.home)&&nm(g.away)===nm(m.away)))&&g.text===t))return `<span class="mk">${G.crown}</span>`;
+  if(d.banker&&(d.banker.games||[]).some(g=>g.n===m.n&&g.pick&&g.pick.text===t))return '<span class="mk em">🏦</span>';
+  if((d.top_picks||[]).some(g=>g.n===m.n&&g.text===t))return '<span class="mk em">⭐</span>';
+  if(d.bonus&&(d.bonus.picks||[]).some(g=>findM(d,g)===m&&g.text===t))return `<span class="mk">${SVG.tg}</span>`;}catch(e){}return '';}
 function mvCard(m,d,total,mini){const L=liveOf(m,d);const live=L&&['LIVE','HT'].includes(L.st),fin=L&&L.st==='FT';const o=m.odds||[];
   const lv=live?`<span class="lv">${L.st==='HT'?'HT':'LIVE '+(L.min?L.min+"'":'')} ${L.gh}-${L.ga}</span>`:fin?`<span class="lv ft">FT ${L.gh}-${L.ga}</span>`:'';
   return `<div class="mvc" ${mini?'':`data-m="${m.n}" data-dk="${d.date}"`}><div class="hd"><div class="lg"><b>${esc(m.league||'')}</b><small>Kick-off ${esc(m.kickoff||'--:--')} GMT</small></div><div class="mn"><i>MV.</i><span>MATCH <em>${m.n}/${total}</em></span></div></div>
     <div class="mid"><div class="tm"><div class="cr">${crestHTML(m.hc,m.home)}</div><div class="tn">${esc(shortTeam(m.home))}</div>${o[0]?`<div class="to">${Number(o[0]).toFixed(2)}</div>`:''}</div>
       <div class="cs"><small>Correct score</small><b>${esc(m.score||'-')}</b>${lv}</div>
       <div class="tm"><div class="cr">${crestHTML(m.ac,m.away)}</div><div class="tn">${esc(shortTeam(m.away))}</div>${o[2]?`<div class="to">${Number(o[2]).toFixed(2)}</div>`:''}</div></div>
-    <div class="pks">${(m.picks||[]).slice(0,3).map((p,i)=>{const s=pickState(p,i,m,d,L);return `<div class="pk"><span class="nb">${i+1}</span><span class="tx"><small>${esc(m.labels&&m.labels[i]||marketOf(p,i))}</small><b>${esc(shortPick(p.text))}</b></span>${SET.showOdds&&p.odds?`<span class="po">${Number(p.odds).toFixed(2)}</span>`:''}<span class="ck ${s||'wait'}">${s==='w'?'✓':s==='l'?'✕':s==='up'?'↑':s==='dn'?'↓':'•'}</span></div>`;}).join('')}</div></div>`;}
+    <div class="pks">${(m.picks||[]).slice(0,3).map((p,i)=>{const s=pickState(p,i,m,d,L);return `<div class="pk"><span class="nb">${i+1}</span><span class="tx"><small>${esc(m.labels&&m.labels[i]||marketOf(p,i))}</small><b>${esc(shortPick(p.text))}</b></span>${pkMark(d,m,p)}${SET.showOdds&&p.odds?`<span class="po">${Number(p.odds).toFixed(2)}</span>`:''}<span class="ck ${s||'wait'}">${s==='w'?'✓':s==='l'?'✕':s==='up'?'↑':s==='dn'?'↓':'•'}</span></div>`;}).join('')}</div></div>`;}
 function renderVideo(){const el=$('p-video');if(!feed){el.innerHTML='<div class="card"><p class="empty">No videos yet.</p></div>';return;}
   const all=days().slice().sort((a,b)=>a.date<b.date?-1:1);if(!vday||!dayOf(vday)){const td=todayDay();vday=td?td.date:(all[0]||{}).date;}const d=dayOf(vday);
   const chips=`<div class="vdays">${all.map(x=>`<button data-vd="${x.date}" class="${x.date===vday?'on':''}${x.date===todayKey()?' today':''}">${shortDate(x.date).slice(0,3)}<small>${dateOf(x.date).getDate()} ${MONTHS[dateOf(x.date).getMonth()].slice(0,3)}</small></button>`).join('')}</div>`;
