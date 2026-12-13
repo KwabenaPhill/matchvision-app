@@ -1102,6 +1102,13 @@ html body .bkr[data-pv].rkF{border-color:rgba(48,209,88,.45)!important}
 .mg5 .x5split b{font-size:21px!important;line-height:1.05}.mg5 .w5s .x5ok{display:none!important}.mg5 .x5split .pv5.ok5{color:#30D158!important}.mg5 .x5split small{font-size:8.5px!important}.mg5 .x5split .pv5{font-size:9px!important;margin-top:1px!important}
 /* #314 (13 Dec 16:44): the live score in MV lime (live and half time) */
 .mg5 .x5split.lv b,.mg5 .x5split.ht b{color:#DFFF4F!important}
+/* #316 (13 Dec 17:16): no colored outlines: every row and game card the same plain edge; half time red like live */
+html body .bkr[data-pv],html body .rkb .bkr[data-pv].cg,html body .rkb .bkr[data-pv].co,html body .rkb .bkr[data-pv].cy,
+html body .bkr[data-pv].rkL,html body .bkr[data-pv].rkF{border:1px solid #2c2c31!important;box-shadow:none!important}
+html body .bkr[data-pv].rkL .pvhd{background:#1b1b1e!important}html body .bkr[data-pv].rkL .pvtm .sc{color:#DFFF4F!important}
+html body .pvti.pvht{background:#FF3B30!important;color:#fff!important;border-color:#FF3B30!important}
+html body .wpl.wht{background:#FF3B30!important;color:#fff!important}html body .mg5.islive{border-color:#232327!important}
+html body .x5split.ht span:first-child small{color:#FF6B6B!important}
 .vt2 .vmv{text-align:center;font:900 italic 22px 'MVX Black',Inter,sans-serif;color:#DFFF4F;margin-top:8px}
 </style>
 <meta name="robots" content="noindex,nofollow">
@@ -1215,7 +1222,7 @@ window.MVH=function(){var t=(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.i
 // (after every review, every finished match and the results). The app never sends anything back: the bot is the boss.
 // Live scores: the app asks YOUR API-Football (the same key as the laptop) itself while it is open (3.66).
 // Storage: only keys that start with "mv_app_" (never touches other apps).
-const VERSION='3.97';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '3.97' (the laptop reads this line for its "APP UPDATED" message)
+const VERSION='3.98';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '3.98' (the laptop reads this line for its "APP UPDATED" message)
 try{document.getElementById('tver').textContent='v'+VERSION;}catch(e){}
 // 3.51 (Philip, 9 Nov, #MV19/#MV31): Top Picks follow the laptop switch TOPPICKS_ALL_ON (Off = hidden in the app too)
 function tpOn(){try{const x=((typeof feed!=='undefined'&&feed&&feed.settings)||[]).find(s=>s.k==='TOPPICKS_ALL_ON');return !x||x.v!==false;}catch(e){return true;}}
