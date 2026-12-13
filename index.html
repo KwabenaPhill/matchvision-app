@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<title>Match Vision 3.92</title>
+<title>Match Vision 3.93</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -1086,6 +1086,7 @@ html body .bkr[data-pv]{display:flex!important;align-items:center;gap:9px!import
 .vt2 .vft b{font:900 22px 'MVX Black',Inter,sans-serif;color:#fff}.vt2 .vft span{color:#8E8E93;font:800 13px Inter,sans-serif}
 .vt2 .vft em{margin-left:auto;font-style:normal;background:#DFFF4F;color:#111;font:900 16px 'MVX Black',Inter,sans-serif;padding:5px 14px;border-radius:999px}
 .vt2 .vh,.vt2 .vh *,.vt2 .tsh,.vt2 .tsh *,.vt2 .vsub,.vt2 .vsub *,.vt2 .vft,.vt2 .vft *,.vt2 .tpk{white-space:nowrap}.vt2 .vh,.vt2 .tsh,.vt2 .vsub,.vt2 .vft{overflow:hidden}.vt2 .vh{gap:10px}.vt2 .vc svg{flex:none}
+.mg5 .wtx small{white-space:nowrap}.mg5 .wtx small .mvk6{display:inline-block!important;flex:none!important;align-self:center}.mvx .lb .lbt{display:inline-block;font:inherit;color:inherit}
 .vt2 .vmv{text-align:center;font:900 italic 22px 'MVX Black',Inter,sans-serif;color:#DFFF4F;margin-top:8px}
 </style>
 </head>
@@ -1117,7 +1118,7 @@ html body .bkr[data-pv]{display:flex!important;align-items:center;gap:9px!import
 // (after every review, every finished match and the results). The app never sends anything back: the bot is the boss.
 // Live scores: the app asks YOUR API-Football (the same key as the laptop) itself while it is open (3.66).
 // Storage: only keys that start with "mv_app_" (never touches other apps).
-const VERSION='3.92';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '3.92' (the laptop reads this line for its "APP UPDATED" message)
+const VERSION='3.93';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '3.93' (the laptop reads this line for its "APP UPDATED" message)
 try{document.getElementById('tver').textContent='v'+VERSION;}catch(e){}
 // 3.51 (Philip, 9 Nov, #MV19/#MV31): Top Picks follow the laptop switch TOPPICKS_ALL_ON (Off = hidden in the app too)
 function tpOn(){try{const x=((typeof feed!=='undefined'&&feed&&feed.settings)||[]).find(s=>s.k==='TOPPICKS_ALL_ON');return !x||x.v!==false;}catch(e){return true;}}
@@ -1535,7 +1536,7 @@ function matchCard(m,d){const L=liveOf(m,d),live=L&&['LIVE','HT'].includes(L.st)
   const sc=L&&L.gh!=null?`<div class="mscore ${live?'live':''}">${L.gh}-${L.ga}${SET.showPred&&m.score?`<small>Predicted ${esc(m.score)}</small>`:''}</div>`:(SET.showPred&&m.score?`<div class="mscore pred">${esc(m.score)}<small>Correct score</small></div>`:'');
   const ord=(m.picks||[]).slice(0,3).map((p,i)=>({p,i,s:pickState(p,i,m,d,L)}));const lostN=ord.filter(x=>x.s==='l').length;if(lostN&&SET.pickOrder==='won')ord.sort((a,b)=>(a.s==='l')-(b.s==='l')||a.i-b.i);
   const picks=ord.map(({p,i,s},j)=>{const isP=pr.some(x=>x.n===m.n&&x.text===p.text);
-    return `<div class="game pkrow ${s==='l'?'pklost':''}"><span class="pnum ${i===0?'first':''}">${i+1}</span><div class="gm"><b class="oneline">${i===0?'<span class="mtag">SAFEST</span>':''}${isP?'<span class="mtag gold">👑</span>':''}${esc(shortPk(p.text,m))}${cPill(p.chance)}</b><small>${esc(i===0?(KIND[(p.rule||{}).t]||'Prediction'):marketOf(p,i))}</small></div>${SET.showOdds&&p.odds?`<span class="od">${Number(p.odds).toFixed(2)}</span>`:''}<div class="tm" style="width:auto">${(!s&&L&&['FT','NF'].includes(L.st))?quickMark(d,m,i):legMark(s)}</div></div>`;}).join('');
+    return `<div class="game pkrow ${s==='l'?'pklost':''}"><span class="pnum ${i===0?'first':''}">${i+1}</span><div class="gm"><b class="oneline">${isP?'<span class="mtag gold">👑</span>':''}${esc(shortPk(p.text,m))}${cPill(p.chance)}</b><small>${esc(i===0?(KIND[(p.rule||{}).t]||'Prediction'):marketOf(p,i))}</small></div>${SET.showOdds&&p.odds?`<span class="od">${Number(p.odds).toFixed(2)}</span>`:''}<div class="tm" style="width:auto">${(!s&&L&&['FT','NF'].includes(L.st))?quickMark(d,m,i):legMark(s)}</div></div>`;}).join('');
   const ht=L&&L.hh!=null&&L.st!=='NS'?` · HT ${L.hh}-${L.ha}`:'';
   return `<div class="card slipc" data-m="${m.n}" data-dk="${d.date}" style="padding:14px"><div class="sliphd" style="margin-bottom:8px"><div class="sn"><b class="lgname">${esc(m.league||'')}</b><span>Match ${m.n} · ${esc(koT(m.kickoff,m.date||d.date))}${m.date&&m.date!==d.date?' · '+shortDate(m.date):''}${ht}</span></div><div style="flex:none;margin-left:auto">${statePill(L,m)}</div></div>
     <div class="mrow2"><button class="minicard" data-big="${m.n}" data-dk="${d.date}" aria-label="The match card">${mvCard(m,d,(d.matches||[]).length,true)}</button><div class="mright"><div class="tms one"><b>${esc(shortTeam(m.home))} <i class="vsx">vs</i> ${esc(shortTeam(m.away))}</b></div><div class="mrow scoreonly">${sc}</div></div></div><div class="glist" style="margin-top:10px">${picks}</div></div>`;}
@@ -1882,7 +1883,7 @@ function mvCard(m,d,total,mini){const L=liveOf(m,d);const live=L&&['LIVE','HT'].
   const team=(nm,c,x,od)=>{const t=String(nm||'').toUpperCase();return `<div class="ab cr" style="left:${u(x)}">${crestHTML(c,nm)}</div><div class="ab tn" style="left:${u(x)};font-size:${u(mvxFit(t,40,18))}">${esc(t)}</div>${od?`<div class="ab to" style="left:${u(x)}">${Number(od).toFixed(2)}</div>`:''}`;};
   const LB=['SAFEST PICK','SECOND PICK','THIRD PICK'];
   const rows=(m.picks||[]).slice(0,3).map((p,i)=>{const s=pickState(p,i,m,d,L)||'wait';const t=String(p.text||'').toUpperCase();const ch=p.chance!=null?Math.round(p.chance*100):p.p!=null?Math.round(p.p*100):null;
-    return `<div class="ab rw r${i+1}" style="top:${u(381+i*105)}"><span class="ab nb">${i+1}</span><span class="ab lb">${esc(String(m.labels&&m.labels[i]||LB[i]).toUpperCase())}${ch!=null?`<i>${ch}%</i>`:''}</span>
+    return `<div class="ab rw r${i+1}" style="top:${u(381+i*105)}"><span class="ab nb">${i+1}</span><span class="ab lb"><b class="lbt">${esc(String(i===0?(KIND[(p.rule||{}).t]||'Prediction'):marketOf(p,i)).toUpperCase())}</b>${ch!=null?`<i>${ch}%</i>`:''}</span>
       <span class="ab px" style="font-size:${u(mvxFit(t,37,34))}">${esc(t)}</span><span class="ab rt">${pkMark(d,m,p)}${p.odds?`<span class="od">${Number(p.odds).toFixed(2)}</span>`:''}<span class="ck ${s}">${tick(s)}</span></span></div>`;}).join('');
   return `<div class="mvx mvc-x${lg?'':' nolg'}" ${mini?'':`data-m="${m.n}" data-dk="${d.date}"`}><div class="in">
     ${lg?`<div class="ab lgi"><img src="${esc(lg)}" alt="" onerror="this.closest('.mvx').classList.add('nolg');this.parentNode.remove()"></div>`:''}
@@ -2603,7 +2604,7 @@ function mg5Card(m,d){const L=liveOf(m,d);const st0=L&&L.st;const tot=(d.matches
  const pr=(typeof premSetOf==='function')?premSetOf(d):[];
  const rows=(m.picks||[]).slice(0,3).map((p,i)=>{const s=pickState(p,i,m,d,L);const isP=pr.some(x=>x.n===m.n&&x.text===p.text);
   const mk=s==='w'?'<span class="wmk ww">✔</span>':s==='v'?'<span class="wmk wv">✔</span>':s==='l'?'<span class="wmk wl">✕</span>':s==='up'?'<span class="wmk wu">↑</span>':s==='dn'?'<span class="wmk wd">↓</span>':'<span class="wmk">•</span>';
-  return `<div class="wpr ${s==='l'?'wls':''} ${s==='w'?'wws':''}"><span class="wn">${i+1}</span><span class="wtx"><b class="gcp">${esc(typeof shortPk==='function'?shortPk(p.text,m):p.text)}</b><small>${i===0?'<em>SAFEST</em>':''}${isP?'<em>👑</em>':''}${esc(i===0?(KIND[(p.rule||{}).t]||'Prediction'):marketOf(p,i))} ${cPill(p.chance)}</small></span><span class="wod">${p.odds?Number(p.odds).toFixed(2):''}</span>${mk}</div>`;}).join('');
+  return `<div class="wpr ${s==='l'?'wls':''} ${s==='w'?'wws':''}"><span class="wn">${i+1}</span><span class="wtx"><b class="gcp">${esc(typeof shortPk==='function'?shortPk(p.text,m):p.text)}</b><small><span class="mvk6">${esc(i===0?(KIND[(p.rule||{}).t]||'Prediction'):marketOf(p,i))}</span>${cPill(p.chance)}${isP?'<em>👑</em>':''}</small></span><span class="wod">${p.odds?Number(p.odds).toFixed(2):''}</span>${mk}</div>`;}).join('');
  return `<div class="mg5${live?' islive':''}" data-m="${m.n}" data-dk="${d.date}"><div class="whd">${mg5Lg(m)}<span class="wln"><b>${esc(m.league||'')}</b><small>Match ${m.n} · ${ko}</small></span>${pill}</div>
   <div class="w5r"><button class="wmini" data-big="${m.n}" data-dk="${d.date}" aria-label="The match card" style="padding:0;border:0;background:none">${mvCard(m,d,tot,true)}</button><div class="w5s"><div class="wtm">${esc(H)} <i>vs</i> ${esc(A)}</div>
   <div class="x5split ${cls}"><span><small>${sl}</small><b>${sv}</b></span><i></i><span class="py"><small>PREDICTED</small><b>${esc(m.score||'')}</b></span></div>${ok}</div></div>
@@ -2614,6 +2615,18 @@ matchCard=mg5Card;
 
 
 /* mv-ui6 */
+
+/* 13 Dec 12:50 (Philip: "the live score is really updating very late"): the minute keeps running between updates,
+   from the time the score was read (live.at), up to 45 in the first half and 90 in the second. */
+const _lo6=liveOf;liveOf=function(m,d){const L=_lo6(m,d);if(!L||L.st!=='LIVE'||!L.min||!L.at||L.src==='you')return L;
+ const t=Date.parse(/[zZ]|[+-]\d\d:?\d\d$/.test(L.at)?L.at:L.at+'Z');if(!t)return L;const add=Math.floor((Date.now()-t)/60000);if(add<=0)return L;
+ const cap=L.min<=45?45:(L.min<=90?90:L.min);return Object.assign({},L,{min:Math.min(L.min+add,cap)});};
+/* 13 Dec 12:50 (Philip: "remove the safest ... the win or draw and everything, they will all line up ... the percentage, all in the same line"):
+   in each card every market word gets the width of the longest one, so the % pills stand in one straight line. */
+(function(){function line(){document.querySelectorAll('.mg5,.mvx').forEach(c=>{const ks=[...c.querySelectorAll(c.classList.contains('mvx')?'.lbt':'.mvk6')];if(!ks.length)return;
+ const key=ks.map(k=>k.textContent).join('|')+'|'+c.offsetWidth;if(c.dataset.ak===key)return;ks.forEach(k=>{k.style.minWidth='';k.style.width='max-content';});
+ const w=Math.max(...ks.map(k=>k.offsetWidth));if(!w)return;ks.forEach(k=>k.style.width=w+'px');c.dataset.ak=key;});}
+ new MutationObserver(()=>{clearTimeout(line.t);line.t=setTimeout(line,30);}).observe(document.documentElement,{childList:true,subtree:true});setInterval(line,1000);})();
 
 /* #301 the live VIP ticket (T1) */
 function mvTicket(td){const d=dayOf(td.date);const P=td.picks||[];const G={};P.forEach(g=>{const k=g.slip||1;(G[k]=G[k]||[]).push(g);});
