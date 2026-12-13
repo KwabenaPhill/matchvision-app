@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<title>Match Vision 3.89</title>
+<title>Match Vision 3.90</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -1009,6 +1009,57 @@ html,body{overflow-x:hidden;max-width:100%}img,video{max-width:100%}
 </style>
 <style id="mv-nomarks">/* #275 (Philip 13 Dec 03:27): the API tracks the results, no Won / Lost / Auto */.mkrow .btn-row,.qmk,[data-a="send"]{display:none!important}</style>
 <style id="mv-tkno">.vtk .tr .mk.p{background:#ECC462!important;color:#0E0E10!important;font-size:11.5px;font-family:Outfit,Inter,sans-serif}</style>
+<style id="mv-ui5">
+.mvx{height:calc(720px*var(--s,.27))!important;position:relative}
+.mvx .in{--u:1px!important;width:1280px!important;height:720px!important;transform:scale(var(--s,.27));transform-origin:0 0}
+.minicard{width:132px!important;height:74px!important;border-radius:10px!important;background:transparent!important;border:0!important}
+.minicard .mvx{margin:0!important;border-radius:10px!important}
+/* #298 rows 4A */
+html body .bkr[data-pv]{display:flex!important;align-items:center;gap:9px!important;flex-wrap:wrap}
+.bkr[data-pv] .pcr{flex:none}
+.pvb{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.pvl1{display:flex;align-items:center;gap:6px;min-width:0}
+.pvpk{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1;font-weight:800;color:#fff;line-height:1.2;font-size:16px}
+.pvhd{flex:0 0 calc(100% + 20px);margin:-8px -10px 6px -10px;padding:6px 10px;display:flex;align-items:center;gap:6px;border-radius:0 12px 0 0;box-sizing:border-box;background:#1b1b1e}
+.pvtm{display:flex;align-items:center;gap:3px;min-width:0;flex:1;white-space:nowrap;overflow:hidden;font-size:12.5px;color:#d6d6db}
+.pvtm .tmn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;max-width:none!important}
+.pvtm .sc{color:#fff;font-weight:900;margin:0 5px;font-size:13.5px;flex:none}.pvtm .sc.lv{color:#DFFF4F}
+.pvpc,.pvti{flex:none;margin:0!important;font-size:10.5px!important;padding:2px 7px!important;white-space:nowrap;width:auto!important}
+.pvti.pvht{background:#2a2a2e!important;color:#FFD60A!important;border-color:#2a2a2e!important}
+.pvti.pvft{color:#30D158!important;border-color:rgba(48,209,88,.5)!important;background:rgba(48,209,88,.10)!important}
+.bkr[data-pv]>.o{flex:none;min-width:40px;text-align:right}
+.bkr[data-pv]>.leg{flex:none;width:22px;text-align:center}
+@media (max-width:374px){html body .bkr[data-pv]{gap:7px!important}.bkr[data-pv] .pcr img,.bkr[data-pv] .pcr .ini{width:22px!important;height:22px!important}.bkr[data-pv]>.leg{width:18px}}
+.bkr[data-pv].pklost .pvpk,.bkr[data-pv].pklost>.o{color:#8C8C94!important}
+/* ticks */
+.bkr .leg.won,.mg5 .wmk.ww{font-size:24px!important;line-height:1;color:#22C55E!important;font-weight:900}
+.bkr .leg.lost{color:#8E8E93!important}
+/* #299 game card 5B */
+.mg5{background:#141416;border:1px solid #232327;border-radius:18px;padding:14px;margin:0 0 12px;cursor:pointer;overflow:hidden}
+.mg5.islive{border-color:#5A1E1E}
+.mg5 .whd{display:flex;align-items:center;gap:8px;min-width:0}
+.mg5 .wlg{width:26px;height:26px;border-radius:7px;background:#fff;display:grid;place-items:center;flex:none;overflow:hidden}.mg5 .wlg img{width:80%;height:80%;object-fit:contain}
+.mg5 .wln{flex:1;min-width:0;display:flex;flex-direction:column}.mg5 .wln b{color:#DFFF4F;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mg5 .wln small{color:#8E8E93;font-size:12px}
+.mg5 .wpl{flex:none;background:#232327;color:#fff;font:800 13px Inter,sans-serif;padding:5px 11px;border-radius:999px}.mg5 .wlv{background:#FF3B30}.mg5 .wht{background:#3a3220;color:#FFD60A}.mg5 .wft{background:#0F3A22;color:#4BE27A}
+.mg5 .w5r{display:flex;gap:12px;margin-top:12px;align-items:center}.mg5 .w5s{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.mg5 .wmini{display:block;width:140px;flex:none;border-radius:10px;overflow:hidden}.mg5 .wmini .mvx{margin:0!important;border-radius:10px}
+.mg5 .wtm{font-weight:800;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mg5 .wtm i{color:#DFFF4F;font-style:normal;font-size:.8em;margin:0 3px}
+.mg5 .x5split{display:flex;align-items:stretch;background:#0c0c0d;border:1px solid #2a2a2e;border-radius:12px;overflow:hidden}.mg5 .x5split span{flex:1;display:flex;flex-direction:column;align-items:center;padding:6px 4px}
+.mg5 .x5split i{width:1px;background:#2a2a2e}.mg5 .x5split small{font:800 9px Inter,sans-serif;letter-spacing:.12em;color:#AEAEB2;white-space:nowrap}.mg5 .x5split b{font:900 24px 'MVX Black',Inter,sans-serif;color:#fff}
+.mg5 .x5split .py b{color:#FACC15}.mg5 .x5split .py small{color:#ECC462}
+.mg5 .x5split.lv{border-color:#FF3B30}.mg5 .x5split.lv span:first-child{background:#2a0f0f}.mg5 .x5split.lv span:first-child small{color:#FF6B6B}
+.mg5 .x5split.ft span:first-child small{color:#4BE27A}.mg5 .x5split.ht span:first-child small{color:#FFD60A}.mg5 .x5split.ko span:first-child b{font-size:20px}
+.mg5 .x5ok{align-self:flex-start;font:900 10px Inter,sans-serif;letter-spacing:.1em;color:#16A34A;background:#0d2216;border:1px solid #1E5A34;border-radius:999px;padding:3px 9px;font-style:normal}
+.mg5 .wrs{display:flex;flex-direction:column;margin-top:10px;border-top:1px solid #232327}
+.mg5 .wpr{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #1e1e21;min-width:0}.mg5 .wpr:last-child{border-bottom:0}
+.mg5 .wn{width:24px;height:24px;border-radius:50%;background:#DFFF4F;color:#000;font:900 12px Inter,sans-serif;display:grid;place-items:center;flex:none}
+.mg5 .wtx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.mg5 .wtx b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;color:#fff;font-size:15.5px}
+.mg5 .wtx small em{font-style:normal;font:900 10px Inter,sans-serif;letter-spacing:.08em;color:#DFFF4F;border:1px solid #DFFF4F55;background:#DFFF4F14;border-radius:999px;padding:2px 7px;vertical-align:2px}
+.mg5 .wtx small{color:#8E8E93;font-size:12px;display:flex;align-items:center;gap:6px}.mg5 .wtx small .cpill{margin:0!important}
+.mg5 .wod{flex:none;color:#AEAEB2;font-weight:700}.mg5 .wmk{flex:none;width:28px;text-align:center;color:#555;font-weight:900}
+.mg5 .wl{color:#8E8E93;font-size:17px}.mg5 .wu{color:#30D158}.mg5 .wd{color:#FF453A}.mg5 .wv{color:#8E8E93}
+.mg5 .wls .wtx b,.mg5 .wls .wod{color:#8E8E93}.mg5 .wws .wod{color:#30D158}
+</style>
 </head>
 <body>
 <header class="app-top"><div class="brand"><span class="blogo" id="hLogo"><img src="icons/icon-192.png" alt=""></span><div><div class="bn">MATCH <b>VISION</b></div><div class="bd" id="hDate"></div></div></div><span class="topr"><span class="tver" id="tver">v3.67</span><button class="askbtn" id="askBtn" aria-label="Ask the bot"><svg viewBox="0 0 40 40" width="22" height="22"><rect x="9" y="13" width="22" height="17" rx="5" fill="#29A9EB"/><circle cx="15.5" cy="21" r="2.6" fill="#fff"/><circle cx="24.5" cy="21" r="2.6" fill="#fff"/><path d="M16 26.5h8" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M20 13V8" stroke="#29A9EB" stroke-width="2"/><circle cx="20" cy="7" r="2.2" fill="#DFFB51"/></svg>Ask</button></span></header>
@@ -1038,7 +1089,7 @@ html,body{overflow-x:hidden;max-width:100%}img,video{max-width:100%}
 // (after every review, every finished match and the results). The app never sends anything back: the bot is the boss.
 // Live scores: the app asks YOUR API-Football (the same key as the laptop) itself while it is open (3.66).
 // Storage: only keys that start with "mv_app_" (never touches other apps).
-const VERSION='3.89';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '3.89' (the laptop reads this line for its "APP UPDATED" message)
+const VERSION='3.90';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '3.90' (the laptop reads this line for its "APP UPDATED" message)
 try{document.getElementById('tver').textContent='v'+VERSION;}catch(e){}
 // 3.51 (Philip, 9 Nov, #MV19/#MV31): Top Picks follow the laptop switch TOPPICKS_ALL_ON (Off = hidden in the app too)
 function tpOn(){try{const x=((typeof feed!=='undefined'&&feed&&feed.settings)||[]).find(s=>s.k==='TOPPICKS_ALL_ON');return !x||x.v!==false;}catch(e){return true;}}
@@ -2489,6 +2540,50 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-card]');if
   const pc=e.target.closest('#p-elite .pcard');if(pc){e.stopPropagation();shareCard('prem');}},true);
 {const _mv=matchesView;matchesView=function(d){const h=_mv(d);if(!d||SET.smallCardBtns!==true)return h;return `<div class="cardbtns">${tpOn()?`<button data-card="picks" data-dk="${d.date}">Singles of the day picture<small>Tap: share to any app</small></button>`:''}<button data-card="banker" data-dk="${d.date}">Banker picture<small>Tap: share to any app</small></button></div>`+h;};}
 window.__mv={styled,xParts,get feed(){return feed;},showTab,openDay,bigCard,openBuilder,openTemplates,openLivePage,askBot,textsSheet};
+
+/* mv-ui5 */
+
+/* #297 the card at its real size, scaled */
+(function(){const ro=window.ResizeObserver?new ResizeObserver(es=>es.forEach(e=>fit(e.target))):null;
+ function fit(el){const w=el.clientWidth;if(w)el.style.setProperty('--s',w/1280);}
+ function scan(r){if(!r||!r.querySelectorAll)return;r.querySelectorAll('.mvx').forEach(el=>{if(!el.__mvs){el.__mvs=1;if(ro)ro.observe(el);fit(el);}});}
+ new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)scan(n.parentNode||n);}))).observe(document.documentElement,{childList:true,subtree:true});
+ window.addEventListener('resize',()=>document.querySelectorAll('.mvx').forEach(fit));scan(document);})();
+/* #298 rows 4A + Live 1 */
+(function(){function fitP(P){let f=16;P.style.fontSize=f+'px';while(P.scrollWidth>P.clientWidth+1&&f>11){f-=0.5;P.style.fontSize=f+'px';}}
+ function build(r){if(r.dataset.pv||!r.dataset.rf)return;const pk=r.querySelector('.pkn'),tm=r.querySelector('.rowl'),o=r.querySelector(':scope>.o');if(!pk||!tm||!o)return;
+  const pc=r.querySelector('.cpill'),ti=r.querySelector('.rfc .pill')||tm.querySelector('.pill');r.dataset.pv=1;
+  const P=document.createElement('b');P.className='pvpk';P.textContent=pk.textContent.trim();
+  const T=document.createElement('span');T.className='pvtm';T.innerHTML=tm.innerHTML;T.querySelectorAll('.pill,.cpill').forEach(x=>x.remove());
+  const h=document.createElement('span');h.className='pvhd';h.append(T);
+  if(ti){const I=ti.cloneNode(true);I.classList.add('pvti');const t=I.textContent.trim();if(/^LIVE/.test(t))I.textContent='● '+t.replace(/^LIVE\s*/,'');else if(t==='HT'){I.classList.remove('live');I.classList.add('pvht');}else if(/^FT/.test(t))I.classList.add('pvft');h.append(I);}
+  if(pc){const C=pc.cloneNode(true);C.classList.remove('rfe');C.classList.add('pvpc');h.append(C);}
+  const bx=document.createElement('span');bx.className='pvb';const l1=document.createElement('span');l1.className='pvl1';l1.append(P);bx.append(l1);
+  const t=r.querySelector(':scope>.t'),rf=r.querySelector(':scope>.rfc');if(t)t.replaceWith(bx);if(rf)rf.remove();r.prepend(h);
+  const lg=r.querySelector(':scope>.leg');if(lg&&lg.classList.contains('lost'))lg.textContent='✕';
+  fitP(P);requestAnimationFrame(()=>fitP(P));}
+ function scan(){document.querySelectorAll('.bkr[data-rf]:not([data-pv])').forEach(build);document.querySelectorAll('.pvpk').forEach(P=>{if(P.clientWidth&&P.scrollWidth>P.clientWidth+1)fitP(P);});}
+ new MutationObserver(()=>{clearTimeout(scan.t);scan.t=setTimeout(scan,30);}).observe(document.documentElement,{childList:true,subtree:true});
+ setInterval(scan,800);setTimeout(scan,50);})();
+/* #299 the game card 5B */
+function mg5Lg(m){const sl=String(m.league||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');return `<span class="wlg"><img src="media/leagues/${sl}.png" alt="" onerror="this.parentNode.style.display='none'"></span>`;}
+function mg5Card(m,d){const L=liveOf(m,d);const st0=L&&L.st;const tot=(d.matches||[]).length;const H=shortTeam(m.home),A=shortTeam(m.away);const ko=esc(koT(m.kickoff,m.date||d.date));
+ const has=L&&L.gh!=null&&!['NS','NF','PST','CANC'].includes(st0);const live=st0==='LIVE',ht=st0==='HT',ft=has&&!live&&!ht;
+ const pill=live?`<span class="wpl wlv">● ${L.min?L.min+"'":'LIVE'}</span>`:ht?'<span class="wpl wht">HT</span>':ft?'<span class="wpl wft">FT</span>':st0==='PST'?'<span class="wpl">POSTPONED</span>':st0==='CANC'?'<span class="wpl">CANCELLED</span>':`<span class="wpl">${ko}</span>`;
+ const cls=live?'lv':ht?'ht':ft?'ft':'ko';const sl=live?`LIVE · ${L.min?L.min+"'":''}`:ht?'HALF TIME':ft?'FULL TIME':'KICK-OFF';const sv=has?`${L.gh}-${L.ga}`:ko;
+ const ok=ft&&String(L.gh)+'-'+String(L.ga)===String(m.score||'').replace(/\s/g,'')?'<em class="x5ok">CORRECT SCORE ✓</em>':'';
+ const pr=(typeof premSetOf==='function')?premSetOf(d):[];
+ const rows=(m.picks||[]).slice(0,3).map((p,i)=>{const s=pickState(p,i,m,d,L);const isP=pr.some(x=>x.n===m.n&&x.text===p.text);
+  const mk=s==='w'?'<span class="wmk ww">✔</span>':s==='v'?'<span class="wmk wv">✔</span>':s==='l'?'<span class="wmk wl">✕</span>':s==='up'?'<span class="wmk wu">↑</span>':s==='dn'?'<span class="wmk wd">↓</span>':'<span class="wmk">•</span>';
+  return `<div class="wpr ${s==='l'?'wls':''} ${s==='w'?'wws':''}"><span class="wn">${i+1}</span><span class="wtx"><b class="gcp">${esc(typeof shortPk==='function'?shortPk(p.text,m):p.text)}</b><small>${i===0?'<em>SAFEST</em>':''}${isP?'<em>👑</em>':''}${esc(i===0?(KIND[(p.rule||{}).t]||'Prediction'):marketOf(p,i))} ${cPill(p.chance)}</small></span><span class="wod">${p.odds?Number(p.odds).toFixed(2):''}</span>${mk}</div>`;}).join('');
+ return `<div class="mg5${live?' islive':''}" data-m="${m.n}" data-dk="${d.date}"><div class="whd">${mg5Lg(m)}<span class="wln"><b>${esc(m.league||'')}</b><small>Match ${m.n} · ${ko}</small></span>${pill}</div>
+  <div class="w5r"><button class="wmini" data-big="${m.n}" data-dk="${d.date}" aria-label="The match card" style="padding:0;border:0;background:none">${mvCard(m,d,tot,true)}</button><div class="w5s"><div class="wtm">${esc(H)} <i>vs</i> ${esc(A)}</div>
+  <div class="x5split ${cls}"><span><small>${sl}</small><b>${sv}</b></span><i></i><span class="py"><small>PREDICTED</small><b>${esc(m.score||'')}</b></span></div>${ok}</div></div>
+  <div class="wrs">${rows}</div></div>`;}
+matchCard=mg5Card;
+(function(){function fitAll(){document.querySelectorAll('.mg5 .gcp').forEach(t=>{if(!t.clientWidth||t.scrollWidth<=t.clientWidth+1)return;let f=parseFloat(t.style.fontSize)||15.5;while(t.scrollWidth>t.clientWidth+1&&f>11){f-=.5;t.style.fontSize=f+'px';}});}setInterval(fitAll,900);
+ new MutationObserver(()=>{clearTimeout(fitAll.t);fitAll.t=setTimeout(fitAll,40);}).observe(document.documentElement,{childList:true,subtree:true});setTimeout(fitAll,60);})();
+
 })();
 
 </script>
