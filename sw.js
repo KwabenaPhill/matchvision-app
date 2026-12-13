@@ -9,7 +9,7 @@
 // Logos and pictures are saved on the phone the first time they show, so they always come, even on weak internet.
 // feed.json is still fetched fresh by the app itself (it already shows the last saved picks first).
 // Videos and other websites' files are never kept here (only Google's fonts, so the letters show at once).
-const VERSION = '3.96';
+const VERSION = '3.97';
 const CACHE = 'mv-app-' + VERSION;          // the app itself (renewed with every version)
 const PICS = 'mv-pics';                      // logos + pictures (kept between versions)
 const FONTS = 'mv-fonts';                    // Inter / Outfit letters from Google (kept between versions)
