@@ -1061,6 +1061,8 @@ html body .bkr[data-pv]{display:flex!important;align-items:center;gap:9px!import
 .mg5 .wls .wtx b,.mg5 .wls .wod{color:#8E8E93}.mg5 .wws .wod{color:#30D158}
 </style>
 <style id="mv-ui6">
+/* #322 (Philip 13 Dec 19:35): laptop, iPad, tablet, Telegram full screen: the app stays phone-width in the middle (html,body{max-width:100%} had undone the 480 px) */
+html body{max-width:480px!important;margin-left:auto!important;margin-right:auto!important}
 .vt2{border-radius:18px;overflow:hidden;margin:0 0 12px;background:#0B0B0C;border:1px solid #232327;font-family:Inter,system-ui,sans-serif}
 .vt2 .vh{background:#E9C46E;display:flex;align-items:center;justify-content:space-between;padding:12px 16px}
 .vt2 .vc{display:flex;align-items:center;gap:8px;font:900 23px/1 'MVX Black',Outfit,Inter,sans-serif;color:#111;letter-spacing:-.01em}.vt2 .vc svg{width:30px;height:26px}
@@ -1222,7 +1224,7 @@ window.MVH=function(){var t=(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.i
 // (after every review, every finished match and the results). The app never sends anything back: the bot is the boss.
 // Live scores: the app asks YOUR API-Football (the same key as the laptop) itself while it is open (3.66).
 // Storage: only keys that start with "mv_app_" (never touches other apps).
-const VERSION='3.98';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '3.98' (the laptop reads this line for its "APP UPDATED" message)
+const VERSION='3.99';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '3.99' (the laptop reads this line for its "APP UPDATED" message)
 try{document.getElementById('tver').textContent='v'+VERSION;}catch(e){}
 // 3.51 (Philip, 9 Nov, #MV19/#MV31): Top Picks follow the laptop switch TOPPICKS_ALL_ON (Off = hidden in the app too)
 function tpOn(){try{const x=((typeof feed!=='undefined'&&feed&&feed.settings)||[]).find(s=>s.k==='TOPPICKS_ALL_ON');return !x||x.v!==false;}catch(e){return true;}}
