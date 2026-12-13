@@ -1008,6 +1008,7 @@ html,body{overflow-x:hidden;max-width:100%}img,video{max-width:100%}
 .mvx .ck svg{width:56%;height:56%}
 </style>
 <style id="mv-nomarks">/* #275 (Philip 13 Dec 03:27): the API tracks the results, no Won / Lost / Auto */.mkrow .btn-row,.qmk,[data-a="send"]{display:none!important}</style>
+<style id="mv-tkno">.vtk .tr .mk.p{background:#ECC462!important;color:#0E0E10!important;font-size:11.5px;font-family:Outfit,Inter,sans-serif}</style>
 <meta name="robots" content="noindex,nofollow">
 <base href="https://kwabenaphill.github.io/matchvision-app/">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -1054,7 +1055,7 @@ window.MVH=function(){var t=(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.i
 .rkb{background:#0b0b0c!important;border:1px solid #232327!important}.rkb .bkr{background:#141416!important}.rkb .bkr.cg{border-left-color:#22C55E!important}.rkb .bkr.co{border-left-color:#ECC462!important}.rkb .bkr.cy{border-left-color:#FACC15!important}
 .rkb .bkr .t b{display:block!important;white-space:normal;line-height:1.2}.rkb .bkr .t small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
 .m8sheet .mvx{margin:0}
-#p-elite .summary-grid{grid-template-columns:1fr!important}#p-elite .summary-grid>.sbox:first-child{display:none!important}
+#p-elite .summary-grid{display:none!important}.qmk,[data-a="send"]{display:none!important}#p-video .slipc{cursor:pointer}
 .rkb .bkr .rfc{display:flex;flex-direction:column;align-items:center;gap:5px;flex:none;width:54px;min-width:54px}.rkb .bkr .rfc .cpill{margin:0!important;width:50px;text-align:center;box-sizing:border-box;padding:2px 0}.rkb .bkr .rfc .pill{margin:0!important;width:50px;text-align:center;box-sizing:border-box;padding:2px 0!important;font-size:10.5px!important;white-space:nowrap;overflow:hidden}.rkb .bkr .rfc .pill.live{font-size:9px!important}.rkb .bkr>.o{width:40px;text-align:right;flex:none}.rkb .bkr>.leg{width:16px;min-width:16px;text-align:center;flex:none}
 </style>
 <style id="mv-home5">
@@ -1116,7 +1117,7 @@ window.MVH=function(){var t=(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.i
 // (after every review, every finished match and the results). The app never sends anything back: the bot is the boss.
 // Live scores: the app asks YOUR API-Football (the same key as the laptop) itself while it is open (3.66).
 // Storage: only keys that start with "mv_app_" (never touches other apps).
-const VERSION='3.88';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '3.88' (the laptop reads this line for its "APP UPDATED" message)
+const VERSION='3.89';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '3.89' (the laptop reads this line for its "APP UPDATED" message)
 try{document.getElementById('tver').textContent='v'+VERSION;}catch(e){}
 // 3.51 (Philip, 9 Nov, #MV19/#MV31): Top Picks follow the laptop switch TOPPICKS_ALL_ON (Off = hidden in the app too)
 function tpOn(){try{const x=((typeof feed!=='undefined'&&feed&&feed.settings)||[]).find(s=>s.k==='TOPPICKS_ALL_ON');return !x||x.v!==false;}catch(e){return true;}}
@@ -1977,10 +1978,10 @@ async function prefetchPm(){if(!mbxKey())return;for(const k of [todayKey(),addDa
 setTimeout(prefetchPm,300);setInterval(prefetchPm,4*60000);
 function premTicketHTML(td){const d=dayOf(td.date);const P=td.picks||[];const G={};P.forEach(g=>{const k=g.slip||1;(G[k]=G[k]||[]).push(g);});
   const ks=Object.keys(G).sort((a,b)=>a-b);let won=0,doneAll=true;const wins=[];
-  const mk={w:'✓',l:'✕',v:'✓',p:''};
+  const mk={w:'✓',l:'✕',v:'✓',p:''};let no=0;
   const slips=ks.map(k=>{const sl=G[k];let lost=false,done=true;const odds=sl.reduce((a,g)=>a*((g.void?1:g.odds)||1),1);
     const rows=sl.map(g=>{const m=d?findM(d,g):null;const s=d?premState(g,d):(g.won===true?'w':g.won===false?'l':null);const c=s||'p';if(s==='l')lost=true;else if(s!=='w'&&s!=='v')done=false;
-      return `<div class="tr ${c}"><span class="mk ${c}">${mk[c]}</span><span class="cr2">${m?crestHTML(m.hc,m.home)+crestHTML(m.ac,m.away):''}</span><span class="tt"><b>${esc(g.text)}</b><small>${esc(g.home)} vs ${esc(g.away)}</small></span><span class="od">${g.odds?Number(g.odds).toFixed(2):''}</span></div>`;}).join('');
+      no++;return `<div class="tr ${c}"><span class="mk ${c}">${c==='p'?no:mk[c]}</span><span class="cr2">${m?crestHTML(m.hc,m.home)+crestHTML(m.ac,m.away):''}</span><span class="tt"><b>${esc(g.text)}</b><small>${esc(g.home)} vs ${esc(g.away)}</small></span><span class="od">${g.odds?Number(g.odds).toFixed(2):''}</span></div>`;}).join('');
     if(!lost&&done){won++;wins.push(odds);}if(!lost&&!done)doneAll=false;
     const pill=lost?'<em class="l">LOST</em>':done?'<em class="w">WON</em>':'<em class="p">LIVE</em>';
     return `<div class="ts"><div class="tsh"><b>SLIP ${k}<i>${odds.toFixed(2)} ODDS</i></b>${pill}</div>${rows}</div>`;}).join('');
@@ -2591,7 +2592,7 @@ renderVideo=function(){const el=$('p-video');const d=pickDay();if(!d){el.innerHT
   const n=d.matches.length,ord={live:0,up:1,fin:2};const ms=d.matches.slice().sort((a,b)=>ord[stOf(a,d)]-ord[stOf(b,d)]||String(a.kickoff).localeCompare(String(b.kickoff)));
   const c=k=>ms.filter(m=>stOf(m,d)===k).length;const list=gmF==='all'?ms:ms.filter(m=>stOf(m,d)===gmF);
   let h=`<div class="m8chips">${[['all','All',n],['live','● Live',c('live')],['up','Upcoming',c('up')],['fin','Finished',c('fin')]].map(([k,l,x])=>`<button data-gf="${k}" class="${gmF===k?'on':''}${k==='live'?' lv':''}">${l}<i>${x}</i></button>`).join('')}</div>`;
-  let last='';h+=list.map(m=>{const s=stOf(m,d);const g=s==='live'?'● LIVE NOW':s==='fin'?'FINISHED':'UPCOMING';const t=g!==last?`<div class="m8gh ${s==='live'?'r':''}">${g}</div>`:'';last=g;return t+mvCard(m,d,n);}).join('')||'<div class="card"><p class="empty">No games here.</p></div>';
+  let last='';h+=list.map(m=>{const s=stOf(m,d);const g=s==='live'?'● LIVE NOW':s==='fin'?'FINISHED':'UPCOMING';const t=g!==last?`<div class="m8gh ${s==='live'?'r':''}">${g}</div>`:'';last=g;return t+matchCard(m,d);}).join('')||'<div class="card"><p class="empty">No games here.</p></div>';
   el.innerHTML=h;};
 /* Ranked */
 renderHistory=function(){const el=$('p-history');const d=pickDay();if(!d){el.innerHTML='<div class="card"><p class="empty">No games yet.</p></div>';return;}
@@ -2612,7 +2613,7 @@ document.addEventListener('click',e=>{const pg=e.target.closest('#p-home,#p-vide
   const rl=e.target.closest('[data-rl]');if(rl){e.stopPropagation();rkL=+rl.dataset.rl;renderHistory();return;}
   if(e.target.closest('[data-ns]')){e.stopPropagation();rkNS=!rkNS;renderHistory();return;}
   if(e.target.closest('a[href]'))return;
-  const r=e.target.closest('[data-rk],[data-pin],[data-m]');if(r){e.stopPropagation();e.preventDefault();const d=pickDay();const dd=(r.dataset.dk&&dayOf(r.dataset.dk))||d;const n=String(r.dataset.rk||r.dataset.pin||r.dataset.m);const m=dd&&(dd.matches||[]).find(x=>String(x.n)===n);if(m)cardSheet(dd,m);}},true);
+  const r=e.target.closest('[data-rk],[data-pin],[data-big],[data-m]');if(r){e.stopPropagation();e.preventDefault();const d=pickDay();const dd=(r.dataset.dk&&dayOf(r.dataset.dk))||d;const n=String(r.dataset.rk||r.dataset.pin||r.dataset.big||r.dataset.m);const m=dd&&(dd.matches||[]).find(x=>String(x.n)===n);if(m)cardSheet(dd,m);}},true);
 })();
 
 })();
