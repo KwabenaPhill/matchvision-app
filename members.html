@@ -1109,6 +1109,10 @@ div:has(>[data-ev]),[data-stake],.plsm,[data-act="video"],[data-vlink]{display:n
 #mvGate p{color:#A0A0A8;font-size:15px;line-height:1.45;margin:0 0 18px}
 #mvGate a,#mvGate button{display:block;width:100%;padding:15px;border-radius:16px;border:0;background:#E9C46A;color:#140F06;font-weight:800;
   font-size:16px;text-decoration:none;margin-top:10px;cursor:pointer}
+#mvGate .glogo{width:88px;height:88px;border-radius:22px;display:block;margin:0 auto 18px;animation:glp 1.4s ease-in-out infinite}#mvGate .glogo.still{animation:none}
+@keyframes glp{0%{transform:scale(.92);box-shadow:0 0 0 0 rgba(223,255,79,.45)}50%{transform:scale(1.04);box-shadow:0 0 0 18px rgba(223,255,79,0)}100%{transform:scale(.92);box-shadow:0 0 0 0 rgba(223,255,79,0)}}
+#mvGate .gbar{width:120px;height:4px;border-radius:4px;background:#232327;overflow:hidden;margin:4px auto 0}#mvGate .gbar i{display:block;width:40%;height:100%;background:#DFFF4F;border-radius:4px;animation:gbr 1.1s ease-in-out infinite}
+@keyframes gbr{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
 #mvGate .gsp{width:34px;height:34px;border:3px solid #333;border-top-color:#E9C46A;border-radius:50%;margin:6px auto 0;animation:gsp 1s linear infinite}
 @keyframes gsp{to{transform:rotate(360deg)}}
 </style>
@@ -1147,22 +1151,22 @@ window.MVH=function(){var t=(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.i
 </style>
 </head>
 <body>
-<div id="mvGate"><div class="gbox"><div class="gcr">👑</div><h1>VISION PREMIUM</h1><p id="mvGateTxt">Checking your membership…</p>
-<div class="gsp" id="mvGateSp"></div><div id="mvGateBtn"></div></div></div>
+<div id="mvGate"><div class="gbox"><img class="glogo" id="mvGateLogo" src="media/mv-mark.webp" alt="MV"><h1 id="mvGateH" style="display:none">VISION PREMIUM</h1><p id="mvGateTxt">Loading…</p>
+<div class="gbar" id="mvGateSp"><i></i></div><div id="mvGateBtn"></div></div></div>
 <script>
 (function(){
   var W=window.Telegram&&Telegram.WebApp;try{W&&W.ready();W&&W.expand();W&&W.setHeaderColor&&W.setHeaderColor('#000000');}catch(e){}
   var txt=document.getElementById('mvGateTxt'),sp=document.getElementById('mvGateSp'),bt=document.getElementById('mvGateBtn');
-  function shut(msg,btn){sp.style.display='none';txt.textContent=msg;bt.innerHTML=btn||'';}
+  function shut(msg,btn){sp.style.display='none';txt.textContent=msg;bt.innerHTML=btn||'';var lg=document.getElementById('mvGateLogo');if(lg)lg.classList.add('still');var h=document.getElementById('mvGateH');if(h)h.style.display='';}
   var join='<a href="https://matchvision707.com/vip/" target="_blank" rel="noopener">Join Vision Premium</a>';
   var openBot='<a href="https://t.me/MatchVision707Bot" target="_blank" rel="noopener">Open the Match Vision bot</a>';
   if(!W||!W.initData){shut('The VIP App opens from the VISION PREMIUM channel in Telegram, for members.',join);return;}
-  fetch(MV_API+'/api/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:W.initData}),cache:'no-store'})
+  (function chk(){fetch(MV_API+'/api/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:W.initData}),cache:'no-store'})
     .then(function(r){return r.json();}).then(function(j){
       if(j&&j.member){var g=document.getElementById('mvGate');g.parentNode.removeChild(g);
         var t=document.querySelector('.topr');if(t&&!document.querySelector('.vipbadge')){var b=document.createElement('span');b.className='vipbadge';b.textContent='👑 VIP MEMBER';t.appendChild(b);}
       }else shut((j&&j.name?j.name+', y':'Y')+'our Vision Premium is not active. Join to get today\'s VIP slips, all predictions and live scores.',join);
-    }).catch(function(){shut('No connection to check your membership. Check your internet and open it again.','<button onclick="location.reload()">Try again</button>');});
+    }).catch(function(){setTimeout(chk,3000);});})();   /* 13 Dec 12:07: a slow network keeps loading, no message */
   setInterval(function(){document.querySelectorAll('.card').forEach(function(c){var ct=c.querySelector('.ct');
     if(ct&&/Ready to send|To do now|Weekly results post|Connect|Laptop/.test(ct.textContent))c.style.display='none';});
     document.querySelectorAll('.btn-half,.btn-save').forEach(function(b){if(/Share|Send|send it/.test(b.textContent))b.style.display='none';});},400);
@@ -1802,7 +1806,7 @@ function upCard(d){const it=(d.posts||[]).find(x=>(x.images||[]).length);const i
   return `<button class="upc" data-day="${d.date}"><div class="upimg">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:`<b>${dd.getDate()}</b><small>${MONTHS[dd.getMonth()].slice(0,3)}</small>`}</div><div class="upt"><b>${longDate(d.date)}</b><span class="upg">${esc((d.matches||[]).slice(0,3).map(m=>m.home+' vs '+m.away).join(' · '))}${n>3?` and ${n-3} more`:''}</span>
     <span class="uptags"><span class="pill wait">${n} MATCHES</span>${its.length?`<span class="pill ${done===its.length?'won':'wait'}">${done}/${its.length} POSTS</span>`:''}${d.video_link?'<span class="pill won">VIDEO ✓</span>':''}</span></div></button>`;}
 function upcomingCard(){const L=upcomingDays();return L.length?`<div class="sect" style="margin-top:6px">Coming up</div><div class="uplist">${L.map(upCard).join('')}</div><div style="height:14px"></div>`:'';}
-function renderHome(quiet){const el=$('p-home');el.classList.toggle('noanim',!!quiet);if(!feed){el.innerHTML=`<div class="card tint"><div class="ct">Loading Match Vision…</div><div class="cs" style="margin:0">Getting today's picks. One moment.</div><button class="btn-save w100" data-act="reload">Try again</button></div>`;return;}
+function renderHome(quiet){const el=$('p-home');el.classList.toggle('noanim',!!quiet);if(!feed){el.innerHTML='<div class="m8load"><img class="m8logo" src="media/mv-mark.webp" alt="MV"><div class="m8bar"><i></i></div><span>Loading…</span></div>';return;}
   let d=dayOf(window.mvDay),mvNote='';if(!d){d=todayDay();if(!d||!(d.matches||[]).length){const t0=todayKey();const ds=days().filter(x=>(x.matches||[]).length&&x.date<=t0).sort((a,b)=>a.date<b.date?1:-1);if(ds[0]){d=ds[0];mvNote="Today's games are on the way. Here is <b>"+longDate(d.date)+"</b>.";}}}if(d)window.mvDay=d.date;let body;if(homeView==='matches')body=matchesView(d);else if(homeView==='results')body=resultsView(d);else body=postsView(d)+upcomingCard();
   const all=days().filter(x=>(x.matches||[]).length).sort((a,b)=>a.date<b.date?-1:1);const strip=`<div class="vdays">${all.map(x=>`<button data-hd="${x.date}" class="${d&&x.date===d.date?'on':''}${x.date===todayKey()?' today':''}">${shortDate(x.date).slice(0,3)}<small>${dateOf(x.date).getDate()} ${MONTHS[dateOf(x.date).getMonth()].slice(0,3)}</small></button>`).join('')}</div>`;let mvc='';if(d){const vp0=(d.posts||[]).find(x=>x.group==='video');const im0=vp0&&(vp0.images||[])[0];const lk0=typeof d.video_link==='string'?d.video_link.trim():'';const id0=ytId(lk0);const th0=im0?media(im0):id0?`https://img.youtube.com/vi/${id0}/hqdefault.jpg`:'';mvc=th0?(lk0?`<a class="mvcard" href="${esc(lk0)}" target="_blank" rel="noopener"><img src="${esc(th0)}" alt=""></a>`:`<div class="mvcard"><img src="${esc(th0)}" alt=""></div>`):'';if(mvNote)mvc+=`<p class="muted" style="margin:-2px 0 10px;font-size:13px">${mvNote}</p>`;}let cover='';if(d){const link=typeof d.video_link==='string'?d.video_link.trim():'';const id=ytId(link);const vp=(d.posts||[]).find(x=>x.group==='video');const thumb=vp&&(vp.images||[])[0]?media(vp.images[0]):id?`https://img.youtube.com/vi/${id}/hqdefault.jpg`:'';cover=`<div class="card"><div class="ct">${longDate(d.date)}</div><div class="cs">${esc(d.title||'')}</div>${thumb?`<img class="vthumb" src="${esc(thumb)}" alt="" loading="lazy">`:''}${link?`<a class="btn-save" style="text-align:center;text-decoration:none;display:block" href="${esc(link)}" target="_blank" rel="noopener">▶ Watch on YouTube</a>`:''}${mvNote?`<div class="cs" style="margin:10px 0 0">${mvNote}</div>`:''}</div>`;}el.innerHTML=mvc+summaryBoxes(d)+body;try{const sc=el.querySelector('.vdays'),b=sc&&sc.querySelector('button.on');if(b)sc.scrollLeft=b.offsetLeft-(sc.clientWidth-b.offsetWidth)/2;}catch(e){}}   /* 3.67: the question stays on screen (no blink) */
 // 3.29 (Philip, 30 Oct): a pick still waiting after full time -> tap ✓ or ✕ (also in the banker), then ONE button sends
