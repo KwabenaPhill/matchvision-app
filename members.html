@@ -1087,6 +1087,15 @@ html body .bkr[data-pv]{display:flex!important;align-items:center;gap:9px!import
 .vt2 .vft em{margin-left:auto;font-style:normal;background:#DFFF4F;color:#111;font:900 16px 'MVX Black',Inter,sans-serif;padding:5px 14px;border-radius:999px}
 .vt2 .vh,.vt2 .vh *,.vt2 .tsh,.vt2 .tsh *,.vt2 .vsub,.vt2 .vsub *,.vt2 .vft,.vt2 .vft *,.vt2 .tpk{white-space:nowrap}.vt2 .vh,.vt2 .tsh,.vt2 .vsub,.vt2 .vft{overflow:hidden}.vt2 .vh{gap:10px}.vt2 .vc svg{flex:none}
 .mg5 .wtx small{white-space:nowrap}.mg5 .wtx small .mvk6{display:inline-block!important;flex:none!important;align-self:center}.mvx .lb .lbt{display:inline-block;font:inherit;color:inherit}
+/* #311 (13 Dec 15:49, his pick A, on every list with these rows): each game its own card, space between, live red border, full time green border */
+html body .bkr[data-pv]{margin:0 0 14px!important;border:1px solid #2c2c31!important;border-radius:14px!important;overflow:hidden}
+html body .bkr[data-pv].rkL{border:1.5px solid rgba(255,69,58,.75)!important;box-shadow:0 0 0 3px rgba(255,69,58,.10)}
+html body .bkr[data-pv].rkL .pvhd{background:#2a1416!important}
+html body .bkr[data-pv].rkL .pvtm .sc{color:#FF453A}
+html body .bkr[data-pv].rkF{border-color:rgba(48,209,88,.45)!important}
+/* #312 (13 Dec 15:58, his pick D): one plain box like KICK-OFF, small grey Predicted line, only the LIVE word red */
+.x5split.lv{border-color:#2a2a2e!important}.x5split.lv span:first-child{background:transparent!important}.x5split.lv span:first-child small{color:#FF6B6B!important}
+.x5split .pv5{font:700 10px Inter,sans-serif;color:#8E8E93;letter-spacing:.06em;margin-top:2px;font-style:normal;white-space:nowrap}
 .vt2 .vmv{text-align:center;font:900 italic 22px 'MVX Black',Inter,sans-serif;color:#DFFF4F;margin-top:8px}
 </style>
 <meta name="robots" content="noindex,nofollow">
@@ -1200,7 +1209,7 @@ window.MVH=function(){var t=(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.i
 // (after every review, every finished match and the results). The app never sends anything back: the bot is the boss.
 // Live scores: the app asks YOUR API-Football (the same key as the laptop) itself while it is open (3.66).
 // Storage: only keys that start with "mv_app_" (never touches other apps).
-const VERSION='3.94';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '3.94' (the laptop reads this line for its "APP UPDATED" message)
+const VERSION='3.95';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '3.95' (the laptop reads this line for its "APP UPDATED" message)
 try{document.getElementById('tver').textContent='v'+VERSION;}catch(e){}
 // 3.51 (Philip, 9 Nov, #MV19/#MV31): Top Picks follow the laptop switch TOPPICKS_ALL_ON (Off = hidden in the app too)
 function tpOn(){try{const x=((typeof feed!=='undefined'&&feed&&feed.settings)||[]).find(s=>s.k==='TOPPICKS_ALL_ON');return !x||x.v!==false;}catch(e){return true;}}
@@ -2690,7 +2699,7 @@ function mg5Card(m,d){const L=liveOf(m,d);const st0=L&&L.st;const tot=(d.matches
   return `<div class="wpr ${s==='l'?'wls':''} ${s==='w'?'wws':''}"><span class="wn">${i+1}</span><span class="wtx"><b class="gcp">${esc(typeof shortPk==='function'?shortPk(p.text,m):p.text)}</b><small><span class="mvk6">${esc(i===0?(KIND[(p.rule||{}).t]||'Prediction'):marketOf(p,i))}</span>${cPill(p.chance)}${isP?'<em>👑</em>':''}</small></span><span class="wod">${p.odds?Number(p.odds).toFixed(2):''}</span>${mk}</div>`;}).join('');
  return `<div class="mg5${live?' islive':''}" data-m="${m.n}" data-dk="${d.date}"><div class="whd">${mg5Lg(m)}<span class="wln"><b>${esc(m.league||'')}</b><small>Match ${m.n} · ${ko}</small></span>${pill}</div>
   <div class="w5r"><button class="wmini" data-big="${m.n}" data-dk="${d.date}" aria-label="The match card" style="padding:0;border:0;background:none">${mvCard(m,d,tot,true)}</button><div class="w5s"><div class="wtm">${esc(H)} <i>vs</i> ${esc(A)}</div>
-  <div class="x5split ${cls}"><span><small>${sl}</small><b>${sv}</b></span><i></i><span class="py"><small>PREDICTED</small><b>${esc(m.score||'')}</b></span></div>${ok}</div></div>
+  <div class="x5split x5one ${cls}"><span><small>${sl}</small><b>${sv}</b>${m.score?`<em class="pv5">Predicted ${esc(m.score)}</em>`:''}</span></div>${ok}</div></div>
   <div class="wrs">${rows}</div></div>`;}
 matchCard=mg5Card;
 (function(){function fitAll(){document.querySelectorAll('.mg5 .gcp').forEach(t=>{if(!t.clientWidth||t.scrollWidth<=t.clientWidth+1)return;let f=parseFloat(t.style.fontSize)||15.5;while(t.scrollWidth>t.clientWidth+1&&f>11){f-=.5;t.style.fontSize=f+'px';}});}setInterval(fitAll,900);
@@ -2698,6 +2707,11 @@ matchCard=mg5Card;
 
 
 /* mv-ui6 */
+
+/* #311: live / full-time mark on every game row (his pick A) */
+(function(){function mark(){document.querySelectorAll('.bkr[data-pv]').forEach(r=>{const t=r.querySelector('.pvti');const x=t?t.textContent:'';
+ const L=!!t&&(t.classList.contains('live')||/●|HT/.test(x)),F=!!t&&/FT/.test(x);if(r.classList.contains('rkL')!==L)r.classList.toggle('rkL',L);if(r.classList.contains('rkF')!==F)r.classList.toggle('rkF',F);});}
+ new MutationObserver(()=>{clearTimeout(mark.t);mark.t=setTimeout(mark,40);}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});setInterval(mark,1000);})();
 
 /* 13 Dec 13:12 (#309, Philip: "let members read from the API ... even if I'm offline, the members can read the live
    scores"): in the VIP members app the phone gets the live scores from the members link (Cloudflare), which asks
