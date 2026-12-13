@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<title>Match Vision 3.87</title>
+<title>Match Vision 3.88</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -932,6 +932,82 @@ html,body{max-width:100%;overflow-x:hidden}
 html,body{overflow-x:hidden;max-width:100%}img,video{max-width:100%}
 .vdays button.today{color:#06140A!important;background:var(--acc)!important;border-color:var(--acc)!important}
 </style>
+<style id="mv-ticket">
+.vtk{background:#0E0E10;border:1px solid #232327;border-radius:20px;overflow:hidden;margin:0 0 10px;font-family:Inter,system-ui,sans-serif}
+.vtk .th{display:flex;justify-content:space-between;align-items:center;padding:16px 16px 12px;border-bottom:3px solid #22C55E}
+.vtk .th b{font-family:Outfit,Inter,sans-serif;font-weight:900;font-size:27px;color:#ECC462;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.vtk .th b svg{width:30px;height:26px}
+.vtk .th span{background:#fff;color:#16A34A;font-family:Outfit,Inter,sans-serif;font-weight:900;font-size:19px;padding:5px 12px;border-radius:10px}
+.vtk .th span.wt{background:#1C1C1F;color:#ECC462}
+.vtk .tsub{display:flex;justify-content:space-between;padding:10px 16px 6px;font-family:Outfit,Inter,sans-serif;font-weight:800;font-size:12px;color:#A1A1A6;letter-spacing:.02em}
+.vtk .ts{margin:4px 12px 0}
+.vtk .tsh{display:flex;justify-content:space-between;align-items:center;background:#17171a;border-left:4px solid #ECC462;padding:6px 10px}
+.vtk .tsh b{font-family:Outfit,Inter,sans-serif;font-weight:900;font-size:16px;color:#ECC462}.vtk .tsh b i{font-style:normal;font-size:12px;color:#A1A1A6;margin-left:6px;font-weight:800}
+.vtk .tsh em{font-style:normal;font-family:Outfit,Inter,sans-serif;font-weight:900;font-size:11px;padding:3px 9px;border-radius:99px;color:#fff}
+.vtk .tsh em.l{background:#EF4444}.vtk .tsh em.w{background:#22C55E}.vtk .tsh em.p{background:#2a2a2e;color:#ECC462}
+.vtk .tr{display:flex;align-items:center;gap:8px;padding:7px 4px 7px 2px;border-bottom:1px solid #1d1d21}
+.vtk .tr .mk{width:20px;height:20px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:12px;font-weight:900;color:#fff}
+.vtk .tr .mk.w{background:#22C55E}.vtk .tr .mk.l{background:#EF4444}.vtk .tr .mk.v{background:#8B6B3E}.vtk .tr .mk.p{background:#2a2a2e}
+.vtk .tr .cr2{display:flex;gap:3px;flex:none}.vtk .tr .cr2 img{width:20px;height:20px;object-fit:contain}
+.vtk .tr .tt{flex:1;min-width:0}.vtk .tr .tt b{display:block;font-family:Outfit,Inter,sans-serif;font-weight:900;font-size:14.5px;color:#fff;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vtk .tr .tt small{display:block;font-size:11px;color:#8e8e93;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vtk .tr.l .tt b{color:#9a9aa2}.vtk .tr .od{font-family:Outfit,Inter,sans-serif;font-weight:900;font-size:15px;color:#fff}.vtk .tr.w .od{color:#22C55E}.vtk .tr.l .od{color:#9a9aa2}
+.vtk .tw{display:flex;justify-content:space-between;align-items:center;margin:12px 12px 4px;background:#14532D;border:2px solid #22C55E;border-radius:12px;padding:10px 14px;font-family:Outfit,Inter,sans-serif;font-weight:900;color:#fff}
+.vtk .tw span{font-size:17px}.vtk .tw b{font-size:24px}
+.vtk .tmv{text-align:center;font-family:Outfit,Inter,sans-serif;font-weight:900;font-style:italic;color:#DFFB51;font-size:24px;letter-spacing:-.03em;padding:2px 0 10px}
+</style>
+<style id="mv-ash">
+.leg.lost{color:#8E8E93!important}
+.bkcard.lost{border-color:#3A3A3E!important}
+.mvl,.c-r,.summary-box .bv.c-r,.rchip.lost{color:#8E8E93!important}.rchip.lost{border-color:#3A3A3E!important}
+.secbar.lost{background:#2C2C2E!important;color:#C7C7CC!important}
+.pill.lost,.dpill.lost{background:#2C2C2E!important;border-color:#3A3A3E!important;color:#AEAEB2!important}
+.pst-red .pcard{border-color:#3A3A3E!important;background:#111113!important}
+.pst-red .pcard .pr{border-left-color:#5A5A5E!important;border-color:#2a2a2e!important}.pst-red .pcard .pr .n{background:#5A5A5E!important}
+.vtk .tr .mk.l{background:#3A3A3E!important;color:#AEAEB2!important}.vtk .tsh em.l{background:#3A3A3E!important;color:#C7C7CC!important}
+</style>
+<style id="mv-xcard">
+@font-face{font-family:'MVX Black';src:local('Inter Display Black'),local('InterDisplay-Black'),url('media/fonts/InterDisplay-Black.woff2') format('woff2');font-weight:900}
+@font-face{font-family:'MVX BlackI';src:local('Inter Display Black Italic'),local('InterDisplay-BlackItalic'),url('media/fonts/InterDisplay-BlackItalic.woff2') format('woff2');font-weight:900;font-style:italic}
+@font-face{font-family:'MVX Semi';src:local('Inter SemiBold'),local('Inter-SemiBold'),url('media/fonts/Inter-SemiBold.woff2') format('woff2');font-weight:600}
+.mvx{container-type:inline-size;width:100%;margin:0 0 12px;border-radius:18px;overflow:hidden}
+.mvx .in{--u:calc(100cqw/1280);position:relative;width:100cqw;height:calc(var(--u)*720);
+ background:radial-gradient(calc(var(--u)*900) calc(var(--u)*520) at 50% 38%,#1d2016 0,#101110 55%,#060606 100%);color:#fff;font-family:'MVX Black',Inter,sans-serif;font-weight:900}
+.mvx .ab{position:absolute}
+.mvx .lgi{left:calc(var(--u)*77);top:calc(var(--u)*41);width:calc(var(--u)*78);height:calc(var(--u)*78);border-radius:calc(var(--u)*16);background:#fff;display:grid;place-items:center;overflow:hidden}
+.mvx .lgi img{width:78%;height:78%;object-fit:contain}
+.mvx .lgn{left:calc(var(--u)*170);top:calc(var(--u)*36);font-size:calc(var(--u)*43);line-height:1.2;text-transform:uppercase;white-space:nowrap;max-width:calc(var(--u)*760);overflow:hidden;text-overflow:ellipsis}
+.mvx .ko{left:calc(var(--u)*172);top:calc(var(--u)*88);font:600 calc(var(--u)*23)/1.2 'MVX Semi',Inter,sans-serif;color:#FACC15}
+.mvx.nolg .lgn{left:calc(var(--u)*77)}.mvx.nolg .ko{left:calc(var(--u)*79)}
+.mvx .mv{right:calc(var(--u)*74);top:calc(var(--u)*45);width:calc(var(--u)*80);height:calc(var(--u)*44)}.mvx .mv img{display:block;width:100%;height:100%;object-fit:contain;object-position:right center}
+.mvx .mn{right:calc(var(--u)*76);top:calc(var(--u)*99);font:900 italic calc(var(--u)*25)/1.2 'MVX BlackI',Inter,sans-serif;white-space:nowrap}.mvx .mn em{color:#DFFB51;font-style:inherit}
+.mvx .csl{left:0;right:0;top:calc(var(--u)*128);text-align:center;font-size:calc(var(--u)*19);color:#C9C9CC;letter-spacing:calc(var(--u)*.5)}
+.mvx .sc{left:0;right:0;top:calc(var(--u)*154);text-align:center;font-size:calc(var(--u)*145);line-height:1.15;color:#FAD24B;white-space:nowrap}
+.mvx .lvp{left:50%;transform:translateX(-50%);top:calc(var(--u)*312);padding:calc(var(--u)*8) calc(var(--u)*24);border-radius:999px;font-size:calc(var(--u)*31);line-height:1.15;white-space:nowrap;background:#E5322D;color:#fff}
+.mvx .lvp.ft{background:#fff;color:#000}.mvx .lvp.ht{background:#F59E0B;color:#000}
+.mvx .cr{top:calc(var(--u)*134);width:calc(var(--u)*140);height:calc(var(--u)*134);display:grid;place-items:center;transform:translateX(-50%)}
+.mvx .cr img{width:calc(var(--u)*140);height:calc(var(--u)*134);max-width:none;max-height:none;object-fit:contain;filter:drop-shadow(0 calc(var(--u)*6) calc(var(--u)*14) rgba(0,0,0,.55))}
+.mvx .cr .ini{width:calc(var(--u)*110);height:calc(var(--u)*110);border-radius:50%;background:#1C1C1F;border:1px solid #2A2A2E;display:grid;place-items:center;font-size:calc(var(--u)*36)}
+.mvx .tn{top:calc(var(--u)*296);width:calc(var(--u)*440);transform:translateX(-50%);text-align:center;font-size:calc(var(--u)*40);line-height:1.2;text-transform:uppercase;white-space:nowrap}
+.mvx .to{top:calc(var(--u)*342);width:calc(var(--u)*200);transform:translateX(-50%);text-align:center;font:600 calc(var(--u)*27)/1.2 'MVX Semi',Inter,sans-serif;color:#FACC15}
+.mvx .rw{left:calc(var(--u)*77);width:calc(var(--u)*1126);height:calc(var(--u)*92);border-radius:calc(var(--u)*14);background:#0f1012;border:1px solid #1d1e21;box-sizing:border-box}
+.mvx .rw.r1{border:calc(var(--u)*2.5) solid #22C55E}
+.mvx .rw.r2,.mvx .rw.r3{border-left:calc(var(--u)*5) solid #FACC15}
+.mvx .nb{left:calc(var(--u)*24);top:50%;transform:translateY(-50%);width:calc(var(--u)*42);height:calc(var(--u)*42);border-radius:50%;background:#FACC15;color:#000;display:grid;place-items:center;font-size:calc(var(--u)*22)}
+.mvx .r1 .nb{background:#22C55E}.mvx .rw.r1{border:1px solid #1d1e21;border-left:calc(var(--u)*5) solid #22C55E}.mvx .r1 .nb{left:calc(var(--u)*19)}.mvx .r1 .lb,.mvx .r1 .px{left:calc(var(--u)*79)}.mvx .r2 .nb,.mvx .r3 .nb{left:calc(var(--u)*19)}.mvx .r2 .lb,.mvx .r3 .lb,.mvx .r2 .px,.mvx .r3 .px{left:calc(var(--u)*79)}
+.mvx .lb{left:calc(var(--u)*82);top:calc(var(--u)*9);display:flex;align-items:center;gap:calc(var(--u)*12);font-size:calc(var(--u)*21.5);line-height:1.2;color:#FACC15;white-space:nowrap}
+.mvx .r1 .lb{color:#22C55E}
+.mvx .lb i{font-style:normal;border:calc(var(--u)*1.8) solid currentColor;border-radius:999px;padding:0 calc(var(--u)*7);font-size:calc(var(--u)*15.5);line-height:1.15}
+.mvx .px{left:calc(var(--u)*82);top:calc(var(--u)*42);font-size:calc(var(--u)*37);line-height:1;text-transform:uppercase;white-space:nowrap}
+.mvx .rt{right:calc(var(--u)*20);top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:calc(var(--u)*16)}
+.mvx .od{font:600 calc(var(--u)*34)/1 'MVX Semi',Inter,sans-serif;color:#D6D6DA}
+.mvx .mk{width:calc(var(--u)*46);height:calc(var(--u)*46);border-radius:50%;background:rgba(255,255,255,.09);display:grid;place-items:center;font-size:calc(var(--u)*24);line-height:1}
+.mvx .mk svg{width:62%;height:62%}
+.mvx .ck{width:calc(var(--u)*48);height:calc(var(--u)*48);border-radius:50%;display:grid;place-items:center;background:#2a2a2e;color:#8e8e93;font-size:calc(var(--u)*24)}
+.mvx .ck.w,.mvx .ck.up{background:#16A34A;color:#fff}.mvx .ck.l,.mvx .ck.dn{background:#3A3A3E;color:#AEAEB2}.mvx .ck.v{background:#8B6B3E;color:#fff}
+.mvx .ck svg{width:56%;height:56%}
+</style>
+<style id="mv-nomarks">/* #275 (Philip 13 Dec 03:27): the API tracks the results, no Won / Lost / Auto */.mkrow .btn-row,.qmk,[data-a="send"]{display:none!important}</style>
 </head>
 <body>
 <header class="app-top"><div class="brand"><span class="blogo" id="hLogo"><img src="icons/icon-192.png" alt=""></span><div><div class="bn">MATCH <b>VISION</b></div><div class="bd" id="hDate"></div></div></div><span class="topr"><span class="tver" id="tver">v3.67</span><button class="askbtn" id="askBtn" aria-label="Ask the bot"><svg viewBox="0 0 40 40" width="22" height="22"><rect x="9" y="13" width="22" height="17" rx="5" fill="#29A9EB"/><circle cx="15.5" cy="21" r="2.6" fill="#fff"/><circle cx="24.5" cy="21" r="2.6" fill="#fff"/><path d="M16 26.5h8" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M20 13V8" stroke="#29A9EB" stroke-width="2"/><circle cx="20" cy="7" r="2.2" fill="#DFFB51"/></svg>Ask</button></span></header>
@@ -961,7 +1037,7 @@ html,body{overflow-x:hidden;max-width:100%}img,video{max-width:100%}
 // (after every review, every finished match and the results). The app never sends anything back: the bot is the boss.
 // Live scores: the app asks YOUR API-Football (the same key as the laptop) itself while it is open (3.66).
 // Storage: only keys that start with "mv_app_" (never touches other apps).
-const VERSION='3.87';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '3.87' (the laptop reads this line for its "APP UPDATED" message)
+const VERSION='3.88';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '3.88' (the laptop reads this line for its "APP UPDATED" message)
 try{document.getElementById('tver').textContent='v'+VERSION;}catch(e){}
 // 3.51 (Philip, 9 Nov, #MV19/#MV31): Top Picks follow the laptop switch TOPPICKS_ALL_ON (Off = hidden in the app too)
 function tpOn(){try{const x=((typeof feed!=='undefined'&&feed&&feed.settings)||[]).find(s=>s.k==='TOPPICKS_ALL_ON');return !x||x.v!==false;}catch(e){return true;}}
@@ -1187,7 +1263,9 @@ function dayCount(d){let w=0,l=0,p=0;for(const m of d.matches||[]){const L=liveO
 function safestCount(d){let w=0,n=0;for(const m of d.matches||[]){const p=(m.picks||[])[0];if(!p)continue;const s=pickState(p,0,m,d,liveOf(m,d));if(s==='w'){w++;n++;}else if(s==='l')n++;}return {w,n};}
 function bankerState(d){if(!d.banker||!d.banker.games)return null;if(d.results&&d.results.banker&&d.results.banker.won!=null)return d.results.banker.won?'w':'l';
   let all=true;for(const g of d.banker.games){const m=(d.matches||[]).find(x=>x.n===g.n);if(!m)return null;const i=(m.picks||[]).findIndex(p=>p.text===(g.pick&&g.pick.text));const s=i<0?null:pickState(m.picks[i],i,m,d,liveOf(m,d));if(s==='l')return 'l';if(s!=='w')all=false;}return all?'w':null;}
-function koDate(m,d){const t=String(m.kickoff||'').match(/^(\d{1,2}):(\d{2})$/);if(!t)return null;const x=dateOf(m.date||d.date);x.setHours(+t[1],+t[2],0,0);return x;}
+function koT(k,ds){const t=String(k||'').match(/^(\d{1,2}):(\d{2})$/);if(!t||!ds)return k||'';const p=String(ds).split('-');const x=new Date(Date.UTC(+p[0],+p[1]-1,+p[2],+t[1],+t[2]));return String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0');}
+function koZ(){return new Date().getTimezoneOffset()?'your time':'GMT';}
+function koDate(m,d){const t=String(m.kickoff||'').match(/^(\d{1,2}):(\d{2})$/);if(!t)return null;const p=String(m.date||d.date).split('-');return new Date(Date.UTC(+p[0],+p[1]-1,+p[2],+t[1],+t[2]));}
 function firstKick(d){const ks=(d.matches||[]).map(m=>koDate(m,d)).filter(Boolean).sort((a,b)=>a-b);return ks[0]||null;}
 function mState(m,d){const L=liveOf(m,d);if(L&&['LIVE','HT'].includes(L.st))return 'live';if(L&&L.st==='FT')return 'fin';if(L&&['PST','CANC','NF'].includes(L.st))return 'fin';const ko=koDate(m,d);if(ko&&Date.now()-ko>130*60e3)return 'fin';return 'up';}
 const KIND={g:'Goals',g1:'First half',win:'Result',dc:'Win or draw',draw:'Result',btts:'BTTS',ts:'Team goals',stat:'Corners and cards'};
@@ -1368,8 +1446,8 @@ function openPostSheet(d,it){openSheet(`<div class="modal-title">${esc(it.title)
 
 // ---------- the match card (Home and day pages) ----------
 let openMatch=new Set(),matchFilter='all';
-function legMark(s){return s==='v'?'<span class="leg vw">✔</span>':s==='w'?'<span class="leg won">✔</span>':s==='l'?'<span class="leg lost">✘</span>':s==='up'?'<span class="leg up">↑</span>':s==='dn'?'<span class="leg dn">↓</span>':'<span class="leg wait">•</span>';}
-function statePill(L,m){if(!L||L.st==='NS')return `<span class="pill wait">${esc(m.kickoff||'--:--')}</span>`;if(L.st==='LIVE')return `<span class="pill live">LIVE ${L.min?L.min+"'":''}</span>`;if(L.st==='HT')return '<span class="pill live">HT</span>';if(L.st==='PST')return '<span class="pill wait">POSTPONED (void)</span>';if(L.st==='CANC')return '<span class="pill wait">CANCELLED</span>';if(L.st==='NF')return '<span class="pill wait">CHECK</span>';return '<span class="pill wait">FT</span>';}
+function legMark(s){return s==='v'?'<span class="leg vw">✔</span>':s==='w'?'<span class="leg won">✔</span>':s==='l'?'<span class="leg lost">✖</span>':s==='up'?'<span class="leg up">↑</span>':s==='dn'?'<span class="leg dn">↓</span>':'<span class="leg wait">•</span>';}
+function statePill(L,m){if(!L||L.st==='NS')return `<span class="pill wait">${esc(koT(m.kickoff,m.date)||'--:--')}</span>`;if(L.st==='LIVE')return `<span class="pill live">LIVE ${L.min?L.min+"'":''}</span>`;if(L.st==='HT')return '<span class="pill live">HT</span>';if(L.st==='PST')return '<span class="pill wait">POSTPONED (void)</span>';if(L.st==='CANC')return '<span class="pill wait">CANCELLED</span>';if(L.st==='NF')return '<span class="pill wait">CHECK</span>';return '<span class="pill wait">FT</span>';}
 function premSetOf(d){if(!prem)return [];const x=(prem.days||[]).find(p=>p.date===d.date);return x?x.picks||[]:[];}
 // 3.10.7 (Philip, 20 Oct): a finished match with a pick nobody could decide: two small buttons right on the pick
 function quickMark(d,m,i){const k=`${d.date}|${m.n}.${i+1}`;return `<span class="qmk"><button class="qmb w" data-qmk="w" data-k="${k}" aria-label="Won">✓</button><button class="qmb l" data-qmk="l" data-k="${k}" aria-label="Lost">✕</button></span>`;}
@@ -1379,7 +1457,7 @@ function matchCard(m,d){const L=liveOf(m,d),live=L&&['LIVE','HT'].includes(L.st)
   const picks=ord.map(({p,i,s},j)=>{const isP=pr.some(x=>x.n===m.n&&x.text===p.text);
     return `<div class="game pkrow ${s==='l'?'pklost':''}"><span class="pnum ${i===0?'first':''}">${i+1}</span><div class="gm"><b class="oneline">${i===0?'<span class="mtag">SAFEST</span>':''}${isP?'<span class="mtag gold">👑</span>':''}${esc(shortPk(p.text,m))}${cPill(p.chance)}</b><small>${esc(i===0?(KIND[(p.rule||{}).t]||'Prediction'):marketOf(p,i))}</small></div>${SET.showOdds&&p.odds?`<span class="od">${Number(p.odds).toFixed(2)}</span>`:''}<div class="tm" style="width:auto">${(!s&&L&&['FT','NF'].includes(L.st))?quickMark(d,m,i):legMark(s)}</div></div>`;}).join('');
   const ht=L&&L.hh!=null&&L.st!=='NS'?` · HT ${L.hh}-${L.ha}`:'';
-  return `<div class="card slipc" data-m="${m.n}" data-dk="${d.date}" style="padding:14px"><div class="sliphd" style="margin-bottom:8px"><div class="sn"><b class="lgname">${esc(m.league||'')}</b><span>Match ${m.n} · ${esc(m.kickoff||'')}${m.date&&m.date!==d.date?' · '+shortDate(m.date):''}${ht}</span></div><div style="flex:none;margin-left:auto">${statePill(L,m)}</div></div>
+  return `<div class="card slipc" data-m="${m.n}" data-dk="${d.date}" style="padding:14px"><div class="sliphd" style="margin-bottom:8px"><div class="sn"><b class="lgname">${esc(m.league||'')}</b><span>Match ${m.n} · ${esc(koT(m.kickoff,m.date||d.date))}${m.date&&m.date!==d.date?' · '+shortDate(m.date):''}${ht}</span></div><div style="flex:none;margin-left:auto">${statePill(L,m)}</div></div>
     <div class="mrow2"><button class="minicard" data-big="${m.n}" data-dk="${d.date}" aria-label="The match card">${mvCard(m,d,(d.matches||[]).length,true)}</button><div class="mright"><div class="tms one"><b>${esc(shortTeam(m.home))} <i class="vsx">vs</i> ${esc(shortTeam(m.away))}</b></div><div class="mrow scoreonly">${sc}</div></div></div><div class="glist" style="margin-top:10px">${picks}</div></div>`;}
 function matchesView(d){if(!d)return `<div class="card"><p class="empty">No Match Vision games for this day.</p></div>`;const now=new Date();const fk=firstKick(d);let banner='';
   const ms=(d.matches||[]).slice().sort((a,b)=>SET.sort==='video'?((a.n||0)-(b.n||0)):SET.sort==='league'?String(a.league).localeCompare(String(b.league))||String(a.kickoff).localeCompare(String(b.kickoff)):String(a.kickoff||'99').localeCompare(String(b.kickoff||'99'))||a.n-b.n);
@@ -1401,10 +1479,10 @@ function matchesView(d){if(!d)return `<div class="card"><p class="empty">No Matc
 function legSheet(d,m){
   // 3.3: like Sure Stake - tap Won or Lost on any pick; your tap always wins. "Send to the laptop" puts it in the results and posts.
   const render=()=>{const L=liveOf(m,d);const unsent=(m.picks||[]).slice(0,3).some((p,i)=>{const x=MARKS[`${d.date}|${m.n}.${i+1}`];return x&&!x.sent;});
-    $('sheetBox').innerHTML=`<div class="modal-title">${esc(m.home)} vs ${esc(m.away)}</div><p class="muted" style="margin-bottom:10px"><b class="lgname">${esc(m.league||'')}</b> · ${esc(m.kickoff||'')} · Match ${m.n}</p>
+    $('sheetBox').innerHTML=`${mvCard(m,d,(d.matches||[]).length,true)}<div class="modal-title" style="margin-top:12px">${esc(m.home)} vs ${esc(m.away)}</div><p class="muted" style="margin-bottom:10px"><b class="lgname">${esc(m.league||'')}</b> · ${esc(koT(m.kickoff,m.date||d.date))} · Match ${m.n}</p>
     ${L&&L.st&&!['NS','NF'].includes(L.st)?`<div class="statrow"><span>Score</span><b>${L.st==='LIVE'?(L.min?L.min+"'":'Live'):L.st==='PST'?'Postponed':L.st} ${L.st==='PST'?'':`${L.gh??0}-${L.ga??0}`}</b></div>${L.hh!=null?`<div class="statrow"><span>Half time</span><b>${L.hh}-${L.ha}</b></div>`:''}${L.corners!=null?`<div class="statrow"><span>Corners</span><b>${L.corners}</b></div>`:''}${L.cards!=null?`<div class="statrow"><span>Cards</span><b>${L.cards}</b></div>`:''}<div class="statrow"><span>From</span><b>${L.src==='phone-af'?'Your API (this phone)':esc(L.src||'The laptop')} · ${fmtT(new Date(L.at||Date.now()))}</b></div>`:`<p class="muted">${L&&L.st==='NF'?'No scoreboard has this match. Mark the picks yourself below.':'Not started yet. The score comes in by itself.'}</p>`}
     ${m.score?`<div class="statrow"><span>Correct score</span><b>${esc(m.score)}</b></div>`:''}
-    ${(m.picks||[]).slice(0,3).map((p,i)=>{const s=pickState(p,i,m,d,L);const mk=markOf(d,m,i);return `<div class="mkrow"><div class="mkt"><span class="pnum">${i+1}</span><span><b>${esc(p.text)}</b><small>${s==='w'?'<em class="okc">✔ Won</em>':s==='l'?'<em class="noc">✘ Lost</em>':s==='up'?'↑ Winning now':s==='dn'?'↓ Losing now':/\b(corners?|cards?)\b/i.test(p.text)?'Waiting for the match numbers':'Waiting'}${mk?' · set by you':p.mine?' · set by you (laptop)':s?' · automatic':''}</small></span></div>
+    ${(m.picks||[]).slice(0,3).map((p,i)=>{const s=pickState(p,i,m,d,L);const mk=markOf(d,m,i);return `<div class="mkrow"><div class="mkt"><span class="pnum">${i+1}</span><span><b>${esc(p.text)}</b><small>${s==='w'?'<em class="okc">✔ Won</em>':s==='l'?'<em class="noc">✖ Lost</em>':s==='up'?'↑ Winning now':s==='dn'?'↓ Losing now':/\b(corners?|cards?)\b/i.test(p.text)?'Waiting for the match numbers':'Waiting'}${mk?' · set by you':p.mine?' · set by you (laptop)':s?' · automatic':''}</small></span></div>
       <div class="btn-row"><button class="res-btn w ${mk==='w'?'on':''}" data-mk="w" data-i="${i}">Won</button><button class="res-btn l ${mk==='l'?'on':''}" data-mk="l" data-i="${i}">Lost</button><button class="res-btn ${!mk?'on':''}" data-mk="auto" data-i="${i}">Auto</button></div></div>`;}).join('')}
     ${unsent?`<button class="btn-save w100" data-a="send" style="margin-top:6px">Send my marks to the laptop (results and posts)</button>`:''}
     <div class="btn-row"><button class="btn-half" data-a="web">Live score ↗</button><button class="btn-half" data-a="no">Close</button></div>`;};
@@ -1421,8 +1499,8 @@ function copyPicks(d){const t=['MATCH VISION · '+longDate(d.date),''].concat((d
 function resultsView(d){if(!d)return `<div class="card"><p class="empty">No results yet.</p></div>`;const c=dayCount(d),s=safestCount(d),bk=bankerState(d);
   const wins=(d.posts||[]).filter(it=>it.group==='results'&&SET.groups.results!==false);
   let h=`<div class="card"><div class="ct">${longDate(d.date)}</div><div class="statrow"><span>Safest picks</span><b>${s.n?`<span class="${s.w?'mvw':'mvl'}">${s.w} of ${s.n} won</span>`:'Waiting'}</b></div><div class="statrow"><span>All predictions</span><b>${c.w+c.l?`<span class="mvw">${c.w} won</span> · <span class="mvl">${c.l} lost</span>`:'Waiting'}${c.p?` · ${c.p} to play`:''}</b></div>
-    ${d.banker&&d.banker.games?`<div class="statrow"><span>${Number(d.banker.total||0).toFixed(2)} odds banker</span><b class="${bk==='w'?'mvw':bk==='l'?'mvl':''}">${bk==='w'?'✔ WON':bk==='l'?'✘ LOST':'Waiting'}</b></div>`:''}
-    ${d.results&&d.results.correct_scores!=null?`<div class="statrow"><span>Correct scores right</span><b>${esc(d.results.correct_scores)}</b></div>`:''}
+    ${d.banker&&d.banker.games?`<div class="statrow"><span>${Number(d.banker.total||0).toFixed(2)} odds banker</span><b class="${bk==='w'?'mvw':bk==='l'?'mvl':''}">${bk==='w'?'✔ WON':bk==='l'?'✖ LOST':'Waiting'}</b></div>`:''}
+    ${d.results&&d.results.correct_scores!=null?`<div class="statrow"><span>Correct scores right</span><b class="${+d.results.correct_scores>0?'mvw':''}">${esc(d.results.correct_scores)}</b></div>`:''}
     ${(()=>{const p=dayPL(d);let pp=0;const px=prem&&(prem.days||[]).find(x=>x.date===d.date);if(px)pp=premPL(px);if(!p.has&&!pp)return '';const tot=p.all+p.bank+pp;
       return `<div class="statrow" data-stake="1"><span>Profit today<br><small class="muted">Safest ${plC(p.safe)} · Singles ${plC(p.top)} · All ${plC(p.all)}${d.banker&&d.banker.games?' · Banker '+plC(p.bank):''}${px?' · Premium '+plC(pp):''}</small></span><b class="${tot>=0?'mvw':'mvl'}">${plTxt(tot)}</b></div>`;})()}</div>`;
   if(wins.length)h+=`<div class="card"><div class="ct">Ready to send</div><div class="cs">Winning pictures from the laptop. Tap a button to post.</div>${wins.map(it=>todoRow(d,it,false)).join('')}</div>`;
@@ -1438,7 +1516,7 @@ function resultsView(d){if(!d)return `<div class="card"><p class="empty">No resu
     if(eg.length)h+=weeklyBlock(Object.assign({},wk,{games:eg}));}catch(e){}
   const td0=premDay(d),pdone=td0&&premDone(td0),plost=pdone&&(td0.picks||[]).some(g=>premWon(g,d)===false);   // 3.52 (C1)
   if(won.length||(pdone&&!plost))h+=`<div class="secbar"><span>✅ WON</span><b>${won.length}</b></div>`+(pdone&&!plost?premBlock(td0,true):'')+won.map(m=>csOf(m)?`<div class="cswin"><div class="csh">🎯 CORRECT SCORE WIN · BIG WIN</div>${matchCard(m,d)}<button class="btn-save w100 csbtn" data-winshare2="${m.n}" data-dk="${d.date}">↗ Share this correct score win</button></div>`:matchCard(m,d)+(SET.winInResults!==false?winTicket(m,d):'')).join('');
-  if(lost.length||plost)h+=`<div class="secbar lost"><span>✘ LOST</span><b>${lost.length}</b></div>`+(plost?`<div class="secbar lost" style="margin-top:6px"><span>👑 VIP LOST</span><b></b></div>`+premBlock(td0,true):'')+lost.map(m=>matchCard(m,d)).join('');
+  if(lost.length||plost)h+=`<div class="secbar lost"><span>✖ LOST</span><b>${lost.length}</b></div>`+(plost?`<div class="secbar lost" style="margin-top:6px"><span>👑 VIP LOST</span><b></b></div>`+premBlock(td0,true):'')+lost.map(m=>matchCard(m,d)).join('');
   // 3.7.1: the Vision Premium slip goes to Results (pinned at the top) only when ALL its games are done
   // 3.52 (C1, Philip 11 Nov): VIP Won = top of WON, VIP Lost = top of LOST (above)
   return h;}
@@ -1516,17 +1594,17 @@ function premSlips(td,d){const P=td.picks||[];const G={};P.forEach(g=>{const k=g
   for(const k of ks){const sl=G[k];let w=0,lost=false,done=true;
     const rows=sl.map(g=>{const m=findM(d,g);const s=premState(g,d);if(s==='w'||s==='v')w++;else if(s==='l')lost=true;else done=false;return pinRow(d,m,g.text,g.odds,s);}).join('');
     const odds=sl.reduce((a,g)=>a*((g.void?1:g.odds)||1),1);
-    let pill;if(lost){pill='<span class="pill" style="background:#EF4444;color:#fff">LOST</span>';dayU-=1;}
+    let pill;if(lost){pill='<span class="pill" style="background:#3A3A3E;color:#C7C7CC">LOST</span>';dayU-=1;}
     else if(done){pill=`<span class="pill" style="background:#22C55E;color:#fff">WON</span>`;dayU+=odds-1;wonN++;winO+=odds;}
     else{pill=`<span class="pill wait">${w}/${sl.length} WON</span>`;allDone=false;}
     h+=`<div class="bkcard" style="margin-bottom:10px"><div class="bkh col"><b style="white-space:nowrap">SLIP ${esc(k)} · ${odds.toFixed(2)} ODDS</b>${pill}</div>${rows}</div>`;}
   // 4.90.0 app 3.87 (#232, Philip 12 Dec 04:36 "No more unit"): the winning slips' odds ADDED, 0 won = WE GO AGAIN
-  if(allDone)h+=wonN?`<div class="card" style="display:flex;justify-content:space-between;align-items:center;margin:0 0 12px;background:#14532D;border:2px solid #16A34A"><b>WINNING ODDS</b><b style="font-size:20px">${winO.toFixed(2)}</b></div>`:`<div class="card" style="text-align:center;margin:0 0 12px;background:#3B1010;border:2px solid #EF4444"><b>WE GO AGAIN</b></div>`;
+  if(allDone)h+=wonN?`<div class="card" style="display:flex;justify-content:space-between;align-items:center;margin:0 0 12px;background:#14532D;border:2px solid #16A34A"><b>WINNING ODDS</b><b style="font-size:20px">${winO.toFixed(2)}</b></div>`:`<div class="card" style="text-align:center;margin:0 0 12px;background:#1C1C1F;border:2px solid #3A3A3E"><b>WE GO AGAIN</b></div>`;
   return h;}
 function winTicket(m,d){return `<button class="btn-save w100" data-winshare2="${m.n}" data-dk="${d.date}" style="margin:-4px 0 14px">↗ Share this win (picture + text)</button>`;}
 function bankerBlock(d,st){const bk=d.banker;const rows=bk.games.map(g=>{const m=(d.matches||[]).find(x=>x.n===g.n)||{};const i=(m.picks||[]).findIndex(p=>p.text===(g.pick&&g.pick.text));const s=i<0?null:pickState(m.picks[i],i,m,d,liveOf(m,d));const L=m.n?liveOf(m,d):null;
     return `<div class="bkr one"${m.n?` data-pin="${m.n}" data-dk="${d.date}"`:''}>${pinCrests(m)}<span class="t"><b><span class="pkn">${esc(shortPk((g.pick||{}).text||'',m))}</span>${cPill((g.pick||{}).p!=null?(g.pick||{}).p:cfOf(d,m,(g.pick||{}).text))}</b><small class="rowl"><span class="tmn">${esc(shortTeam(m.home||''))}</span>${L&&L.gh!=null?`<b class="sc ${mState(m,d)==='live'?'lv':''}">${L.gh}-${L.ga}</b>`:'<i class="vsx">vs</i>'}<span class="tmn">${esc(shortTeam(m.away||''))}</span>${m.n?statePill(L,m):''}</small></span>${g.odds?`<span class="o">${Number(g.odds).toFixed(2)}</span>`:''}${(!s&&i>=0&&L&&['FT','NF'].includes(L.st))?quickMark(d,m,i):legMark(s)}</div>`;}).join('');
-  return `<div class="bkcard ${st==='w'?'won':st==='l'?'lost':''}"><div class="bkh"><b>${Number(bk.total||0).toFixed(2)} ODDS BANKER</b><span class="pill ${st==='w'?'won':'wait'}">${st==='w'?'✔ WON':st==='l'?'✘ LOST':'WAITING'}</span></div>${rows}${st==='w'?`<button class="btn-save w100" data-card="bankerwon" data-dk="${d.date}" style="margin-top:10px">↗ Share the banker WIN</button>`:''}</div>`;}
+  return `<div class="bkcard ${st==='w'?'won':st==='l'?'lost':''}"><div class="bkh"><b>${Number(bk.total||0).toFixed(2)} ODDS BANKER</b><span class="pill ${st==='w'?'won':'wait'}">${st==='w'?'✔ WON':st==='l'?'✖ LOST':'WAITING'}</span></div>${rows}${st==='w'?`<button class="btn-save w100" data-card="bankerwon" data-dk="${d.date}" style="margin-top:10px">↗ Share the banker WIN</button>`:''}</div>`;}
 async function shareWin(d,n,p){const m=(d.matches||[]).find(x=>String(x.n)===String(n));if(!m||!m.win)return;toast('Getting the picture…',1400);const f=await fileOf(m.win.img,`win-${d.date}-${n}`);await shareTo(p==='wa'?'wa':'ig',winFmt(m.win.text||'',p==='wa'?'wa':'tg'),f?[f]:[]);}
 
 // ---------- HOME ----------
@@ -1713,13 +1791,25 @@ function pkMark(d,m,p){try{if(SET.pickMarks===false||!m||!p)return '';const t=St
   if(d.banker&&(d.banker.games||[]).some(g=>g.n===m.n&&g.pick&&g.pick.text===t))return '<span class="mk em">🏦</span>';
   if((d.top_picks||[]).some(g=>g.n===m.n&&g.text===t))return '<span class="mk em">⭐</span>';
   if(d.bonus&&(d.bonus.picks||[]).some(g=>findM(d,g)===m&&g.text===t))return `<span class="mk">${SVG.tg}</span>`;}catch(e){}return '';}
+function mvxFit(t,base,maxc){const n=String(t||'').length;return n<=maxc?base:Math.max(base*0.62,base*maxc/n);}
+function mvxLg(m){const nm=String(m.league||'').trim();return nm?'media/leagues/'+encodeURIComponent(nm.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''))+'.png':'';}
 function mvCard(m,d,total,mini){const L=liveOf(m,d);const live=L&&['LIVE','HT'].includes(L.st),fin=L&&L.st==='FT';const o=m.odds||[];
-  const lv=live?`<span class="lv">${L.st==='HT'?'HT':'LIVE '+(L.min?L.min+"'":'')} ${L.gh}-${L.ga}</span>`:fin?`<span class="lv ft">FT ${L.gh}-${L.ga}</span>`:'';
-  return `<div class="mvc" ${mini?'':`data-m="${m.n}" data-dk="${d.date}"`}><div class="hd"><div class="lg"><b>${esc(m.league||'')}</b><small>Kick-off ${esc(m.kickoff||'--:--')} GMT</small></div><div class="mn"><i>MV.</i><span>MATCH <em>${m.n}/${total}</em></span></div></div>
-    <div class="mid"><div class="tm"><div class="cr">${crestHTML(m.hc,m.home)}</div><div class="tn">${esc(shortTeam(m.home))}</div>${o[0]?`<div class="to">${Number(o[0]).toFixed(2)}</div>`:''}</div>
-      <div class="cs"><small>Correct score</small><b>${esc(m.score||'-')}</b>${lv}</div>
-      <div class="tm"><div class="cr">${crestHTML(m.ac,m.away)}</div><div class="tn">${esc(shortTeam(m.away))}</div>${o[2]?`<div class="to">${Number(o[2]).toFixed(2)}</div>`:''}</div></div>
-    <div class="pks">${(m.picks||[]).slice(0,3).map((p,i)=>{const s=pickState(p,i,m,d,L);return `<div class="pk"><span class="nb">${i+1}</span><span class="tx"><small>${esc(m.labels&&m.labels[i]||marketOf(p,i))}</small><b>${esc(shortPick(p.text))}</b></span>${pkMark(d,m,p)}${SET.showOdds&&p.odds?`<span class="po">${Number(p.odds).toFixed(2)}</span>`:''}<span class="ck ${s||'wait'}">${s==='w'?'✓':s==='l'?'✕':s==='up'?'↑':s==='dn'?'↓':'•'}</span></div>`;}).join('')}</div></div>`;}
+  const u=x=>`calc(var(--u)*${x})`;const lg=mvxLg(m);
+  const ko=(typeof koT==='function')?`${koT(m.kickoff,m.date||d.date)} ${koZ()}`:`${esc(m.kickoff||'--:--')} GMT`;
+  const lv=live?`<div class="ab lvp ${L.st==='HT'?'ht':''}">${L.st==='HT'?'HT':'LIVE '+(L.min?L.min+"'":'')} ${L.gh}-${L.ga}</div>`:fin?`<div class="ab lvp ft">FT ${L.gh}-${L.ga}</div>`:'';
+  const sc=String(m.score||'').match(/\d+/g);const scs=sc&&sc.length>=2?`${sc[0]} - ${sc[1]}`:esc(m.score||'-');
+  const tick=s=>s==='w'||s==='v'?'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>':s==='l'?'<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>':s==='up'?'↑':s==='dn'?'↓':'<span style="width:22%;height:22%;border-radius:50%;background:currentColor;display:block"></span>';
+  const team=(nm,c,x,od)=>{const t=String(nm||'').toUpperCase();return `<div class="ab cr" style="left:${u(x)}">${crestHTML(c,nm)}</div><div class="ab tn" style="left:${u(x)};font-size:${u(mvxFit(t,40,18))}">${esc(t)}</div>${od?`<div class="ab to" style="left:${u(x)}">${Number(od).toFixed(2)}</div>`:''}`;};
+  const LB=['SAFEST PICK','SECOND PICK','THIRD PICK'];
+  const rows=(m.picks||[]).slice(0,3).map((p,i)=>{const s=pickState(p,i,m,d,L)||'wait';const t=String(p.text||'').toUpperCase();const ch=p.chance!=null?Math.round(p.chance*100):p.p!=null?Math.round(p.p*100):null;
+    return `<div class="ab rw r${i+1}" style="top:${u(381+i*105)}"><span class="ab nb">${i+1}</span><span class="ab lb">${esc(String(m.labels&&m.labels[i]||LB[i]).toUpperCase())}${ch!=null?`<i>${ch}%</i>`:''}</span>
+      <span class="ab px" style="font-size:${u(mvxFit(t,37,34))}">${esc(t)}</span><span class="ab rt">${pkMark(d,m,p)}${p.odds?`<span class="od">${Number(p.odds).toFixed(2)}</span>`:''}<span class="ck ${s}">${tick(s)}</span></span></div>`;}).join('');
+  return `<div class="mvx mvc-x${lg?'':' nolg'}" ${mini?'':`data-m="${m.n}" data-dk="${d.date}"`}><div class="in">
+    ${lg?`<div class="ab lgi"><img src="${esc(lg)}" alt="" onerror="this.closest('.mvx').classList.add('nolg');this.parentNode.remove()"></div>`:''}
+    <div class="ab lgn">${esc(m.league||'')}</div><div class="ab ko">Kick-off ${ko}</div>
+    <div class="ab mv"><img src="media/mv-mark.webp" alt="MV."></div><div class="ab mn">MATCH <em>${m.n}/${total}</em></div>
+    <div class="ab csl">CORRECT SCORE</div><div class="ab sc">${scs}</div>${lv}
+    ${team(m.home,m.hc,312,o[0])}${team(m.away,m.ac,966,o[2])}${rows}</div></div>`;}
 function renderVideo(){const el=$('p-video');if(!feed){el.innerHTML='<div class="card"><p class="empty">No videos yet.</p></div>';return;}
   const all=days().slice().sort((a,b)=>a.date<b.date?-1:1);if(!vday||!dayOf(vday)){const td=todayDay();vday=td?td.date:(all[0]||{}).date;}const d=dayOf(vday);
   const chips=`<div class="vdays">${all.map(x=>`<button data-vd="${x.date}" class="${x.date===vday?'on':''}${x.date===todayKey()?' today':''}">${shortDate(x.date).slice(0,3)}<small>${dateOf(x.date).getDate()} ${MONTHS[dateOf(x.date).getMonth()].slice(0,3)}</small></button>`).join('')}</div>`;
@@ -1805,8 +1895,22 @@ async function prefetchPm(){if(!mbxKey())return;for(const k of [todayKey(),addDa
       if(!url){let b=await pmCacheGet(pic.path);if(!b){const r=await mbx(pic.path,true);if(!r.ok)continue;b=await r.blob();pmCachePut(pic.path,b);}url=PMX[pic.path]=URL.createObjectURL(b);}
       PMX['last|'+k+'|'+w]=url;}}catch(e){}}}
 setTimeout(prefetchPm,300);setInterval(prefetchPm,4*60000);
-function premPictureHTML(td){window.__premTd=td;const d=dayOf(td.date);let tot=1;const rows=(td.picks||[]).map((g,i)=>{const m=findM(d,g);if(g.odds)tot*=g.odds;const s=premState(g,d);const L=m?liveOf(m,d):null;
-    return `<div class="pr"><span class="n">${i+1}</span><span class="cr2">${crestHTML(m&&m.hc,g.home)}</span><span class="cr2">${crestHTML(m&&m.ac,g.away)}</span><span class="t"><b>${esc(shortPick(g.text))}</b><small>${esc(shortTeam(g.home))} vs ${esc(shortTeam(g.away))}${L&&L.gh!=null?` · <span class="${L.st==='FT'?'fsc':'lsc'}">${L.st==='FT'?'FT':L.st==='HT'?'HT':(L.min?L.min+"'":'LIVE')} ${L.gh}-${L.ga}</span>`:(g.kickoff?' · '+esc(g.kickoff):'')}</small></span>${g.odds?`<span class="o">${Number(g.odds).toFixed(2)}</span>`:''}<span style="margin-left:6px">${legMark(s)}</span></div>`;}).join('');
+function premTicketHTML(td){const d=dayOf(td.date);const P=td.picks||[];const G={};P.forEach(g=>{const k=g.slip||1;(G[k]=G[k]||[]).push(g);});
+  const ks=Object.keys(G).sort((a,b)=>a-b);let won=0,doneAll=true;const wins=[];
+  const mk={w:'✓',l:'✕',v:'✓',p:''};
+  const slips=ks.map(k=>{const sl=G[k];let lost=false,done=true;const odds=sl.reduce((a,g)=>a*((g.void?1:g.odds)||1),1);
+    const rows=sl.map(g=>{const m=d?findM(d,g):null;const s=d?premState(g,d):(g.won===true?'w':g.won===false?'l':null);const c=s||'p';if(s==='l')lost=true;else if(s!=='w'&&s!=='v')done=false;
+      return `<div class="tr ${c}"><span class="mk ${c}">${mk[c]}</span><span class="cr2">${m?crestHTML(m.hc,m.home)+crestHTML(m.ac,m.away):''}</span><span class="tt"><b>${esc(g.text)}</b><small>${esc(g.home)} vs ${esc(g.away)}</small></span><span class="od">${g.odds?Number(g.odds).toFixed(2):''}</span></div>`;}).join('');
+    if(!lost&&done){won++;wins.push(odds);}if(!lost&&!done)doneAll=false;
+    const pill=lost?'<em class="l">LOST</em>':done?'<em class="w">WON</em>':'<em class="p">LIVE</em>';
+    return `<div class="ts"><div class="tsh"><b>SLIP ${k}<i>${odds.toFixed(2)} ODDS</i></b>${pill}</div>${rows}</div>`;}).join('');
+  const dt=dateOf(td.date);const sub=`${DAYS[dt.getDay()].toUpperCase()} · ${dt.getDate()} ${MONTHS[dt.getMonth()].toUpperCase()}`;
+  const crown='<svg viewBox="0 0 30 26"><path fill="#ECC462" d="M1 6l7 7 7-12 7 12 7-7-3 18H4z"/></svg>';
+  return `<div class="vtk"><div class="th"><b>${crown}${doneAll?'VIP RESULTS':'VIP SLIPS'}</b><span class="${doneAll?'':'wt'}">${doneAll?won+'/'+ks.length+' WON':ks.length+' SLIPS'}</span></div>
+    <div class="tsub"><span>${sub}</span><span>${doneAll?'RESULTS':'ODDS'}</span></div>${slips}
+    ${wins.length?`<div class="tw"><span>WINNING ODDS</span><b>${wins.map(o=>o.toFixed(2)).join(' · ')}</b></div>`:''}<div class="tmv">MV.</div></div>`;}
+function premPictureHTML(td){if((td.picks||[]).some(g=>g.slip))return premTicketHTML(td);window.__premTd=td;const d=dayOf(td.date);let tot=1;const rows=(td.picks||[]).map((g,i)=>{const m=findM(d,g);if(g.odds)tot*=g.odds;const s=premState(g,d);const L=m?liveOf(m,d):null;
+    return `<div class="pr"><span class="n">${i+1}</span><span class="cr2">${crestHTML(m&&m.hc,g.home)}</span><span class="cr2">${crestHTML(m&&m.ac,g.away)}</span><span class="t"><b>${esc(shortPick(g.text))}</b><small>${esc(shortTeam(g.home))} vs ${esc(shortTeam(g.away))}${L&&L.gh!=null?` · <span class="${L.st==='FT'?'fsc':'lsc'}">${L.st==='FT'?'FT':L.st==='HT'?'HT':(L.min?L.min+"'":'LIVE')} ${L.gh}-${L.ga}</span>`:(g.kickoff?' · '+esc(koT(g.kickoff,g.date)):'')}</small></span>${g.odds?`<span class="o">${Number(g.odds).toFixed(2)}</span>`:''}<span style="margin-left:6px">${legMark(s)}</span></div>`;}).join('');
   return `<div class="pcard"><div class="ph"><span class="cw">${G.crown}</span><span><b>VISION PREMIUM</b><small>${longDate(td.date)} · Today's strongest picks</small></span></div>${rows}<div class="pf"><span>${(td.picks||[]).length} picks</span>${tot>1?`<span>Combined odds <b>${tot.toFixed(2)}</b></span>`:''}</div></div>`;}
 function renderElite(){const el=$('p-elite');const head=`<div class="sechd" style="margin:0 0 10px"><span class="sect goldc" style="margin:0;display:flex;align-items:center;gap:8px"><span class="eliteimg crown">👑</span>Vision Premium</span>${prem?'<button class="link" data-act="lock" style="color:var(--gold)!important;padding:0">Lock</button>':''}</div>`;
   if(!feed||!feed.premium_lock){el.innerHTML=head+`<div class="card goldb"><div class="ct goldc">Not in the app yet</div><div class="cs" style="margin:0">On the laptop: Connect > "4. Connect the app (GitHub)" > type a PIN in the Vision Premium PIN box > Save and test. Then Settings > Update now here.</div></div>`;return;}
@@ -1823,9 +1927,10 @@ function renderElite(){const el=$('p-elite');const head=`<div class="sechd" styl
     body=`<div class="summary-grid"><div class="sbox"><div class="bl">Record</div><div class="big goldc">${pct(w,n)}</div><div class="sm2">${w} of ${n}</div></div><div class="sbox"><div class="bl">7 days</div><div class="big">${pct(w7,n7)}</div><div class="sm2">${w7} of ${n7}</div></div><div class="sbox"><div class="bl">Status</div><div class="big" style="font-size:20px">${prem.on?'ON':'OFF'}</div><div class="sm2">${price&&(fxOn(t)||FXR)?M$(price*(fxOn(t)||FXR))+' a month':esc(String(prem.price||'').replace(/\$/g,''))}</div></div></div>`;
     if(td)body+=premPicture(td)+`<button class="btn-save gold w100" data-cardshare="prem" style="margin:-2px 0 8px">Share this picture (any app)</button>`+(premDone(td)&&(td.picks||[]).every(g=>(g.won!=null?g.won:premWon(g,dayOf(td.date)))===true)?`<button class="btn-save w100" data-cardshare="premwon" style="margin:0 0 14px">✅ Share the Premium WINS</button>`:'<div style="height:8px"></div>');
     // 3.54 (Philip 11 Nov): Today's picks on the Premium tab follow LIVE, the same rows as the Matches side (score, minute, tick)
-    if(td&&SET.premList!==false){const dd=dayOf(td.date);let tot=1,w=0,l=0;const n=(td.picks||[]).length;const rows=(td.picks||[]).map(g=>{const m=dd?findM(dd,g):null;if(g.odds)tot*=g.odds;const s=dd?premState(g,dd):(g.won===true?'w':g.won===false?'l':null);if(s==='w'||s==='v')w++;if(s==='l')l++;return dd&&m?pinRow(dd,m,g.text,g.odds,s):`<div class="bkr one"><span class="t"><b>${esc(g.text)}</b><small>${esc(g.home)} vs ${esc(g.away)}${g.kickoff?' · '+esc(g.kickoff):''}</small></span>${g.odds?`<span class="o">${Number(g.odds).toFixed(2)}</span>`:''}${legMark(s)}</div>`;}).join('');const st=l?'l':(n&&w===n?'w':null);body+=`<div class="sechd" style="margin:0 0 8px"><span class="sect goldc" style="margin:0">👑 ${td.date===t?"Today's picks · live":longDate(td.date)}</span></div><div class="bkcard ${st==='w'?'won':st==='l'?'lost':''}"><div class="bkh col"><b style="white-space:nowrap">👑 VISION PREMIUM ${tot.toFixed(2)}</b><span class="pill ${st==='w'?'won':'wait'}">${w}/${n} WON</span></div>${rows}</div>`;}
+    if(td)body+=top10Block(td,premDone(td));if(td&&SET.premList!==false&&(td.picks||[]).some(g=>g.slip)){const dd=dayOf(td.date);if(dd)body+=premSlips(td,dd);}
+    else if(td&&SET.premList!==false){const dd=dayOf(td.date);let tot=1,w=0,l=0;const n=(td.picks||[]).length;const rows=(td.picks||[]).map(g=>{const m=dd?findM(dd,g):null;if(g.odds)tot*=g.odds;const s=dd?premState(g,dd):(g.won===true?'w':g.won===false?'l':null);if(s==='w'||s==='v')w++;if(s==='l')l++;return dd&&m?pinRow(dd,m,g.text,g.odds,s):`<div class="bkr one"><span class="t"><b>${esc(g.text)}</b><small>${esc(g.home)} vs ${esc(g.away)}${g.kickoff?' · '+esc(koT(g.kickoff,g.date)):''}</small></span>${g.odds?`<span class="o">${Number(g.odds).toFixed(2)}</span>`:''}${legMark(s)}</div>`;}).join('');const st=l?'l':(n&&w===n?'w':null);body+=`<div class="sechd" style="margin:0 0 8px"><span class="sect goldc" style="margin:0">👑 ${td.date===t?"Today's picks · live":longDate(td.date)}</span></div><div class="bkcard ${st==='w'?'won':st==='l'?'lost':''}"><div class="bkh col"><b style="white-space:nowrap">👑 VISION PREMIUM ${tot.toFixed(2)}</b><span class="pill ${st==='w'?'won':'wait'}">${w}/${n} WON</span></div>${rows}</div>`;}
     else if(!td)body+='<div class="card"><p class="empty">No Vision Premium picks yet.</p></div>';
-    if(td)body+=top10Block(td,premDone(td));body+=weeklyBlock(prem.weekly);   // 3.74 (Philip 6 Dec)
+    body+=weeklyBlock(prem.weekly);   // 3.74 (Philip 6 Dec)
     // 3.53 (C2): join post, refund terms and members list moved to the Members side
     body+=`<div class="sect">Earlier days</div><div class="card" style="padding:4px 16px">${ds.filter(x=>x!==td).slice(0,14).map(x=>premEarlier(x,t)).join('')||'<p class="empty">Nothing yet.</p>'}</div>`;}
   else if(eliteView==='members'){const list=memFilter==='due'?all.filter(isDue):memFilter==='exp'?all.filter(isExp):all;const mon=t.slice(0,7);let paid=0;for(const m of all)for(const p of m.payments||[])if((p.date||'').slice(0,7)===mon)paid+=Number(p.ghs)||GHS(Number(p.amount)||price*(Number(p.months)||1),p.currency||p.cur,p.date);
@@ -2004,7 +2109,7 @@ function tplMore(e){const C=e.cases||[],S=e.settings||[];
 function openTemplate(){openSub('Template',()=>{const T=(feed&&feed.template)||[];const c=(feed&&feed.template_check)||{};const rows=(c.rows||[]).map(r=>`<div class="cs" style="margin:2px 0">${r[0]===true?'✅':r[0]===false?'❌':'⏳'} ${esc(r[1])}</div>`).join('');$('subBody').innerHTML='<div class="ct" style="margin:4px 2px">EVERY POST: PICTURE + WORDS</div>'+tplGallery()+'<div class="ct" style="margin:18px 2px 6px">THE CHECK AND THE RULES</div>'+(c.date?`<div class="card"><div class="ct">Last check · ${esc(c.date)} ${esc(c.kind||'')}</div>${rows||'<div class="cs">Nothing checked yet.</div>'}</div>`:'')+(T.length?T.map(s=>`<div class="card"><div class="ct">${esc(s.t)}</div>${(s.lines||[]).map(l=>`<div class="cs" style="margin:3px 0;white-space:pre-wrap">${esc(l)}</div>`).join('')}</div>`).join(''):'<p class="muted">The template comes from the laptop (Match Vision 3.77.1 or newer). Open the app again in a minute.</p>');});}
 function openHow(){openSub('How it works',()=>{$('subBody').innerHTML=`<div class="card"><div class="ct">1. The laptop makes the day</div><div class="cs" style="margin:0">After you answer the review on Telegram, the builder makes the video, the Shorts, the pictures and every post. Then it sends the day here by itself (through GitHub).</div></div>
   <div class="card"><div class="ct">2. You post from Home</div><div class="cs" style="margin:0">Each post has its picture and the text for every app, with the important words bold. Tap WhatsApp, X, Instagram, TikTok or Threads: the picture and the text go into that app. If the text is not under the picture, long-press the caption box and tap Paste. The Telegram channel is posted by the bot. YouTube stays on the laptop.</div></div>
-  <div class="card"><div class="ct">3. The matches go live</div><div class="cs" style="margin:0">While the app is open it asks the free live scoreboard every ${SET.every} min. ✔ won, ✘ lost, ↑ winning now, ↓ losing now. Corners and cards are checked at 23:45.</div></div>
+  <div class="card"><div class="ct">3. The matches go live</div><div class="cs" style="margin:0">While the app is open it asks the free live scoreboard every ${SET.every} min. ✔ won, ✖ lost, ↑ winning now, ↓ losing now. Corners and cards are checked at 23:45.</div></div>
   <div class="card"><div class="ct">4. The bot is the boss</div><div class="cs" style="margin:0">The app never changes anything on the laptop. Members, posts on the channel and builds are done by the bot. The Premium buttons copy the bot word and open the bot.</div></div>
   <div class="card"><div class="ct">Install it</div><div class="cs" style="margin:0">Android Chrome: ⋮ > Add to home screen > Install. iPhone Safari: Share > Add to Home Screen > Add. New version: close the app and open it again.</div></div>`;});}
 
@@ -2163,7 +2268,7 @@ function textsSheet(d){openSheet(`<div class="modal-title">📝 All texts · ${s
 
 // ---------- Live scores page (like Sure Stake) ----------
 function openLivePage(){const render=()=>{const t=todayKey();const g=(AFD[t]&&AFD[t].games)||[];const at=AFD[t]&&AFD[t].at?new Date(AFD[t].at):null;const lap=feed&&feed.updated?new Date(feed.updated):null;const n=(jget(K.checks,{})[t])||0;
-  $('subBody').innerHTML=`<p class="muted" style="margin-bottom:12px">The app checks the score of every match on your list with YOUR API-Football key, fills in the minute and marks each prediction ✔ won or ✘ lost by itself. The 23:45 results on the laptop are the official ones.</p>
+  $('subBody').innerHTML=`<p class="muted" style="margin-bottom:12px">The app checks the score of every match on your list with YOUR API-Football key, fills in the minute and marks each prediction ✔ won or ✖ lost by itself. The 23:45 results on the laptop are the official ones.</p>
   <div class="set-title">Source</div><div class="set-list">
    <button class="set-row" data-l="af">${icoRaw('<svg viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#0B5"/><text x="12" y="15.5" text-anchor="middle" font-family="Arial" font-weight="900" font-size="8" fill="#fff">API</text></svg>')}<span class="t">Your API-Football on this phone<small>The only source${AFC.k||SET.afKey?' · key ✓':' · no key yet: tap Your key'} · ${afUse().n||0} calls today${afUse().left!=null?' · '+afUse().left+' left':''}${AFD[t]&&AFD[t].err?' · '+esc(AFD[t].err):''}</small></span>${onOff(SET.live)}</button>
    <button class="set-row" data-l="key">${icoRaw(MVLOGO)}<span class="t">Your key<small>${SET.afKey?'Typed on this phone ✓':AFC.k?'Comes from the laptop ✓':'Not here yet: tap and paste your API-Football key'}</small></span></button>
@@ -2633,5 +2738,31 @@ function voiceTyping(btn,box,tell){
 })();
 </script>
 
+<script id="mv-rowfix-js">/* #287 (Philip 13 Dec 05:05): every pick row in HIS APP and the VIP APP like the Ranked rows: % and the time / live in ONE
+   straight column on the right, the full pick (2 lines if long, never cut), one popular team name, % colour by confidence. */
+(function(){
+const DROP=new Set(['fc','sc','ac','afc','cf','kv','kvc','fk','sk','bk','club','real','cd','ud','sv','vfb','vfl','tsg','as','ss','ssc','us','rc','rcd','sd','ca','cs','fsv','bsc']);
+const one=n=>{let t=String(n||'').trim();const w=t.split(/\s+/).filter(x=>!DROP.has(x.toLowerCase().replace(/[^a-z0-9.]/g,'')));t=w.join(' ')||t;if(t.length>11&&w.length>1)t=w.reduce((a,b)=>b.length>a.length?b:a);return t;};
+function fix(r){if(r.dataset.rf)return;r.dataset.rf='1';
+  const b=r.querySelector('.t b'),cp=b&&b.querySelector('.cpill'),sm=r.querySelector('.t small'),st=sm&&sm.querySelector('.pill');
+  const tm=[...r.querySelectorAll('.t small .tmn')];const names=tm.map(x=>x.textContent);
+  tm.forEach(x=>{x.textContent=one(x.textContent);});
+  const pk=b&&b.querySelector('.pkn');if(pk){let s=pk.textContent;names.forEach(n=>{if(n)s=s.split(n).join(one(n));});s=s.replace(/\b(FC|KV|KVC|SC|AFC|CF|FK|SK|BK|AC|SV|CD|UD)\b\s?/g,'').replace(/\s{2,}/g,' ').trim();pk.textContent=s;}
+  const ca=document.createElement('span');ca.className='rfc';
+  if(cp){const v=parseInt(cp.textContent,10);cp.classList.add(v>=85?'cg':v>=80?'co':'cy');ca.appendChild(cp);}else{const e=document.createElement('span');e.className='cpill rfe';ca.appendChild(e);}
+  if(st)ca.appendChild(st);
+  const o=r.querySelector(':scope > .o')||r.querySelector(':scope > .leg');if(o)r.insertBefore(ca,o);else r.appendChild(ca);}
+function run(root){(root||document).querySelectorAll('.bkr').forEach(fix);}
+window.mvRowFix=run;let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run();});}).observe(document.documentElement,{childList:true,subtree:true});
+const css=`.bkr{gap:7px!important}.bkr .t{flex:1;min-width:0}.bkr .t b{display:block!important;white-space:normal!important;line-height:1.2}.bkr .t b .pkn{white-space:normal!important;overflow:visible!important}
+.bkr .t small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.bkr .rfc{display:flex;flex-direction:column;align-items:center;gap:5px;flex:none;width:54px;min-width:54px}
+.bkr .rfc .cpill{margin:0!important;width:50px;text-align:center;box-sizing:border-box;padding:2px 0}.bkr .rfc .cpill.rfe{visibility:hidden}
+.bkr .rfc .pill{margin:0!important;width:50px;text-align:center;box-sizing:border-box;padding:2px 0!important;font-size:10.5px!important;white-space:nowrap;overflow:hidden}
+.bkr .rfc .pill.live{font-size:9px!important;letter-spacing:-.3px}.bkr > .o{width:40px;text-align:right;flex:none}.bkr > .leg{width:16px;min-width:16px;text-align:center;flex:none}
+.cpill.cg{background:rgba(34,197,94,.14)!important;color:#22C55E!important;border-color:rgba(34,197,94,.45)!important}.cpill.co{background:rgba(236,196,98,.14)!important;color:#ECC462!important;border-color:rgba(236,196,98,.45)!important}.cpill.cy{background:rgba(250,204,21,.12)!important;color:#FACC15!important;border-color:rgba(250,204,21,.4)!important}`;
+const s=document.createElement('style');s.id='mv-rowfix';s.textContent=css;(document.head||document.documentElement).appendChild(s);
+})();
+</script>
 </body>
 </html>
