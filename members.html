@@ -2695,8 +2695,8 @@ renderHistory=function(){const el=$('p-history');const d=pickDay();if(!d){el.inn
   let rows=(d.matches||[]).map(m=>({m,p:(m.picks||[])[rkL]})).filter(r=>r.p).sort((a,b)=>(b.p.chance||0)-(a.p.chance||0));
   if(rkNS)rows=rows.filter(r=>stOf(r.m,d)==='up');
   const body=rows.map(r=>{const m=r.m,L=liveOf(m,d);const s=pickState(r.p,rkL,m,d,L);const cv=Math.round((r.p.chance||0)*100);const k=cv>=85?'cg':cv>=80?'co':'cy';const lv=L&&['LIVE','HT'].includes(L.st);const fin=stOf(m,d)==='fin';
-    return `<div class="bkr one ${k}" data-rk="${m.n}" data-rf="1"><span class="pcr">${crestHTML(m.hc,m.home)}${crestHTML(m.ac,m.away)}</span><span class="t"><b>${esc(pk(r.p.text,m))}</b><small>${esc(one(m.home))} <i class="vsx">vs</i> ${esc(one(m.away))}</small></span>
-      <span class="rfc"><span class="cpill ${k}">${cv}%</span>${lv?`<span class="pill live">${L.st==='HT'?'HT':L.min+"'"} ${L.gh}-${L.ga}</span>`:fin?`<span class="pill wait">FT ${L.gh}-${L.ga}</span>`:`<span class="pill wait">${koT(m.kickoff,d.date)}</span>`}</span><span class="o">${Number(r.p.odds||0).toFixed(2)}</span>${legMark(s)}</div>`;}).join('');
+    return `<div class="bkr one ${k}" data-rk="${m.n}" data-rf="1"><span class="pcr">${crestHTML(m.hc,m.home)}${crestHTML(m.ac,m.away)}</span><span class="t"><b><span class="pkn">${esc(pk(r.p.text,m))}</span></b><small class="rowl"><span class="tmn">${esc(one(m.home))}</span>${L&&L.gh!=null&&(lv||fin)?`<b class="sc ${lv?'lv':''}">${L.gh}-${L.ga}</b>`:'<i class="vsx">vs</i>'}<span class="tmn">${esc(one(m.away))}</span></small></span>
+      <span class="rfc"><span class="cpill ${k}">${cv}%</span>${statePill(L,m)}</span><span class="o">${Number(r.p.odds||0).toFixed(2)}</span>${legMark(s)}</div>`;}).join('');
   el.innerHTML=`<div class="sechd" style="margin:0 0 10px"><span class="sect" style="margin:0;color:#DFFB51">📊 RANK BY PICK</span></div>
    <div class="m8seg">${[0,1,2].map(i=>`<button data-rl="${i}" class="${i===rkL?'on':''}">${NM[i]} Picks</button>`).join('')}</div>
    <button class="m8tg" data-ns="1"><span>Not started only</span><span class="m8sw ${rkNS?'on':''}"></span></button>
