@@ -1200,7 +1200,7 @@ window.MVH=function(){var t=(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.i
 // (after every review, every finished match and the results). The app never sends anything back: the bot is the boss.
 // Live scores: the app asks YOUR API-Football (the same key as the laptop) itself while it is open (3.66).
 // Storage: only keys that start with "mv_app_" (never touches other apps).
-const VERSION='3.93';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '3.93' (the laptop reads this line for its "APP UPDATED" message)
+const VERSION='3.94';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '3.94' (the laptop reads this line for its "APP UPDATED" message)
 try{document.getElementById('tver').textContent='v'+VERSION;}catch(e){}
 // 3.51 (Philip, 9 Nov, #MV19/#MV31): Top Picks follow the laptop switch TOPPICKS_ALL_ON (Off = hidden in the app too)
 function tpOn(){try{const x=((typeof feed!=='undefined'&&feed&&feed.settings)||[]).find(s=>s.k==='TOPPICKS_ALL_ON');return !x||x.v!==false;}catch(e){return true;}}
@@ -2698,6 +2698,27 @@ matchCard=mg5Card;
 
 
 /* mv-ui6 */
+
+/* 13 Dec 13:12 (#309, Philip: "let members read from the API ... even if I'm offline, the members can read the live
+   scores"): in the VIP members app the phone gets the live scores from the members link (Cloudflare), which asks
+   API-Football every 30 s. The laptop can be off. Games that leave the live list (full time) are asked by id once. */
+if(typeof MV_API!=='undefined'&&typeof MVH==='function'){
+ const FTK='mv_m_ftg';let FTG=jget(FTK,{});
+ const inWin=()=>{const now=Date.now();for(const d of days())for(const m of d.matches||[]){let ko=null;try{ko=+koDate(m,d);}catch(e){ko=null;}if(ko&&now>=ko-10*60e3&&now<=ko+150*60e3)return true;}return false;};
+ afKey=async function(){return 'members';};
+ afDay=async function(k){if(k!==todayKey())return [];if(FTG.d!==k)FTG={d:k,g:{}};
+  const prev=(AFD[k]&&AFD[k].games)||[];
+  if(!inWin()&&!prev.some(g=>['LIVE','HT'].includes(g.st)))return prev.length?prev:Object.values(FTG.g);
+  const r=await fetchT(MV_API+'/api/live',{headers:MVH(),cache:'no-store'},20000);const j=await r.json();
+  if(!j||(!j.ok&&!(j.games||[]).length))throw new Error((j&&j.err)||'live not reached');
+  const games=(j.games||[]).slice();const ours=[];
+  for(const d of days())for(const m of d.matches||[]){if((m.date||d.date)!==k)continue;const g=findGame(m,prev);
+   if(g&&['LIVE','HT'].includes(g.st)&&!games.some(x=>x.id===g.id)&&!FTG.g[g.id])ours.push(g.id);}
+  if(ours.length){try{const r2=await fetchT(MV_API+'/api/live?ids='+ours.slice(0,20).join('-'),{headers:MVH(),cache:'no-store'},20000);const j2=await r2.json();
+   for(const g of (j2.done||[])){if(g.st==='FT')FTG.g[g.id]=g;else games.push(g);}}catch(e){}}
+  store.set(FTK,JSON.stringify(FTG));
+  return games.concat(Object.values(FTG.g).filter(g=>!games.some(x=>x.id===g.id)));};
+}
 
 /* 13 Dec 12:50 (Philip: "the live score is really updating very late"): the minute keeps running between updates,
    from the time the score was read (live.at), up to 45 in the first half and 90 in the second. */
