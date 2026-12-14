@@ -1299,7 +1299,7 @@ html body .rki svg{width:18px;height:18px}
 /* #373 (4.14) */
 html body .m8load .m8retry{display:block;margin:12px auto 0;padding:9px 18px;border-radius:99px;border:1px solid #DFFF4F;background:transparent;color:#DFFF4F;font:700 14px var(--f)}
 /* #372 (4.14): the big kick-off time with the day on its own small line */
-html body .x5split b .x5d{display:block;text-align:center;font-style:normal;font-size:14px;letter-spacing:.5px;color:#AEAEB2;line-height:1.1;margin-bottom:2px}
+html body .x5split b .x5d{display:block;width:auto!important;height:auto!important;background:none!important;border:0!important;position:static!important;text-align:center;font-style:normal;font-size:14px;letter-spacing:.5px;color:#AEAEB2;line-height:1.1;margin-bottom:2px}
 /* #377 (4.14): the chips fit on 320 px phones */
 @media (max-width:345px){html body .m8chips{gap:4px!important}html body .m8chips button{padding:7px 3px!important;font-size:11.5px!important}}
 /* #376 (4.14): the big card box without :has() for old phones */
@@ -1439,7 +1439,7 @@ window.MVH=function(){var t=(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.i
 // (after every review, every finished match and the results). The app never sends anything back: the bot is the boss.
 // Live scores: the app asks YOUR API-Football (the same key as the laptop) itself while it is open (3.66).
 // Storage: only keys that start with "mv_app_" (never touches other apps).
-const VERSION='4.15';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.15' (the laptop reads this line for its "APP UPDATED" message)
+const VERSION='4.16';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.16' (the laptop reads this line for its "APP UPDATED" message)
 try{document.getElementById('tver').textContent='v'+VERSION;}catch(e){}
 // 3.51 (Philip, 9 Nov, #MV19/#MV31): Top Picks follow the laptop switch TOPPICKS_ALL_ON (Off = hidden in the app too)
 function tpOn(){try{const x=((typeof feed!=='undefined'&&feed&&feed.settings)||[]).find(s=>s.k==='TOPPICKS_ALL_ON');return !x||x.v!==false;}catch(e){return true;}}
@@ -3046,7 +3046,7 @@ matchCard=mg5Card;
   if(document.querySelector('.mvcard img'))heroFirst=false;}
  window.mvNoNet=function(){document.querySelectorAll('.m8load').forEach(x=>{const t=x.querySelector(':scope>span:last-child');if(!t||t.dataset.nn)return;t.dataset.nn='1';t.innerHTML='Slow connection. Still trying…<button class="m8retry" type="button">Try again</button>';});};
  document.addEventListener('click',e=>{const b=e.target.closest('.m8retry');if(!b)return;e.preventDefault();b.textContent='Loading…';try{loadFeed(false);}catch(_){}},true);
- function x5day(){document.querySelectorAll('.x5split b').forEach(b=>{const m=/^([A-Z][a-z]{2}) (\d\d:\d\d)$/.exec(b.textContent.trim());if(m&&!b.querySelector('.x5d'))b.innerHTML='<i class="x5d">'+m[1]+'</i>'+m[2];});}
+ function x5day(){document.querySelectorAll('.x5split b').forEach(b=>{const m=/^([A-Z][a-z]{2}) (\d\d:\d\d)$/.exec(b.textContent.trim());if(m&&!b.querySelector('.x5d'))b.innerHTML='<span class="x5d">'+m[1]+'</span>'+m[2];});}
  function shx(){document.querySelectorAll('#sheetBox,.modal-box').forEach(b=>{const on=!!b.querySelector('.m8sheet,.bigcard');if(b.classList.contains('mvsh')!==on)b.classList.toggle('mvsh',on);});}
  function fast(){try{shx();}catch(e){}try{x5day();}catch(e){}try{hero();}catch(e){}try{v6();}catch(e){}try{bands();}catch(e){}try{lazy();}catch(e){}try{fitB();}catch(e){}}
  document.addEventListener('click',e=>{const l=e.target.closest('.whyl,.mvr');if(!l)return;e.stopPropagation();e.preventDefault();const key=l.dataset.wk;OPEN[key]=!OPEN[key];
