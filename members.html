@@ -1115,6 +1115,9 @@ html body .x5split.ht span:first-child small{color:#FF6B6B!important}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <style id="mv-ui7">
+/* 4.19 (Philip 14 Dec 16:42): the live score is always RED (every card: VIP, Rollover, banker, Top 10, singles, bonus) */
+html body .bkr[data-pv][data-pin].one .pvtm b.sc.lv,html body .bkr.one .t small.rowl b.sc.lv,html body .bkr .sc.lv{color:#FF453A!important}
+
 /* 4.18 #396 (Philip 14 Dec 13:39/13:43): one confidence colour rule everywhere: 80-100 green, 70-79 MV lime, 60-69 yellow, under 60 orange */
 .cf-g{color:#22C55E!important;border-color:rgba(34,197,94,.55)!important;background:rgba(34,197,94,.14)!important}
 .cf-l{color:#DFFB51!important;border-color:rgba(223,251,81,.55)!important;background:rgba(223,251,81,.12)!important}
@@ -1340,7 +1343,7 @@ html body .vt2.rl2 .rdots i.rdone{background:#22C55E url("data:image/svg+xml,%3C
 html body .vt2 .vft span{font-size:10.47px!important}
 html body .vt2 .vft em{font-size:12.88px!important;padding:4px 11.5px!important}
 </style>
-<script>window.MV_VER="4.18";</script>
+<script>window.MV_VER="4.19";</script>
 <meta name="robots" content="noindex,nofollow">
 <base href="https://kwabenaphill.github.io/matchvision-app/">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -1454,7 +1457,7 @@ window.MVH=function(){var t=(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.i
 // (after every review, every finished match and the results). The app never sends anything back: the bot is the boss.
 // Live scores: the app asks YOUR API-Football (the same key as the laptop) itself while it is open (3.66).
 // Storage: only keys that start with "mv_app_" (never touches other apps).
-const VERSION='4.18';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.18' (the laptop reads this line for its "APP UPDATED" message)
+const VERSION='4.19';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.19' (the laptop reads this line for its "APP UPDATED" message)
 try{document.getElementById('tver').textContent='v'+VERSION;}catch(e){}
 // 3.51 (Philip, 9 Nov, #MV19/#MV31): Top Picks follow the laptop switch TOPPICKS_ALL_ON (Off = hidden in the app too)
 function tpOn(){try{const x=((typeof feed!=='undefined'&&feed&&feed.settings)||[]).find(s=>s.k==='TOPPICKS_ALL_ON');return !x||x.v!==false;}catch(e){return true;}}
@@ -2992,9 +2995,14 @@ matchCard=mg5Card;
    const L=(typeof liveOf==='function')?liveOf(m,d):null;const P=m.picks||[];const pi=pickOf(m,r.dataset.vip);const p=P[pi]||{};
    const cv=Math.round((p.chance||0)*100);const k=cv>=80?'cg':cv>=70?'cl':cv>=60?'cy':'cr';
    const s=r.classList.contains('rw')?'w':r.classList.contains('rl')?'l':'';
-   const tn=n=>{const x=(typeof shortTeam==='function')?shortTeam(n):n;return window.mvPF?mvPF(x):x;};
+   const tn0=n=>{const x=(typeof shortTeam==='function')?shortTeam(n):n;return window.mvPF?mvPF(x):x;};
+   /* 4.19 (Philip 14 Dec 16:42 "show the live score always ... make it red ... if the name is long, cut it"): a game that
+      has a score shows it between the names (red while live), the names cut short so the score always fits */
+   const hsc=!!(L&&L.gh!=null&&!['NS','NF','PST','CANC'].includes(L.st));const lvc=!!(L&&(L.st==='LIVE'||L.st==='HT'));
+   const tn=n=>{let x=String(tn0(n)||'');if(!hsc)return x;const y=x.replace(/\b(FC|SC|CF|AFC|FK|SK|AC|AS|CD|SV|BK|IF)\b\.?/gi,'').replace(/\s+/g,' ').trim();if(y)x=y;if(x.length>11){const w=x.split(' ');x=w[0].length>=4?w[0]:w.slice(0,2).join(' ');}return x;};
+   const mid=hsc?`<b class="sc${lvc?' lv':''}">${L.gh}-${L.ga}</b>`:'<i class="vsx">vs</i>';
    const roll=!!r.closest('.rl2');
-   const h=`<div class="bkr one tv6 ${roll?'rlx':'vpx'}" data-pv="1" data-rf="1" data-pin="${m.n}" data-m="${m.n}" data-dk="${r.dataset.dk}" data-vip="${esc(r.dataset.vip)}"><span class="pvhd"><span class="pvtm"><span class="tmn">${esc(tn(m.home))}</span><i class="vsx">vs</i><span class="tmn">${esc(tn(m.away))}</span></span>${statePill(L,m).replace('class="pill','class="pill pvti')}${cv?`<span class="cpill ${k} pvpc">${cv}%</span>`:''}</span><span class="pcr">${(r.querySelector('.tcr')||{}).innerHTML||''}</span><span class="pvb"><span class="pvl1"><b class="pvpk">${esc(p.text||r.dataset.vip)}</b></span></span><span class="o">${(r.querySelector('.tod')||{}).textContent||''}</span>${legMark(s)}</div>`;
+   const h=`<div class="bkr one tv6 ${roll?'rlx':'vpx'}" data-pv="1" data-rf="1" data-pin="${m.n}" data-m="${m.n}" data-dk="${r.dataset.dk}" data-vip="${esc(r.dataset.vip)}"><span class="pvhd"><span class="pvtm"><span class="tmn">${esc(tn(m.home))}</span>${mid}<span class="tmn">${esc(tn(m.away))}</span></span>${statePill(L,m).replace('class="pill','class="pill pvti')}${cv?`<span class="cpill ${k} pvpc">${cv}%</span>`:''}</span><span class="pcr">${(r.querySelector('.tcr')||{}).innerHTML||''}</span><span class="pvb"><span class="pvl1"><b class="pvpk">${esc(p.text||r.dataset.vip)}</b></span></span><span class="o">${(r.querySelector('.tod')||{}).textContent||''}</span>${legMark(s)}</div>`;
    let w=r.previousElementSibling;if(!(w&&w.classList.contains('v6wrap'))){w=null;}
    if(!w){w=document.createElement('div');w.className='bkcard v6wrap';r.before(w);}
    r.remove();w.insertAdjacentHTML('beforeend',h);
