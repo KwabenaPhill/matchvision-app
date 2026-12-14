@@ -1296,6 +1296,12 @@ html body .rki svg{width:18px;height:18px}
 /* ===== 4.10 (Philip 14 Dec 03:44 + 03:51) ===== */
 /* #364 the "25 MATCHES PREDICTED" picture keeps its place from the first moment (no jump when it loads) */
 /* #367 (Philip 14 Dec 04:41, pick 1): the Rollover card a soft lime outline, the VIP card a soft gold one */
+/* #373 (4.14) */
+html body .m8load .m8retry{display:block;margin:12px auto 0;padding:9px 18px;border-radius:99px;border:1px solid #DFFF4F;background:transparent;color:#DFFF4F;font:700 14px var(--f)}
+/* #377 (4.14): the chips fit on 320 px phones */
+@media (max-width:345px){html body .m8chips{gap:4px!important}html body .m8chips button{padding:7px 3px!important;font-size:11.5px!important}}
+/* #376 (4.14): the big card box without :has() for old phones */
+html body #sheetBox.mvsh,html body .modal-box.mvsh{background:transparent!important;box-shadow:none!important;border:0!important;padding:0 10px 18px!important}
 html body .vt2.rl2{border-color:rgba(223,255,79,.4)!important}
 html body .vt2:not(.rl2){border-color:rgba(233,196,110,.45)!important}
 html body.mvhw #p-home{opacity:0!important}
@@ -1325,7 +1331,8 @@ html body .vt2 .vft em{font-size:12.88px!important;padding:4px 11.5px!important}
 <style id="mv-member">
 .bottom-nav [data-tab="video"],.bottom-nav [data-tab="settings"],#askBtn,#tver,[data-view="posts"],[data-card],[data-winshare2],
 [data-act="copypicks"],[data-act="alltexts"],[data-act="lock"],[data-act="recap"],[data-ev],[data-cardshare]{display:none!important}
-div:has(>[data-ev]),[data-stake],.plsm,[data-act="video"],[data-vlink]{display:none!important}
+[data-stake],.plsm,[data-act="video"],[data-vlink]{display:none!important}
+div:has(>[data-ev]){display:none!important}
 .mvhero{text-align:center;padding:16px 12px 20px;margin:0 0 12px;border-radius:22px;background:radial-gradient(ellipse 110% 90% at 50% 0%,rgba(223,251,81,.24),rgba(223,251,81,0) 70%),#0b0b0c;border:1px solid #20230f}
 .mvhero .pl{display:inline-block;background:#DFFB51;color:#000;font-family:Outfit,Inter,sans-serif;font-weight:900;font-size:13px;letter-spacing:.02em;padding:5px 12px;border-radius:8px}
 .mvhero .nb{font-family:Outfit,Inter,sans-serif;font-weight:900;font-size:92px;line-height:1;color:#DFFB51;margin-top:8px;letter-spacing:-.02em}
@@ -1397,7 +1404,7 @@ window.MVH=function(){var t=(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.i
       if(j&&j.member){var g=document.getElementById('mvGate');g.parentNode.removeChild(g);
         var t=document.querySelector('.topr');if(t&&!document.querySelector('.vipbadge')){var b=document.createElement('span');b.className='vipbadge';b.textContent='👑 VIP MEMBER';t.appendChild(b);}
       }else shut((j&&j.name?j.name+', y':'Y')+'our Vision Premium is not active. Join to get today\'s VIP slips, all predictions and live scores.',join);
-    }).catch(function(){setTimeout(chk,3000);});})();   /* 13 Dec 12:07: a slow network keeps loading, no message */
+    }).catch(function(){window.__mvnf=(window.__mvnf||0)+1;if(window.__mvnf>=4&&document.getElementById('mvGate')){txt.textContent='Slow connection. Still trying…';bt.innerHTML='<a href="#" id="mvRetry">Try again</a>';var a=document.getElementById('mvRetry');if(a)a.onclick=function(e){e.preventDefault();txt.textContent='Loading…';bt.innerHTML='';chk();};}setTimeout(chk,3000);});})();   /* 13 Dec 12:07: a slow network keeps loading, no message */
   setInterval(function(){document.querySelectorAll('.card').forEach(function(c){var ct=c.querySelector('.ct');
     if(ct&&/Ready to send|To do now|Weekly results post|Connect|Laptop/.test(ct.textContent))c.style.display='none';});
     document.querySelectorAll('.btn-half,.btn-save').forEach(function(b){if(/Share|Send|send it/.test(b.textContent))b.style.display='none';});},400);
@@ -1430,7 +1437,7 @@ window.MVH=function(){var t=(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.i
 // (after every review, every finished match and the results). The app never sends anything back: the bot is the boss.
 // Live scores: the app asks YOUR API-Football (the same key as the laptop) itself while it is open (3.66).
 // Storage: only keys that start with "mv_app_" (never touches other apps).
-const VERSION='4.13';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.13' (the laptop reads this line for its "APP UPDATED" message)
+const VERSION='4.14';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.14' (the laptop reads this line for its "APP UPDATED" message)
 try{document.getElementById('tver').textContent='v'+VERSION;}catch(e){}
 // 3.51 (Philip, 9 Nov, #MV19/#MV31): Top Picks follow the laptop switch TOPPICKS_ALL_ON (Off = hidden in the app too)
 function tpOn(){try{const x=((typeof feed!=='undefined'&&feed&&feed.settings)||[]).find(s=>s.k==='TOPPICKS_ALL_ON');return !x||x.v!==false;}catch(e){return true;}}
@@ -1442,7 +1449,7 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 let toastT;function toast(t,ms=2600){const el=$('toast');el.textContent=t;el.classList.remove('on');void el.offsetWidth;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),ms);}
 
 // ---------- Dates (Sure Stake) ----------
-const pad=n=>String(n).padStart(2,'0');const keyOf=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;const todayKey=()=>keyOf(new Date());
+const pad=n=>String(n).padStart(2,'0');const keyOf=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;const todayKey=()=>{const a=keyOf(new Date()),g=new Date().toISOString().slice(0,10);return g>a?g:a;};
 const dateOf=k=>{const [y,m,d]=String(k).split('-').map(Number);return new Date(y,(m||1)-1,d||1);};
 const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const longDate=k=>{const d=dateOf(k);return `${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}`;};
@@ -1487,7 +1494,7 @@ async function loadFeed(quiet){
     // so a tap never waits for a 1.4 MB save and a full redraw that change nothing
     same=!!(feed&&source==='online'&&j.updated&&feed.updated===j.updated);
     if(!same){feed=j;source='online';await unlockPremium(true);}lastLoad=Date.now();feedOkAt=Date.now();if(!quiet)toast('Updated ✓');if(!same)warmPics();}
-  catch(e){if(!quiet)toast(feed?'Slow network: showing the last saved picks, trying again':'No picks yet');}
+  catch(e){if(!quiet)toast(feed?'Slow network: showing the last saved picks, trying again':'No picks yet');if(!feed){setTimeout(()=>{try{window.mvNoNet&&mvNoNet();}catch(_){}},60);clearTimeout(window.__mvRt);window.__mvRt=setTimeout(()=>loadFeed(true),5000);}}
   finally{feedBusy=0;}
   if(!same||!quiet)refresh();}
 /* 3.80 (Philip 10 Dec 13:53, #193 "save everything on my phone"): every team logo in the feed and the pictures of
@@ -1593,7 +1600,8 @@ let LMAX=jget('mv_app_lmax',{});
 function liveOf0(m,d){const L=liveOf1(m,d);if(!L||!['LIVE','HT'].includes(L.st))return L;const k=(m.date||d.date)+'|'+m.home+'|'+m.away;const o=LMAX[k];
   if(o&&o.d===(m.date||d.date)&&progOf(o.L)>progOf(L)&&Date.now()-o.t<3*3600e3)return o.L;   /* 3.83: never back to an earlier minute */
   LMAX[k]={d:m.date||d.date,t:Date.now(),L};try{const ks=Object.keys(LMAX);if(ks.length>150)delete LMAX[ks[0]];store.set('mv_app_lmax',JSON.stringify(LMAX));}catch(e){}return L;}
-function liveOf1(m,d){const k=m.date||d.date;const mine=AFD[k]&&findGame(m,AFD[k].games||[]);   /* 3.66: only his API-Football */
+function liveOf1(m,d){const L1=liveOf1x(m,d);if(m&&m.postponed&&(!L1||!L1.st||L1.st==='NS'))return {st:'PST'};return L1;}
+function liveOf1x(m,d){const k=m.date||d.date;const mine=AFD[k]&&findGame(m,AFD[k].games||[]);   /* 3.66: only his API-Football */
   const lap=m.live;if(!mine)return lap||null;if(!lap)return mine;
   /* 3.66 (Philip 18 Nov, "the syncing is very late"): both sides are HIS API now, so the one further on wins and
      on the same step the bigger minute wins. The laptop's feed can be minutes old; the phone looked a moment ago. */
@@ -1656,7 +1664,7 @@ function dayCount(d){let w=0,l=0,p=0;for(const m of d.matches||[]){const L=liveO
 function safestCount(d){let w=0,n=0;for(const m of d.matches||[]){const p=(m.picks||[])[0];if(!p)continue;const s=pickState(p,0,m,d,liveOf(m,d));if(s==='w'){w++;n++;}else if(s==='l')n++;}return {w,n};}
 function bankerState(d){if(!d.banker||!d.banker.games)return null;if(d.results&&d.results.banker&&d.results.banker.won!=null)return d.results.banker.won?'w':'l';
   let all=true;for(const g of d.banker.games){const m=(d.matches||[]).find(x=>x.n===g.n);if(!m)return null;const i=(m.picks||[]).findIndex(p=>p.text===(g.pick&&g.pick.text));const s=i<0?null:pickState(m.picks[i],i,m,d,liveOf(m,d));if(s==='l')return 'l';if(s!=='w')all=false;}return all?'w':null;}
-function koT(k,ds){const t=String(k||'').match(/^(\d{1,2}):(\d{2})$/);if(!t||!ds)return k||'';const p=String(ds).split('-');const x=new Date(Date.UTC(+p[0],+p[1]-1,+p[2],+t[1],+t[2]));return String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0');}
+function koT(k,ds){const t=String(k||'').match(/^(\d{1,2}):(\d{2})$/);if(!t||!ds)return k||'';const p=String(ds).split('-');const x=new Date(Date.UTC(+p[0],+p[1]-1,+p[2],+t[1],+t[2]));const hm=String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0');const lk=x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');return lk===String(ds).slice(0,10)?hm:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][x.getDay()]+' '+hm;}
 function koZ(){return new Date().getTimezoneOffset()?'your time':'GMT';}
 function koDate(m,d){const t=String(m.kickoff||'').match(/^(\d{1,2}):(\d{2})$/);if(!t)return null;const p=String(m.date||d.date).split('-');return new Date(Date.UTC(+p[0],+p[1]-1,+p[2],+t[1],+t[2]));}
 function firstKick(d){const ks=(d.matches||[]).map(m=>koDate(m,d)).filter(Boolean).sort((a,b)=>a-b);return ks[0]||null;}
@@ -1954,7 +1962,7 @@ function topPin(d,fin){const tp=(d.top_picks||[]);if(!tp.length||SET.topPin===fa
   const rows=it.map(x=>pinRow(d,x.m,x.g.text,x.g.odds,x.v?'v':x.s,true,x.g.p)).join('');const np=tp.length-nv;
   const st=np&&w===np?'w':null;
   const one=d.one_single===true&&tp.length===1;   // 3.72 (Philip 2 Dec): ONE single = THE SINGLE OF THE DAY; 5 singles stay as before
-  return `<div class="sechd" style="margin:0 0 8px"><span class="sect" style="margin:0">⭐ ${one?'Single':'Singles'} of the day · ${fin?'finished':'pinned'}</span></div><div class="bkcard ${st==='w'?'won':st==='l'?'lost':''}"><div class="bkh col"><b style="white-space:nowrap">${one?'SINGLE OF THE DAY':'SINGLES OF THE DAY'}</b><span class="pill ${st==='w'?'won':'wait'}">${w}/${np} WON</span></div>${rows}${one?'<div class="t10f">PLAY IT ON ITS OWN</div>':''}</div><button class="btn-half w100" data-card="picks" data-dk="${d.date}" style="margin:-6px 0 14px">↗ Share the ${one?'single':'singles'} picture</button>`;}
+  return `<div class="sechd" style="margin:0 0 8px"><span class="sect" style="margin:0">⭐ ${one?'Single':'Singles'} of the day · ${fin?'finished':'pinned'}</span></div><div class="bkcard ${st==='w'?'won':st==='l'?'lost':''}"><div class="bkh col"><b style="white-space:nowrap">${one?'SINGLE OF THE DAY':'SINGLES OF THE DAY'}</b><span class="pill ${st==='w'?'won':'wait'}">${(w||l||nv)?w+'/'+np+' WON':'WAITING'}</span></div>${rows}${one?'<div class="t10f">PLAY IT ON ITS OWN</div>':''}</div><button class="btn-half w100" data-card="picks" data-dk="${d.date}" style="margin:-6px 0 14px">↗ Share the ${one?'single':'singles'} picture</button>`;}
 // 3.72 (Philip 2 Dec): THE VISION PREMIUM TOP 10 MOST CONFIDENT. It comes inside the Premium lock, so without the
 // PIN there is nothing to see, exactly like the VIP picks. After the games every pick has its tick or cross.
 function weeklyBlock(wk){if(!wk||!(wk.games||[]).length)return '';let w=0,n=0;   // 3.74 (Philip 6 Dec): VIP WEEKLY ACCA
@@ -2199,7 +2207,7 @@ function mvCard(m,d,total,mini){const L=liveOf(m,d);const live=L&&['LIVE','HT'].
       <span class="ab px" style="font-size:${u(mvxFit(t,37,34))}">${esc(t)}</span><span class="ab rt">${pkMark(d,m,p)}${p.odds?`<span class="od">${Number(p.odds).toFixed(2)}</span>`:''}<span class="ck ${s}">${tick(s)}</span></span></div>`;}).join('');
   return `<div class="mvx mvc-x${lg?'':' nolg'}" ${mini?'':`data-m="${m.n}" data-dk="${d.date}"`}><div class="in">
     ${lg?`<div class="ab lgi"><img src="${esc(lg)}" alt="" onerror="this.closest('.mvx').classList.add('nolg');this.parentNode.remove()"></div>`:''}
-    <div class="ab lgn">${esc(m.league||'')}</div><div class="ab ko">Kick-off ${ko}</div>
+    <div class="ab lgn">${esc(m.league||'')}</div><div class="ab ko">${(typeof L!=='undefined'&&L&&L.st==='PST')?'POSTPONED (void)':'Kick-off '+ko}</div>
     <div class="ab mv"><img src="media/mv-mark.webp" alt="MV."></div><div class="ab mn">MATCH <em>${m.n}/${total}</em></div>
     <div class="ab csl">CORRECT SCORE</div><div class="ab sc">${scs}</div>${lv}
     ${team(m.home,m.hc,312,o[0])}${team(m.away,m.ac,966,o[2])}${rows}</div></div>`;}
@@ -3034,7 +3042,10 @@ matchCard=mg5Card;
    const keep=()=>{show();try{fetch(src,{mode:'cors'}).then(r=>r.ok?r.blob():null).then(bl=>{if(!bl||bl.size>700000)return;const fr=new FileReader();fr.onload=()=>{try{localStorage.setItem('mvhero',JSON.stringify({src:src,d:fr.result}));}catch(e){try{localStorage.removeItem('mvhero');}catch(e2){}}};fr.readAsDataURL(bl);}).catch(()=>{});}catch(e){}};
    if(i.complete&&i.naturalWidth)keep();else{i.addEventListener('load',keep,{once:true});i.addEventListener('error',show,{once:true});}});
   if(document.querySelector('.mvcard img'))heroFirst=false;}
- function fast(){try{hero();}catch(e){}try{v6();}catch(e){}try{bands();}catch(e){}try{lazy();}catch(e){}try{fitB();}catch(e){}}
+ window.mvNoNet=function(){document.querySelectorAll('.m8load').forEach(x=>{const t=x.querySelector(':scope>span:last-child');if(!t||t.dataset.nn)return;t.dataset.nn='1';t.innerHTML='Slow connection. Still trying…<button class="m8retry" type="button">Try again</button>';});};
+ document.addEventListener('click',e=>{const b=e.target.closest('.m8retry');if(!b)return;e.preventDefault();b.textContent='Loading…';try{loadFeed(false);}catch(_){}},true);
+ function shx(){document.querySelectorAll('#sheetBox,.modal-box').forEach(b=>{const on=!!b.querySelector('.m8sheet,.bigcard');if(b.classList.contains('mvsh')!==on)b.classList.toggle('mvsh',on);});}
+ function fast(){try{shx();}catch(e){}try{hero();}catch(e){}try{v6();}catch(e){}try{bands();}catch(e){}try{lazy();}catch(e){}try{fitB();}catch(e){}}
  document.addEventListener('click',e=>{const l=e.target.closest('.whyl,.mvr');if(!l)return;e.stopPropagation();e.preventDefault();const key=l.dataset.wk;OPEN[key]=!OPEN[key];
   document.querySelectorAll('.whyl').forEach(x=>{if(x.dataset.wk!==key)return;const host=x.parentElement;x.outerHTML=wl(key);panel(host,key);});},true);
  new MutationObserver(()=>{fast();clearTimeout(deco.t);deco.t=setTimeout(deco,60);}).observe(document.documentElement,{childList:true,subtree:true});setInterval(deco,1500);fast();
@@ -3164,7 +3175,7 @@ const _tk7=premTicketHTML;premTicketHTML=function(td){const P=(td&&td.picks)||[]
 (function(){
 const NM=['1st','2nd','3rd'];let rkL=0,rkNS=false,gmF='all';
 const DROP=new Set(['fc','sc','ac','afc','cf','kv','kvc','fk','sk','bk','club','real','cd','ud','sv','vfb','vfl','tsg','as','ss','ssc','us','rc','rcd','sd','ca','cs','fsv','bsc']);
-const one=n=>{let t=String(n||'').trim();const w=t.split(/\s+/).filter(x=>!DROP.has(x.toLowerCase().replace(/[^a-z0-9.]/g,'')));t=w.join(' ')||t;if(t.length>11&&w.length>1)t=w.reduce((a,b)=>b.length>a.length?b:a);return t;};
+const one=n=>{let t=String(n||'').trim();const w=t.split(/\s+/).filter(x=>!DROP.has(x.toLowerCase().replace(/[^a-z0-9.]/g,'')));t=w.join(' ')||t;if(t.length>11&&w.length>1){const PF=/^(hapoel|maccabi|bnei|ironi|sporting|athletic|racing|deportivo|union)$/i;const K=w.filter(x=>!PF.test(x));const J=K.join(' ');t=/^beitar$/i.test(w[0])?w[0]:(K.length&&K.length<w.length&&J.length<=12?J:(K.length?K:w).reduce((a,b)=>b.length>a.length?b:a));}return t;};
 const pk=(t,m)=>{let s=String(t||'');for(const n of [m.home,m.away].filter(Boolean).sort((a,b)=>b.length-a.length)){const o=one(n);s=s.split(n).join(o);const sn=shortTeam(n);if(sn&&sn!==n)s=s.split(sn).join(o);}return s.replace(/\b(FC|KV|KVC|SC|AFC|CF|FK|SK|BK|AC|SV|CD|UD)\b\s?/g,'').replace(/\s{2,}/g,' ').trim();};
 function pickDay(){try{if(window.mvDay){const x=dayOf(window.mvDay);if(x&&(x.matches||[]).length)return x;}}catch(e){}
   try{const t=todayDay();if(t&&(t.matches||[]).length)return t;}catch(e){}const a=days().filter(x=>(x.matches||[]).length).sort((p,q)=>p.date<q.date?-1:1);return a[a.length-1]||null;}
@@ -3217,7 +3228,7 @@ document.addEventListener('click',e=>{const pg=e.target.closest('#p-home,#p-vide
    straight column on the right, the full pick (2 lines if long, never cut), one popular team name, % colour by confidence. */
 (function(){
 const DROP=new Set(['fc','sc','ac','afc','cf','kv','kvc','fk','sk','bk','club','real','cd','ud','sv','vfb','vfl','tsg','as','ss','ssc','us','rc','rcd','sd','ca','cs','fsv','bsc']);
-const one=n=>{let t=String(n||'').trim();const w=t.split(/\s+/).filter(x=>!DROP.has(x.toLowerCase().replace(/[^a-z0-9.]/g,'')));t=w.join(' ')||t;if(t.length>11&&w.length>1)t=w.reduce((a,b)=>b.length>a.length?b:a);return t;};
+const one=n=>{let t=String(n||'').trim();const w=t.split(/\s+/).filter(x=>!DROP.has(x.toLowerCase().replace(/[^a-z0-9.]/g,'')));t=w.join(' ')||t;if(t.length>11&&w.length>1){const PF=/^(hapoel|maccabi|bnei|ironi|sporting|athletic|racing|deportivo|union)$/i;const K=w.filter(x=>!PF.test(x));const J=K.join(' ');t=/^beitar$/i.test(w[0])?w[0]:(K.length&&K.length<w.length&&J.length<=12?J:(K.length?K:w).reduce((a,b)=>b.length>a.length?b:a));}return t;};
 function fix(r){if(r.dataset.rf)return;r.dataset.rf='1';
   const b=r.querySelector('.t b'),cp=b&&b.querySelector('.cpill'),sm=r.querySelector('.t small'),st=sm&&sm.querySelector('.pill');
   const tm=[...r.querySelectorAll('.t small .tmn')];const names=tm.map(x=>x.textContent);
