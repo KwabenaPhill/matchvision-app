@@ -1293,6 +1293,19 @@ html body .rkb .rktot i{font:800 9.1px Inter,sans-serif;font-style:normal;color:
 html body .rkb .rktot em{font:900 11.2px "MVX Black",Inter,sans-serif;font-style:normal;background:#DFFF4F;color:#111;padding:3.5px 10px;border-radius:999px;white-space:nowrap}
 html body .rki{display:inline-flex;width:18px;height:18px;margin-right:8px;vertical-align:-3px}
 html body .rki svg{width:18px;height:18px}
+/* ===== 4.10 (Philip 14 Dec 03:44 + 03:51) ===== */
+/* #364 the "25 MATCHES PREDICTED" picture keeps its place from the first moment (no jump when it loads) */
+html body .mvcard img{aspect-ratio:16/9;width:100%;height:auto;object-fit:cover;background:#141416}
+/* #363 (his pick 2) the Rollover: no date line, the day circles 30% bigger and tappable, a lime TAP chip */
+html body .vt2.rl2 .vsub{display:none!important}
+html body .vt2.rl2 .rdots{gap:16px!important;margin:12px 0 12px!important;align-items:center}
+html body .vt2.rl2 .rdots i{width:34px!important;height:34px!important;font:900 15px/30px Inter,sans-serif!important;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html body .vt2.rl2 .rdots::after{content:'TAP';font:900 10px Inter,sans-serif;color:#111;background:#DFFF4F;border-radius:999px;padding:4px 8px;margin-left:2px}
+html body .vt2.rl2 .rdots i.rdone{background:transparent!important;border-color:#DFFF4F!important;color:#DFFF4F!important}
+html body .vt2.rl2 .rdots i.rsel{background:#DFFF4F!important;border-color:#DFFF4F!important;color:#111!important}
+html body .vt2.rl2 .rnog{text-align:center;padding:26px 10px 22px;border:1px dashed #2a2a2e;border-radius:14px;margin:4px 1px 0}
+html body .vt2.rl2 .rnog b{display:block;font:900 15px Inter,sans-serif;color:#fff}
+html body .vt2.rl2 .rnog small{display:block;font:600 12px Inter,sans-serif;color:#8E8E93;margin-top:6px}
 </style>
 <meta name="robots" content="noindex,nofollow">
 <base href="https://kwabenaphill.github.io/matchvision-app/">
@@ -1405,7 +1418,7 @@ window.MVH=function(){var t=(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.i
 // (after every review, every finished match and the results). The app never sends anything back: the bot is the boss.
 // Live scores: the app asks YOUR API-Football (the same key as the laptop) itself while it is open (3.66).
 // Storage: only keys that start with "mv_app_" (never touches other apps).
-const VERSION='4.09';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.09' (the laptop reads this line for its "APP UPDATED" message)
+const VERSION='4.10';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.10' (the laptop reads this line for its "APP UPDATED" message)
 try{document.getElementById('tver').textContent='v'+VERSION;}catch(e){}
 // 3.51 (Philip, 9 Nov, #MV19/#MV31): Top Picks follow the laptop switch TOPPICKS_ALL_ON (Off = hidden in the app too)
 function tpOn(){try{const x=((typeof feed!=='undefined'&&feed&&feed.settings)||[]).find(s=>s.k==='TOPPICKS_ALL_ON');return !x||x.v!==false;}catch(e){return true;}}
@@ -2997,7 +3010,7 @@ matchCard=mg5Card;
  function fitB(){document.querySelectorAll('.bnd .bdt').forEach(t=>{const x=t.querySelector('.bdx');if(!x||!t.clientWidth)return;const k=t.clientWidth+'|'+x.textContent;if(t.dataset.fk===k)return;t.style.fontSize='';
   let f=21;while(x.scrollWidth>x.clientWidth&&f>14){f-=.5;t.style.fontSize=f+'px';}t.dataset.fk=k;});}
  try{document.fonts&&document.fonts.addEventListener('loadingdone',()=>{document.querySelectorAll('.bnd .bdt').forEach(t=>delete t.dataset.fk);document.querySelectorAll('[data-fit]').forEach(k=>delete k.dataset.fit);fitB();});}catch(e){}
- function fast(){try{v6();}catch(e){}try{bands();}catch(e){}try{lazy();}catch(e){}try{fitB();}catch(e){}}
+ function fast(){try{document.querySelectorAll('.mvcard img:not([data-hp])').forEach(i=>{i.dataset.hp='1';try{i.fetchPriority='high';}catch(e){}i.loading='eager';});}catch(e){}try{v6();}catch(e){}try{bands();}catch(e){}try{lazy();}catch(e){}try{fitB();}catch(e){}}
  document.addEventListener('click',e=>{const l=e.target.closest('.whyl,.mvr');if(!l)return;e.stopPropagation();e.preventDefault();const key=l.dataset.wk;OPEN[key]=!OPEN[key];
   document.querySelectorAll('.whyl').forEach(x=>{if(x.dataset.wk!==key)return;const host=x.parentElement;x.outerHTML=wl(key);panel(host,key);});},true);
  new MutationObserver(()=>{fast();clearTimeout(deco.t);deco.t=setTimeout(deco,60);}).observe(document.documentElement,{childList:true,subtree:true});setInterval(deco,1500);fast();
@@ -3091,6 +3104,24 @@ premTicketHTML=mvTicket;
  document.querySelectorAll('.vt2 .vh,.vt2 .tsh,.vt2 .vsub,.vt2 .vft').forEach(r=>{if(!r.clientWidth)return;let z=parseFloat(r.style.zoom)||1;if(r.scrollWidth<=r.clientWidth+1)return;while(r.scrollWidth>r.clientWidth+1&&z>.45){z-=.03;r.style.zoom=z;}});}
  new MutationObserver(()=>{clearTimeout(fit.t);fit.t=setTimeout(fit,40);}).observe(document.documentElement,{childList:true,subtree:true});setInterval(fit,900);})();
 /* mv-ui7 tail */
+
+/* #363 (Philip 14 Dec 03:44/03:51, his pick 2): tap a day of the Rollover: a day already played shows that day's ticket
+   (the win with green ticks), a day still to come shows "no game yet"; after a loss the Rollover leaves the app */
+(function(){const _rb=rollHTML;const SEL={};
+ function streak(td){const n=(td&&td.rollover&&td.rollover.day)||1;const ds=((typeof prem!=='undefined'&&prem&&prem.days)||[]).filter(x=>x&&x.rollover&&(x.rollover.picks||[]).length&&x.date<=td.date).sort((a,b)=>a.date<b.date?1:-1);
+  const out={};let want=n;for(const x of ds){if(x.rollover.day===want){out[want]=x;want--;if(want<1)break;}else if(x.date!==td.date&&x.rollover.day>=want)break;}out[n]=td;return out;}
+ rollHTML=function(td){try{const R=td&&td.rollover;if(!R||!(R.picks||[]).length)return '';const n=R.day||1,N=R.of||5;
+  let h=_rb(td);if(/ · LOST<\/b>/.test(h))return '';                       /* lost = the day is over, the card leaves the app */
+  const sel=SEL[td.date]||n;const st=streak(td);
+  if(sel!==n&&st[sel]){h=_rb(st[sel]);}
+  const dots=Array.from({length:N},(_,i)=>{const k=i+1;const c=k===sel?'rsel':(k<n||(k===n&&sel!==n))?'rdone':'';return `<i class="${c}" data-rd="${k}">${k}</i>`;}).join('');
+  h=h.replace(/<div class="rdots">[\s\S]*?<\/div>/,`<div class="rdots">${dots}</div>`);
+  if(sel>n)h=h.replace(/(<div class="rdots">[\s\S]*?<\/div>)[\s\S]*?(<div class="vmv">)/,`$1<div class="rnog"><b>Day ${sel} · no game yet</b><small>It comes after Day ${n} wins</small></div>$2`);
+  return h.replace('<div class="vt2 rl2">',`<div class="vt2 rl2" data-rdate="${esc(td.date)}">`);}catch(e){return _rb(td);}};
+ document.addEventListener('click',e=>{const d=e.target.closest('.vt2.rl2 .rdots i[data-rd]');if(!d)return;e.stopPropagation();e.preventDefault();const card=d.closest('.vt2.rl2');const dt=card&&card.dataset.rdate;if(!dt)return;
+  const td=((typeof prem!=='undefined'&&prem&&prem.days)||[]).find(x=>x.date===dt);if(!td)return;const k=+d.dataset.rd;SEL[dt]=(SEL[dt]===k?((td.rollover&&td.rollover.day)||1):k);
+  const h=rollHTML(td);if(h)card.outerHTML=h;},true);
+})();
 
 /* #347 (Philip 14 Dec 01:13): the VIP tab shows the SAME Vision Premium card as Home */
 premPictureHTML=function(td){return premTicketHTML(td);};
