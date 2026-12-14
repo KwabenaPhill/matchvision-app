@@ -118,6 +118,34 @@ def post_locked(item, day=None):
     try:
         extra = {'parse_mode': 'HTML'} if sec.get('html') else {}
         anim = os.path.join(ROOT, sec['anim']) if sec.get('anim') else ''   # 3.28: the VIP morning animation
+        photo = os.path.join(ROOT, sec['photo']) if sec.get('photo') else ''   # 4.96.0: the VIP App post
+        if photo and os.path.isfile(photo):
+            kb = {'inline_keyboard': [[{'text': b[0], 'url': b[1]} for b in row] if isinstance(row[0], list)
+                                      else [{'text': row[0], 'url': row[1]}] for row in sec.get('button') or []]}
+            r = tg('sendPhoto', {'chat_id': sec['chat'], 'caption': (sec.get('text') or '')[:1000], **extra,
+                                 **({'reply_markup': kb} if kb['inline_keyboard'] else {})}, {'photo': photo})
+            mid = r.get('message_id') if isinstance(r, dict) else None
+            if mid and sec.get('pin'):
+                try:
+                    tg('pinChatMessage', {'chat_id': sec['chat'], 'message_id': mid, 'disable_notification': 'true'})
+                except Exception as ex:
+                    print(f'  not pinned: {ex}')
+            gone = []
+            if sec.get('delete_from') and day is not None:   # 4.96.0: the 01:00 VIP App post goes, the new one is last
+                it0 = next((x for x in day.get('posts') or [] if x.get('id') == sec['delete_from']), None)
+                gone = [i for i in (it0 or {}).get('msg_ids') or [] if isinstance(i, int) and i != mid]
+                for i in gone:
+                    try:
+                        tg('deleteMessage', {'chat_id': sec['chat'], 'message_id': i})
+                    except Exception as ex:
+                        print(f'  old post not deleted: {ex}')
+            for i in sec.get('unpin') or []:          # every older VIP App post unpinned: one pin only
+                if isinstance(i, int) and i != mid and i not in gone:
+                    try:
+                        tg('unpinChatMessage', {'chat_id': sec['chat'], 'message_id': i})
+                    except Exception:
+                        pass
+            return r
         if anim and os.path.isfile(anim):
             return tg('sendAnimation', {'chat_id': sec['chat'], 'caption': (sec.get('text') or '')[:1000], **extra},
                       {'animation': anim})
@@ -199,6 +227,19 @@ def gap_mark(day, chat, now):
     day.setdefault('last_post', {})[str(chat)] = now.isoformat(timespec='seconds')
 
 
+def _waits(day, it, ignore=None):
+    """4.96.0: True while a post this one comes after ('after': an id or a list of ids) is not out yet."""
+    deps = it.get('after') or []
+    deps = [deps] if isinstance(deps, str) else list(deps)
+    for d in deps:
+        if d == ignore:
+            continue
+        dep = next((x for x in day.get('posts') or [] if x.get('id') == d), None)
+        if dep is not None and not dep.get('posted'):
+            return True
+    return False
+
+
 def main():
     if not TOKEN:
         print('No TG_TOKEN secret: nothing posted (see GUIDE.txt, one-time setup).')
@@ -227,6 +268,16 @@ def main():
                 print(f'{name} {it["id"]}: too late (after {it["latest"]}), not posted.')
                 it['posted'] = 'missed'
                 dirty = True
+                continue
+            if _waits(day, it):                        # 4.96.0: the VIP App post waits for TODAY'S GAMES / the VIP picks
+                continue
+            sk = next((x for x in day.get('posts') or [] if it.get('skip_if_due') and x.get('id') == it['skip_if_due']), None)
+            if sk and not sk.get('posted') and now >= datetime.datetime.fromisoformat(sk['at']) + grace and \
+                    not _waits(day, sk, ignore=it.get('id')):
+                it['posted'] = 'skipped'               # 4.96.0: POST 2 is due already: POST 1 is not sent (never twice)
+                it.pop('enc', None)
+                dirty = True
+                print(f'{name} {it["id"]}: not sent, {sk["id"]} goes now instead.')
                 continue
             if gap_wait(day, it.get('chat'), now):
                 continue                               # 3.25: 10 minutes after the last post on this channel
