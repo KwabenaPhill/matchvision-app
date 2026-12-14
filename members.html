@@ -1295,6 +1295,8 @@ html body .rki{display:inline-flex;width:18px;height:18px;margin-right:8px;verti
 html body .rki svg{width:18px;height:18px}
 /* ===== 4.10 (Philip 14 Dec 03:44 + 03:51) ===== */
 /* #364 the "25 MATCHES PREDICTED" picture keeps its place from the first moment (no jump when it loads) */
+html body.mvhw #p-home{opacity:0!important}
+html body #p-home{transition:opacity .15s}
 html body .mvcard img{aspect-ratio:16/9;width:100%;height:auto;object-fit:cover;background:#141416}
 /* #363 (his pick 2) the Rollover: no date line, the day circles 30% bigger and tappable, a lime TAP chip */
 html body .vt2.rl2 .vsub{display:none!important}
@@ -1425,7 +1427,7 @@ window.MVH=function(){var t=(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.i
 // (after every review, every finished match and the results). The app never sends anything back: the bot is the boss.
 // Live scores: the app asks YOUR API-Football (the same key as the laptop) itself while it is open (3.66).
 // Storage: only keys that start with "mv_app_" (never touches other apps).
-const VERSION='4.11';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.11' (the laptop reads this line for its "APP UPDATED" message)
+const VERSION='4.12';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.12' (the laptop reads this line for its "APP UPDATED" message)
 try{document.getElementById('tver').textContent='v'+VERSION;}catch(e){}
 // 3.51 (Philip, 9 Nov, #MV19/#MV31): Top Picks follow the laptop switch TOPPICKS_ALL_ON (Off = hidden in the app too)
 function tpOn(){try{const x=((typeof feed!=='undefined'&&feed&&feed.settings)||[]).find(s=>s.k==='TOPPICKS_ALL_ON');return !x||x.v!==false;}catch(e){return true;}}
@@ -3017,7 +3019,19 @@ matchCard=mg5Card;
  function fitB(){document.querySelectorAll('.bnd .bdt').forEach(t=>{const x=t.querySelector('.bdx');if(!x||!t.clientWidth)return;const k=t.clientWidth+'|'+x.textContent;if(t.dataset.fk===k)return;t.style.fontSize='';
   let f=21;while(x.scrollWidth>x.clientWidth&&f>14){f-=.5;t.style.fontSize=f+'px';}t.dataset.fk=k;});}
  try{document.fonts&&document.fonts.addEventListener('loadingdone',()=>{document.querySelectorAll('.bnd .bdt').forEach(t=>delete t.dataset.fk);document.querySelectorAll('[data-fit]').forEach(k=>delete k.dataset.fit);fitB();});}catch(e){}
- function fast(){try{document.querySelectorAll('.mvcard img:not([data-hp])').forEach(i=>{i.dataset.hp='1';try{i.fetchPriority='high';}catch(e){}i.loading='eager';});}catch(e){}try{v6();}catch(e){}try{bands();}catch(e){}try{lazy();}catch(e){}try{fitB();}catch(e){}}
+ /* #364 again (Philip 14 Dec 04:06 "when I open it ... the 25 games predicted vanishes, and it glitches and comes later"): the
+    picture is kept on the phone (the same picture shows at once on the next open), and on the first open the page waits for it
+    (at most 1.5 s) so everything comes together */
+ let heroFirst=true;
+ function hero(){document.querySelectorAll('.mvcard img:not([data-hp])').forEach(i=>{i.dataset.hp='1';try{i.fetchPriority='high';}catch(e){}i.loading='eager';
+   const src=i.getAttribute('src')||'';let C=null;try{C=JSON.parse(localStorage.getItem('mvhero')||'null');}catch(e){}
+   if(C&&C.src===src&&C.d){i.src=C.d;i.dataset.hsrc=src;return;}
+   const show=()=>{document.body.classList.remove('mvhw');};
+   if(heroFirst&&!i.complete){document.body.classList.add('mvhw');setTimeout(show,1500);}
+   const keep=()=>{show();try{fetch(src,{mode:'cors'}).then(r=>r.ok?r.blob():null).then(bl=>{if(!bl||bl.size>700000)return;const fr=new FileReader();fr.onload=()=>{try{localStorage.setItem('mvhero',JSON.stringify({src:src,d:fr.result}));}catch(e){try{localStorage.removeItem('mvhero');}catch(e2){}}};fr.readAsDataURL(bl);}).catch(()=>{});}catch(e){}};
+   if(i.complete&&i.naturalWidth)keep();else{i.addEventListener('load',keep,{once:true});i.addEventListener('error',show,{once:true});}});
+  if(document.querySelector('.mvcard img'))heroFirst=false;}
+ function fast(){try{hero();}catch(e){}try{v6();}catch(e){}try{bands();}catch(e){}try{lazy();}catch(e){}try{fitB();}catch(e){}}
  document.addEventListener('click',e=>{const l=e.target.closest('.whyl,.mvr');if(!l)return;e.stopPropagation();e.preventDefault();const key=l.dataset.wk;OPEN[key]=!OPEN[key];
   document.querySelectorAll('.whyl').forEach(x=>{if(x.dataset.wk!==key)return;const host=x.parentElement;x.outerHTML=wl(key);panel(host,key);});},true);
  new MutationObserver(()=>{fast();clearTimeout(deco.t);deco.t=setTimeout(deco,60);}).observe(document.documentElement,{childList:true,subtree:true});setInterval(deco,1500);fast();
