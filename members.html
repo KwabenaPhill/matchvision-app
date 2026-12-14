@@ -1439,7 +1439,7 @@ window.MVH=function(){var t=(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.i
 // (after every review, every finished match and the results). The app never sends anything back: the bot is the boss.
 // Live scores: the app asks YOUR API-Football (the same key as the laptop) itself while it is open (3.66).
 // Storage: only keys that start with "mv_app_" (never touches other apps).
-const VERSION='4.16';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.16' (the laptop reads this line for its "APP UPDATED" message)
+const VERSION='4.17';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.17' (the laptop reads this line for its "APP UPDATED" message)
 try{document.getElementById('tver').textContent='v'+VERSION;}catch(e){}
 // 3.51 (Philip, 9 Nov, #MV19/#MV31): Top Picks follow the laptop switch TOPPICKS_ALL_ON (Off = hidden in the app too)
 function tpOn(){try{const x=((typeof feed!=='undefined'&&feed&&feed.settings)||[]).find(s=>s.k==='TOPPICKS_ALL_ON');return !x||x.v!==false;}catch(e){return true;}}
@@ -2922,7 +2922,7 @@ function mg5Lg(m){const sl=String(m.league||'').toLowerCase().replace(/[^a-z0-9]
 function mg5Card(m,d){const L=liveOf(m,d);const st0=L&&L.st;const tot=(d.matches||[]).length;const H=shortTeam(m.home),A=shortTeam(m.away);const ko=esc(koT(m.kickoff,m.date||d.date));
  const has=L&&L.gh!=null&&!['NS','NF','PST','CANC'].includes(st0);const live=st0==='LIVE',ht=st0==='HT',ft=has&&!live&&!ht;
  const pill=live?`<span class="wpl wlv">● ${L.min?L.min+"'":'LIVE'}</span>`:ht?'<span class="wpl wht">HT</span>':ft?'<span class="wpl wft">FT</span>':st0==='PST'?'<span class="wpl">POSTPONED</span>':st0==='CANC'?'<span class="wpl">CANCELLED</span>':`<span class="wpl">${ko}</span>`;
- const cls=live?'lv':ht?'ht':ft?'ft':'ko';const sl=live?`LIVE · ${L.min?L.min+"'":''}`:ht?'HALF TIME':ft?'FULL TIME':'KICK-OFF';const sv=has?`${L.gh}-${L.ga}`:ko;
+ const cls=live?'lv':ht?'ht':ft?'ft':'ko';const sl=live?`LIVE · ${L.min?L.min+"'":''}`:ht?'HALF TIME':ft?'FULL TIME':st0==='PST'?'POSTPONED':st0==='CANC'?'CANCELLED':'KICK-OFF';const sv=has?`${L.gh}-${L.ga}`:st0==='PST'?'VOID':st0==='CANC'?'VOID':ko;
  const ok=ft&&String(L.gh)+'-'+String(L.ga)===String(m.score||'').replace(/\s/g,'')?'<em class="x5ok">CORRECT SCORE ✓</em>':'';
  const pr=(typeof premSetOf==='function')?premSetOf(d):[];
  const rows=(m.picks||[]).slice(0,3).map((p,i)=>{const s=pickState(p,i,m,d,L);const isP=pr.some(x=>x.n===m.n&&x.text===p.text);
@@ -2977,7 +2977,7 @@ matchCard=mg5Card;
    const L=(typeof liveOf==='function')?liveOf(m,d):null;const P=m.picks||[];const pi=pickOf(m,r.dataset.vip);const p=P[pi]||{};
    const cv=Math.round((p.chance||0)*100);const k=cv>=85?'cg':cv>=80?'co':'cy';
    const s=r.classList.contains('rw')?'w':r.classList.contains('rl')?'l':'';
-   const tn=(typeof shortTeam==='function')?shortTeam:(x=>x);
+   const tn=n=>{const x=(typeof shortTeam==='function')?shortTeam(n):n;return window.mvPF?mvPF(x):x;};
    const roll=!!r.closest('.rl2');
    const h=`<div class="bkr one tv6 ${roll?'rlx':'vpx'}" data-pv="1" data-rf="1" data-pin="${m.n}" data-m="${m.n}" data-dk="${r.dataset.dk}" data-vip="${esc(r.dataset.vip)}"><span class="pvhd"><span class="pvtm"><span class="tmn">${esc(tn(m.home))}</span><i class="vsx">vs</i><span class="tmn">${esc(tn(m.away))}</span></span>${statePill(L,m).replace('class="pill','class="pill pvti')}${cv?`<span class="cpill ${k} pvpc">${cv}%</span>`:''}</span><span class="pcr">${(r.querySelector('.tcr')||{}).innerHTML||''}</span><span class="pvb"><span class="pvl1"><b class="pvpk">${esc(p.text||r.dataset.vip)}</b></span></span><span class="o">${(r.querySelector('.tod')||{}).textContent||''}</span>${legMark(s)}</div>`;
    let w=r.previousElementSibling;if(!(w&&w.classList.contains('v6wrap'))){w=null;}
@@ -3047,6 +3047,9 @@ matchCard=mg5Card;
  window.mvNoNet=function(){document.querySelectorAll('.m8load').forEach(x=>{const t=x.querySelector(':scope>span:last-child');if(!t||t.dataset.nn)return;t.dataset.nn='1';t.innerHTML='Slow connection. Still trying…<button class="m8retry" type="button">Try again</button>';});};
  document.addEventListener('click',e=>{const b=e.target.closest('.m8retry');if(!b)return;e.preventDefault();b.textContent='Loading…';try{loadFeed(false);}catch(_){}},true);
  function x5day(){document.querySelectorAll('.x5split b').forEach(b=>{const m=/^([A-Z][a-z]{2}) (\d\d:\d\d)$/.exec(b.textContent.trim());if(m&&!b.querySelector('.x5d'))b.innerHTML='<span class="x5d">'+m[1]+'</span>'+m[2];});}
+ /* #375 again (Philip 14 Dec 11:29, his Rollover card still "Hapoel ... vs Hapoel Beer ..."): the short team names on the
+    VIP / Rollover / Banker / Bonus / Single rows too: Hapoel Haifa = Haifa, Hapoel Beer Sheva = Beer Sheva, Beitar Jerusalem = Beitar */
+ window.mvPF=function(n){const w=String(n||'').trim().split(/\s+/);if(w.length<2)return n;if(/^beitar$/i.test(w[0]))return w[0];if(/^(hapoel|maccabi|bnei|ironi)$/i.test(w[0]))return w.slice(1).join(' ');return n;};
  function shx(){document.querySelectorAll('#sheetBox,.modal-box').forEach(b=>{const on=!!b.querySelector('.m8sheet,.bigcard');if(b.classList.contains('mvsh')!==on)b.classList.toggle('mvsh',on);});}
  function fast(){try{shx();}catch(e){}try{x5day();}catch(e){}try{hero();}catch(e){}try{v6();}catch(e){}try{bands();}catch(e){}try{lazy();}catch(e){}try{fitB();}catch(e){}}
  document.addEventListener('click',e=>{const l=e.target.closest('.whyl,.mvr');if(!l)return;e.stopPropagation();e.preventDefault();const key=l.dataset.wk;OPEN[key]=!OPEN[key];
@@ -3182,7 +3185,7 @@ const one=n=>{let t=String(n||'').trim();const w=t.split(/\s+/).filter(x=>!DROP.
 const pk=(t,m)=>{let s=String(t||'');for(const n of [m.home,m.away].filter(Boolean).sort((a,b)=>b.length-a.length)){const o=one(n);s=s.split(n).join(o);const sn=shortTeam(n);if(sn&&sn!==n)s=s.split(sn).join(o);}return s.replace(/\b(FC|KV|KVC|SC|AFC|CF|FK|SK|BK|AC|SV|CD|UD)\b\s?/g,'').replace(/\s{2,}/g,' ').trim();};
 function pickDay(){try{if(window.mvDay){const x=dayOf(window.mvDay);if(x&&(x.matches||[]).length)return x;}}catch(e){}
   try{const t=todayDay();if(t&&(t.matches||[]).length)return t;}catch(e){}const a=days().filter(x=>(x.matches||[]).length).sort((p,q)=>p.date<q.date?-1:1);return a[a.length-1]||null;}
-const stOf=(m,d)=>{const L=liveOf(m,d);return L&&['LIVE','HT'].includes(L.st)?'live':L&&L.st&&!['NS','NF','PST','CANC'].includes(L.st)?'fin':'up';};
+const stOf=(m,d)=>{const L=liveOf(m,d);return L&&['LIVE','HT'].includes(L.st)?'live':L&&['PST','CANC'].includes(L.st)?'fin':L&&L.st&&!['NS','NF'].includes(L.st)?'fin':'up';};
 function cardSheet(d,m,vip){openSheet(`<div class="m8sheet">${mvCard(m,d,(d.matches||[]).length,true)}</div>${vip?`<div class="m8vip"><span>👑 VIP PICK</span><b>${esc(vip)}</b></div>`:''}<div class="btn-row" style="margin-top:12px"><button class="btn-half w100" data-a="m8close">Close</button></div>`,e=>{if(e.target.closest('[data-a=m8close]'))closeSheet();});}
 /* Home: his order */
 const M8L='<div class="m8load"><span class="mvlg" role="img" aria-label="Match Vision"><i class="m"></i><i class="b"></i></span><div class="m8bar"><i></i></div><span>Loading…</span></div>';
