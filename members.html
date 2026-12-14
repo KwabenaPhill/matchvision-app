@@ -1295,6 +1295,9 @@ html body .rki{display:inline-flex;width:18px;height:18px;margin-right:8px;verti
 html body .rki svg{width:18px;height:18px}
 /* ===== 4.10 (Philip 14 Dec 03:44 + 03:51) ===== */
 /* #364 the "25 MATCHES PREDICTED" picture keeps its place from the first moment (no jump when it loads) */
+/* #367 (Philip 14 Dec 04:41, pick 1): the Rollover card a soft lime outline, the VIP card a soft gold one */
+html body .vt2.rl2{border-color:rgba(223,255,79,.4)!important}
+html body .vt2:not(.rl2){border-color:rgba(233,196,110,.45)!important}
 html body.mvhw #p-home{opacity:0!important}
 html body #p-home{transition:opacity .15s}
 html body .mvcard img{aspect-ratio:16/9;width:100%;height:auto;object-fit:cover;background:#141416}
@@ -1427,7 +1430,7 @@ window.MVH=function(){var t=(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.i
 // (after every review, every finished match and the results). The app never sends anything back: the bot is the boss.
 // Live scores: the app asks YOUR API-Football (the same key as the laptop) itself while it is open (3.66).
 // Storage: only keys that start with "mv_app_" (never touches other apps).
-const VERSION='4.12';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.12' (the laptop reads this line for its "APP UPDATED" message)
+const VERSION='4.13';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.13' (the laptop reads this line for its "APP UPDATED" message)
 try{document.getElementById('tver').textContent='v'+VERSION;}catch(e){}
 // 3.51 (Philip, 9 Nov, #MV19/#MV31): Top Picks follow the laptop switch TOPPICKS_ALL_ON (Off = hidden in the app too)
 function tpOn(){try{const x=((typeof feed!=='undefined'&&feed&&feed.settings)||[]).find(s=>s.k==='TOPPICKS_ALL_ON');return !x||x.v!==false;}catch(e){return true;}}
