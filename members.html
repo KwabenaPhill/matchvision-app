@@ -1210,22 +1210,32 @@ html body .mg5 .wtx > .mvr{margin:8px 0 2px!important}
 html body .bkr .pvb{display:flex!important;flex-direction:column!important;min-width:0}
 html body .bkr .pvb > .whyl{margin:3px 0 0!important}
 html body .bkr .pvb > .mvr{margin:8px 0 2px!important}
+/* #349 (Philip 14 Dec 01:52 "apply it everywhere"): every pick on ONE line across to the dot, Why this pick + odds under it */
+html body .mg5 .wpr.g1{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto auto!important;grid-template-rows:auto auto auto!important;column-gap:10px!important;row-gap:0!important;align-items:center!important}
+html body .mg5 .wpr.g1 > .wn{grid-column:1!important;grid-row:1 / 3!important;align-self:center!important}
+html body .mg5 .wpr.g1 > .wtx{display:contents!important}
+html body .mg5 .wpr.g1 .gcp{grid-column:2 / 5!important;grid-row:1!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;min-width:0!important;display:block!important;max-width:none!important}
+html body .mg5 .wpr.g1 .wtx > small{grid-column:2!important;grid-row:2!important;min-width:0!important}
+html body .mg5 .wpr.g1 .wtx > .mvr{grid-column:1 / -1!important;grid-row:3!important}
+html body .mg5 .wpr.g1 > .wod{grid-column:3!important;grid-row:2!important;align-self:center!important}
+html body .mg5 .wpr.g1 > .wmk{grid-column:4!important;grid-row:2!important;align-self:center!important}
 /* #348 */
 html body .vt2 .v6wrap{background:transparent!important;border:0!important;box-shadow:none!important;padding:0 1px!important;margin:6px 0 0!important}
 html body .vt2 .v6wrap::before,html body .vt2 .v6wrap::after{display:none!important}
-html body .vt2 .bkr.tv6{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto auto!important;grid-template-rows:auto auto auto!important;column-gap:7px!important;row-gap:0!important;align-items:center!important;cursor:pointer}
-html body .vt2 .bkr.tv6 > .rfc{display:none!important}
-html body .vt2 .bkr.tv6 .pvhd{grid-column:1 / -1!important;grid-row:1!important;max-width:none!important;width:auto!important;box-sizing:border-box}
-html body .vt2 .bkr.tv6 .pvtm{min-width:0!important;overflow:hidden!important;flex:1 1 auto!important}
-html body .vt2 .bkr.tv6 .pcr{grid-column:1!important;grid-row:2 / 4!important;align-self:center!important}
-html body .vt2 .bkr.tv6 .pvb{display:contents!important}
-html body .vt2 .bkr.tv6 .pvl1{grid-column:2 / 5!important;grid-row:2!important;min-width:0!important;overflow:hidden!important;display:block!important;margin-top:2px!important}
-html body .vt2 .bkr.tv6 .pvpk{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;display:block!important;max-width:none!important}
-html body .vt2 .bkr.tv6 .pvb > .whyl{grid-column:2!important;grid-row:3!important;margin:4px 0 0!important;justify-self:start!important}
-html body .vt2 .bkr.tv6 .pvb > .mvr{grid-column:1 / -1!important;grid-row:4!important}
-html body .vt2 .bkr.tv6 > .o{grid-column:3!important;grid-row:3!important;align-self:center!important;color:#E8C66E!important}
+html body .bkr.g1{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto auto!important;grid-template-rows:auto auto auto!important;column-gap:7px!important;row-gap:0!important;align-items:center!important;cursor:pointer}
+html body .bkr.g1 > .rfc{display:none!important}
+html body .bkr.g1 .pvhd{grid-column:1 / -1!important;grid-row:1!important;max-width:none!important;width:auto!important;box-sizing:border-box}
+html body .bkr.g1 .pvtm{min-width:0!important;overflow:hidden!important;flex:1 1 auto!important}
+html body .bkr.g1 .pcr{grid-column:1!important;grid-row:2 / 4!important;align-self:center!important}
+html body .bkr.g1 .pvb{display:contents!important}
+html body .bkr.g1 .pvl1{grid-column:2 / 5!important;grid-row:2!important;min-width:0!important;overflow:hidden!important;display:block!important;margin-top:2px!important}
+html body .bkr.g1 .pvpk{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;display:block!important;max-width:none!important}
+html body .bkr.g1 .pvb > .whyl{grid-column:2!important;grid-row:3!important;margin:4px 0 0!important;justify-self:start!important}
+html body .bkr.g1 .pvb > .mvr{grid-column:1 / -1!important;grid-row:4!important}
+html body .bkr.g1 > .o{grid-column:3!important;grid-row:3!important;align-self:center!important}
+html body .vt2 .bkr.tv6 > .o{color:#E8C66E!important}
 html body .vt2 .bkr.tv6.rlx > .o{color:#DFFF4F!important}
-html body .vt2 .bkr.tv6 > .leg{grid-column:4!important;grid-row:3!important;align-self:center!important}
+html body .bkr.g1 > .leg{grid-column:4!important;grid-row:3!important;align-self:center!important}
 </style>
 <meta name="robots" content="noindex,nofollow">
 <base href="https://kwabenaphill.github.io/matchvision-app/">
@@ -1338,7 +1348,7 @@ window.MVH=function(){var t=(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.i
 // (after every review, every finished match and the results). The app never sends anything back: the bot is the boss.
 // Live scores: the app asks YOUR API-Football (the same key as the laptop) itself while it is open (3.66).
 // Storage: only keys that start with "mv_app_" (never touches other apps).
-const VERSION='4.06';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.06' (the laptop reads this line for its "APP UPDATED" message)
+const VERSION='4.07';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.07' (the laptop reads this line for its "APP UPDATED" message)
 try{document.getElementById('tver').textContent='v'+VERSION;}catch(e){}
 // 3.51 (Philip, 9 Nov, #MV19/#MV31): Top Picks follow the laptop switch TOPPICKS_ALL_ON (Off = hidden in the app too)
 function tpOn(){try{const x=((typeof feed!=='undefined'&&feed&&feed.settings)||[]).find(s=>s.k==='TOPPICKS_ALL_ON');return !x||x.v!==false;}catch(e){return true;}}
@@ -2871,8 +2881,13 @@ matchCard=mg5Card;
    let w=r.previousElementSibling;if(!(w&&w.classList.contains('v6wrap'))){w=null;}
    if(!w){w=document.createElement('div');w.className='bkcard v6wrap';r.before(w);}
    r.remove();w.insertAdjacentHTML('beforeend',h);
-   const pk=w.lastElementChild.querySelector('.pvpk');requestAnimationFrame(()=>{let f=16;pk.style.setProperty('font-size',f+'px','important');while(pk.scrollWidth>pk.clientWidth+1&&f>12.5){f-=.5;pk.style.setProperty('font-size',f+'px','important');}});
   }catch(e){}});
+  /* #349: every pick row (banker, Top 10, Ranked, bonus, VIP, rollover, game cards) = pick on one line across to the dot */
+  document.querySelectorAll('.bkr[data-pv]:not(.g1)').forEach(r=>{if(r.querySelector(':scope > .pvhd')&&r.querySelector(':scope > .pvb'))r.classList.add('g1');});
+  document.querySelectorAll('.mg5 .wpr:not(.g1)').forEach(r=>{if(r.querySelector(':scope > .wtx > .gcp'))r.classList.add('g1');});
+  requestAnimationFrame(()=>document.querySelectorAll('.bkr.g1 .pvpk, .mg5 .wpr.g1 .gcp').forEach(k=>{if(!k.clientWidth)return;const key=k.clientWidth+'|'+k.textContent;if(k.dataset.fit===key)return;
+   if(!k.dataset.f0)k.style.removeProperty('font-size');const f0=k.classList.contains('gcp')?parseFloat(getComputedStyle(k).fontSize)||15:16;let f=k.dataset.f0?parseFloat(k.dataset.f0):f0;k.dataset.f0=f;k.style.setProperty('font-size',f+'px','important');
+   while(k.scrollWidth>k.clientWidth+1&&f>12.5){f-=.5;k.style.setProperty('font-size',f+'px','important');}k.dataset.fit=key;}));
   /* #347: "Why this pick" under EVERY pick: banker, Top 10, Ranked, bonus, single (the pinned rows) */
   document.querySelectorAll('.bkr[data-rk]:not([data-dk])').forEach(r=>{const dk=rkDay(r);if(dk){r.dataset.dk=dk;r.dataset.pin=r.dataset.rk;}});
   document.querySelectorAll('.bkr[data-pin][data-dk]').forEach(r=>{const m=mOf(r.dataset.dk,r.dataset.pin);const pk=r.querySelector('.pvpk');const host=r.querySelector('.pvb');if(!m||!pk||!host)return;
