@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<title>Match Vision 4.19</title>
+<title>Match Vision 4.20</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -1343,7 +1343,7 @@ html body .vt2.rl2 .rdots i.rdone{background:#22C55E url("data:image/svg+xml,%3C
 html body .vt2 .vft span{font-size:10.47px!important}
 html body .vt2 .vft em{font-size:12.88px!important;padding:4px 11.5px!important}
 </style>
-<script>window.MV_VER="4.19";</script>
+<script>window.MV_VER="4.20";</script>
 </head>
 <body>
 <header class="app-top"><div class="brand"><span class="blogo" id="hLogo"><img src="icons/icon-192.png" alt=""></span><div><div class="bn">MATCH <b>VISION</b></div><div class="bd" id="hDate"></div></div></div><span class="topr"><span class="tver" id="tver">v3.67</span><button class="askbtn" id="askBtn" aria-label="Ask the bot"><svg viewBox="0 0 40 40" width="22" height="22"><rect x="9" y="13" width="22" height="17" rx="5" fill="#29A9EB"/><circle cx="15.5" cy="21" r="2.6" fill="#fff"/><circle cx="24.5" cy="21" r="2.6" fill="#fff"/><path d="M16 26.5h8" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M20 13V8" stroke="#29A9EB" stroke-width="2"/><circle cx="20" cy="7" r="2.2" fill="#DFFB51"/></svg>Ask</button></span></header>
@@ -1373,7 +1373,7 @@ html body .vt2 .vft em{font-size:12.88px!important;padding:4px 11.5px!important}
 // (after every review, every finished match and the results). The app never sends anything back: the bot is the boss.
 // Live scores: the app asks YOUR API-Football (the same key as the laptop) itself while it is open (3.66).
 // Storage: only keys that start with "mv_app_" (never touches other apps).
-const VERSION='4.19';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.19' (the laptop reads this line for its "APP UPDATED" message)
+const VERSION='4.20';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.20' (the laptop reads this line for its "APP UPDATED" message)
 try{document.getElementById('tver').textContent='v'+VERSION;}catch(e){}
 // 3.51 (Philip, 9 Nov, #MV19/#MV31): Top Picks follow the laptop switch TOPPICKS_ALL_ON (Off = hidden in the app too)
 function tpOn(){try{const x=((typeof feed!=='undefined'&&feed&&feed.settings)||[]).find(s=>s.k==='TOPPICKS_ALL_ON');return !x||x.v!==false;}catch(e){return true;}}
@@ -1512,12 +1512,13 @@ let liveBusy=false,liveBusyAt=0;
 async function liveTick(force){if(liveBusy&&Date.now()-liveBusyAt>90000)liveBusy=false;   /* 3.85: never stuck */
   if(!SET.live||liveBusy||!feed||!navigator.onLine||document.hidden)return;const t=todayKey(),want=new Set([t,addDays(t,-1)]);const ds=new Set();
   for(const d of days())for(const m of d.matches||[])if(want.has(m.date||d.date)&&!(m.live&&['FT','CANC','PST'].includes(m.live.st)))ds.add(m.date||d.date);   /* 3.58 (F77): the laptop's postponed is final */
-  if(!ds.size)return;liveBusy=true;liveBusyAt=Date.now();let ok=false;
+  if(!ds.size)return;liveBusy=true;liveBusyAt=Date.now();let ok=false;const sg=()=>{try{return JSON.stringify([...ds].map(k=>((AFD[k]&&AFD[k].games)||[]).map(g=>[g.id,g.st,g.gh,g.ga,g.hh,g.ha,g.min])));}catch(e){return Math.random()+'';}};const sig0=sg();
   /* 3.66: a game LIVE or at half time = look every 30 s (SET.fast), otherwise every SET.every minute */
   const on=[...ds].some(k=>((AFD[k]&&AFD[k].games)||[]).some(g=>['LIVE','HT'].includes(g.st)))||days().some(d=>(d.matches||[]).some(m=>m.live&&['LIVE','HT'].includes(m.live.st)));
-  const wait=(SET.fast!==false&&on)?30e3:(SET.every||1)*60e3;
+  const win=(()=>{const n=Date.now();try{for(const d of days())for(const m of d.matches||[]){let ko=null;try{ko=+koDate(m,d);}catch(e){}if(ko&&n>=ko-10*60e3&&n<=ko+150*60e3&&!(m.live&&['FT','CANC','PST'].includes(m.live.st)))return true;}}catch(e){}return false;})();const wait=(SET.fast!==false&&(on||win))?(window.MV_AF_MS||15e3)-500:(SET.every||1)*60e3;
   try{for(const k of ds){if(force||!AFD[k]||Date.now()-AFD[k].at>=wait){try{AFD[k]={at:Date.now(),games:await afDay(k)};ok=true;afOkAt=Date.now();}catch(e){AFD[k]=Object.assign({games:[]},AFD[k]||{},{at:Date.now(),err:String(e.message||e).slice(0,60)});}}}
     for(const k of Object.keys(AFD))if(!want.has(k))delete AFD[k];store.set('mv_app_afd',JSON.stringify(AFD));}finally{liveBusy=false;}
+  if(ok&&!force&&sg()===sig0)ok=false;   /* 4.20: nothing changed = nothing drawn again */
   if(ok&&!subRender&&!$('sheet').classList.contains('open'))refresh(true);else if(ok&&subRender)rerenderSub();}
 const RANK={NS:0,PST:1,LIVE:2,HT:2,NF:3,CANC:3,FT:4};
 /* 3.85 (#207): how fresh the live scores are, on the live banner: newest of the phone's own look and the laptop's update */
@@ -2678,7 +2679,7 @@ document.querySelector('.bottom-nav').onclick=e=>{const b=e.target.closest('.nav
 
 // ---------- Start ----------
 (async()=>{const s=store.get(K.feed);if(s){try{feed=JSON.parse(s);source='saved';}catch(e){}}showTab(tab);if(feed){try{await unlockPremium(true);if(prem)refresh();}catch(e){}}await loadFeed(true);liveTick(true);})();
-setInterval(()=>{if(document.visibilityState==='visible')liveTick(false);},30000);
+setInterval(()=>{if(document.visibilityState==='visible')liveTick(false);},window.MV_LIVE_MS||5000);
 setInterval(()=>{if(document.visibilityState==='visible')loadFeed(true);},120000);
 setInterval(()=>{if(document.visibilityState==='visible'&&tab==='home'&&!subRender&&!$('sheet').classList.contains('open'))renderHome(true);},60000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){loadFeed(true);liveTick(true);}});
