@@ -1405,7 +1405,7 @@ window.MVH=function(){var t=(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.i
 // (after every review, every finished match and the results). The app never sends anything back: the bot is the boss.
 // Live scores: the app asks YOUR API-Football (the same key as the laptop) itself while it is open (3.66).
 // Storage: only keys that start with "mv_app_" (never touches other apps).
-const VERSION='4.08';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.08' (the laptop reads this line for its "APP UPDATED" message)
+const VERSION='4.09';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.09' (the laptop reads this line for its "APP UPDATED" message)
 try{document.getElementById('tver').textContent='v'+VERSION;}catch(e){}
 // 3.51 (Philip, 9 Nov, #MV19/#MV31): Top Picks follow the laptop switch TOPPICKS_ALL_ON (Off = hidden in the app too)
 function tpOn(){try{const x=((typeof feed!=='undefined'&&feed&&feed.settings)||[]).find(s=>s.k==='TOPPICKS_ALL_ON');return !x||x.v!==false;}catch(e){return true;}}
@@ -3002,7 +3002,7 @@ matchCard=mg5Card;
   document.querySelectorAll('.whyl').forEach(x=>{if(x.dataset.wk!==key)return;const host=x.parentElement;x.outerHTML=wl(key);panel(host,key);});},true);
  new MutationObserver(()=>{fast();clearTimeout(deco.t);deco.t=setTimeout(deco,60);}).observe(document.documentElement,{childList:true,subtree:true});setInterval(deco,1500);fast();
  /* #360 (Philip 14 Dec 02:38/02:47, his pick 1): the big card opens full screen, turned sideways to fill the phone; tap anywhere closes */
- function big(){const sb=document.getElementById('sheetBox'),sh=document.getElementById('sheet');if(!sb||!sh)return;const on=sh.classList.contains('open')&&!!sb.querySelector(':scope > .m8sheet,:scope > .bigcard');sh.classList.toggle('mvfs',on);if(!on)return;
+ function big(){const sb=document.getElementById('sheetBox'),sh=document.getElementById('sheet');if(!sb||!sh)return;const on=false&&sh.classList.contains('open')&&!!sb.querySelector(':scope > .m8sheet,:scope > .bigcard'); /* 4.09 (Philip 14 Dec 03:35): the big card opens in the OLD style again; the sideways full screen is off */sh.classList.toggle('mvfs',on);if(!on)return;
   const W=innerWidth,H=innerHeight;const c=sb.querySelector('.mvx');const ch=(c&&c.offsetHeight)||191;const side=H>W;const sc=side?Math.min((H-24)/340,(W-12)/ch):Math.min((W-24)/340,(H-24)/ch);sb.style.setProperty('--mvsc',sc.toFixed(3));sb.style.setProperty('--mvrot',side?'90deg':'0deg');}
  new MutationObserver(()=>{clearTimeout(big.t);big.t=setTimeout(big,0);}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});addEventListener('resize',big);
  document.addEventListener('click',e=>{const sh=document.getElementById('sheet');if(!sh||!sh.classList.contains('mvfs')||!e.target.closest('#sheet'))return;if(e.target.closest('.whyl,.mvr'))return;e.stopPropagation();e.preventDefault();sh.classList.remove('mvfs');if(typeof closeSheet==='function')closeSheet();else sh.classList.remove('open');},true);
