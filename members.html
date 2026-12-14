@@ -1148,12 +1148,12 @@ html body .mg5 .w5s .x5split.x5one.ko span:first-child b{font-size:30px!importan
 /* #333 (13 Dec 22:4x, his style 2): FULL TIME in solid ash, never green */
 html body .mg5 .w5s .x5split.x5one.ft span:first-child small{background:#3A3A3C!important;color:#E5E5EA!important}
 html body .pill.pvft,html body .mg5 .wpl.wft{background:#3A3A3C!important;color:#E5E5EA!important;border-color:#3A3A3C!important}
-/* #325 (13 Dec 23:38, his pick D + panel style 1) */
-.whyl{display:flex;align-items:center;gap:4px;margin:-2px 0 6px 40px;color:#8E8E93;font:700 11.5px Inter,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;width:max-content;padding:2px 0}
+/* #325 (13 Dec 23:38, his pick D + panel style 1; 14 Dec 00:22: inside the pick, right under its market words) */
+.whyl{display:flex;align-items:center;gap:4px;margin:3px 0 0;color:#8E8E93;font:700 11.5px Inter,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;width:max-content;padding:2px 0}
 .whyl svg{width:13px;height:13px;color:#DFFF4F;flex:none}.whyl.op svg{transform:rotate(180deg)}
-.vt2 .whyl{margin:2px 0 6px 30px}
-.mvr{margin:2px 0 10px 40px;padding:12px 14px;background:#1c1c1f;border:1px solid #2c2c30;border-radius:14px;cursor:pointer}
-.vt2 .mvr{margin-left:30px}
+.vt2 .whyl{margin:3px 0 0}.wtx,.ttx{min-width:0}
+.mvr{margin:8px 0 2px;padding:11px 13px;background:#1c1c1f;border:1px solid #2c2c30;border-radius:14px;cursor:pointer}
+.vt2 .mvr{margin:8px 0 2px}.wtx .mvr p,.ttx .mvr p{white-space:normal}
 .mvr .t{font:800 10.5px Inter,sans-serif;letter-spacing:.12em;color:#DFFF4F;margin-bottom:6px}
 .mvr p{font:500 14px/1.45 Inter,sans-serif;color:#E5E5EA;margin:0;white-space:normal}
 .mvr .c{font:600 11.5px Inter,sans-serif;color:#8E8E93;margin-top:8px}
@@ -1277,7 +1277,7 @@ window.MVH=function(){var t=(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.i
 // (after every review, every finished match and the results). The app never sends anything back: the bot is the boss.
 // Live scores: the app asks YOUR API-Football (the same key as the laptop) itself while it is open (3.66).
 // Storage: only keys that start with "mv_app_" (never touches other apps).
-const VERSION='4.01';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.01' (the laptop reads this line for its "APP UPDATED" message)
+const VERSION='4.02';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.02' (the laptop reads this line for its "APP UPDATED" message)
 try{document.getElementById('tver').textContent='v'+VERSION;}catch(e){}
 // 3.51 (Philip, 9 Nov, #MV19/#MV31): Top Picks follow the laptop switch TOPPICKS_ALL_ON (Off = hidden in the app too)
 function tpOn(){try{const x=((typeof feed!=='undefined'&&feed&&feed.settings)||[]).find(s=>s.k==='TOPPICKS_ALL_ON');return !x||x.v!==false;}catch(e){return true;}}
@@ -2785,7 +2785,7 @@ matchCard=mg5Card;
  function mOf(dk,n){try{const d=dayOf(dk);return d?(d.matches||[]).find(x=>String(x.n)===String(n)):null;}catch(e){return null;}}
  function line(key){const o=!!OPEN[key];return `<div class="whyl${o?' op':''}" data-wk="${esc(key)}">${o?'Hide the reason':'Why this pick'} ${CH}</div>`+
    (o?`<div class="mvr" data-wk="${esc(key)}"><div class="t">WHY THIS PICK</div><p>${esc(WHY[key]||'')}</p><div class="c">Tap the arrow to close</div></div>`:'');}
- function put(r,key,w){WHY[key]=w;const nx=r.nextElementSibling;if(nx&&nx.classList.contains('whyl')&&nx.dataset.wk===key)return;r.insertAdjacentHTML('afterend',line(key));}
+ function put(r,key,w){WHY[key]=w;const t=r.querySelector('.wtx,.ttx')||r;const ex=t.querySelector(':scope > .whyl');if(ex&&ex.dataset.wk===key)return;if(ex){const nx=ex.nextElementSibling;if(nx&&nx.classList.contains('mvr'))nx.remove();ex.remove();}t.insertAdjacentHTML('beforeend',line(key));}
  function deco(){
   document.querySelectorAll('.mg5[data-m][data-dk]').forEach(c=>{const m=mOf(c.dataset.dk,c.dataset.m);if(!m)return;
    [...c.querySelectorAll('.wpr')].slice(0,3).forEach((r,i)=>{const p=(m.picks||[])[i];if(p&&p.why)put(r,c.dataset.dk+'|'+c.dataset.m+'|'+i,p.why);});});
