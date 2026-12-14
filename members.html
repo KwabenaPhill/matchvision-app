@@ -1116,11 +1116,30 @@ html body .x5split.ht span:first-child small{color:#FF6B6B!important}
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <style id="mv-ui7">
 
+/* #343 (Philip 14 Dec 00:36): the big card opens as ONE card (no grey box around it); the kick-off time smaller and the
+   score / time and "Predicted" end on the same edge, never touching the card's edge */
+html body #sheetBox:has(.m8sheet),html body #sheetBox:has(.bigcard),html body .modal-box:has(.m8sheet),html body .modal-box:has(.bigcard){background:transparent!important;box-shadow:none!important;border:0!important;padding:0 10px 18px!important}
+html body .m8sheet .mvx,html body .bigcard .mvx{width:100%!important;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+html body .mg5 .w5s{min-width:0;padding-right:2px}
+html body .mg5 .wtm.wtm1{display:block;margin:12px 0 2px!important;max-width:100%}
+html body .mg5 .w5s{justify-content:center!important}
+html body .mg5 .w5s .x5split.x5one>span{grid-template-columns:1fr!important;row-gap:5px!important;justify-items:end!important}
+html body .mg5 .w5s .x5split.x5one span:first-child small{grid-column:1!important;grid-row:1!important;justify-self:end!important;transform:none!important}
+html body .mg5 .w5s .x5split.x5one span:first-child b{grid-column:1!important;grid-row:2!important;justify-self:end!important;max-width:100%}
+html body .mg5 .w5s .x5split.x5one em{grid-column:1!important;grid-row:3!important;justify-self:end!important}
+html body .mg5 .w5s .x5split.x5one{margin-top:0!important;width:100%}
+html body .mg5 .w5r{align-items:center!important}
+
+html body .mg5 .w5s .x5split.x5one.ko span:first-child b{font-size:24px!important;letter-spacing:0!important}
+html body .mg5 .w5s .x5split.x5one.ko span:first-child small{font-size:10.5px!important;padding:4px 9px!important}
+html body .mg5 .w5s .x5split.x5one em{padding-right:0!important;margin-right:-1.6px!important;white-space:nowrap}
+html body .mg5 .w5s .x5split.x5one>span{column-gap:10px!important}
+
 /* #342 (Philip 13 Dec 23:55, his 2 pictures of matchvision707.com): the words of the game cards like the website (Inter,
    Sora score, sizes, weights, colours) and its tick: green circle + white tick; lost = ash circle + white cross */
 html body .mg5 .wln b{font-size:16px!important;font-weight:700!important;color:#DFFB51!important;letter-spacing:0!important}
 html body .mg5 .wln small{font-size:12.5px!important;font-weight:500!important;color:#8A8A8A!important;letter-spacing:0!important}
-html body .mg5 .wtm{font-size:17px!important;font-weight:700!important;line-height:1.25!important;letter-spacing:0!important;white-space:normal!important;text-overflow:clip!important;overflow:visible!important}
+html body .mg5 .wtm{font-size:17px!important;font-weight:700!important;line-height:1.25!important;letter-spacing:0!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
 html body .mg5 .wtm i{font-style:italic!important;color:#DFFB51!important;font-weight:800!important;font-size:13px!important}
 html body .mg5 .x5split.x5one span:first-child b{font-family:Sora,Inter,system-ui,sans-serif!important;font-weight:800!important;font-size:34px!important;font-variant-numeric:tabular-nums;letter-spacing:0!important}
 html body .mg5 .w5s .x5split.x5one.ft span:first-child b{color:#fff!important}
@@ -1277,7 +1296,7 @@ window.MVH=function(){var t=(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.i
 // (after every review, every finished match and the results). The app never sends anything back: the bot is the boss.
 // Live scores: the app asks YOUR API-Football (the same key as the laptop) itself while it is open (3.66).
 // Storage: only keys that start with "mv_app_" (never touches other apps).
-const VERSION='4.02';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.02' (the laptop reads this line for its "APP UPDATED" message)
+const VERSION='4.03';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.03' (the laptop reads this line for its "APP UPDATED" message)
 try{document.getElementById('tver').textContent='v'+VERSION;}catch(e){}
 // 3.51 (Philip, 9 Nov, #MV19/#MV31): Top Picks follow the laptop switch TOPPICKS_ALL_ON (Off = hidden in the app too)
 function tpOn(){try{const x=((typeof feed!=='undefined'&&feed&&feed.settings)||[]).find(s=>s.k==='TOPPICKS_ALL_ON');return !x||x.v!==false;}catch(e){return true;}}
@@ -1712,7 +1731,7 @@ function matchesView(d){if(!d)return `<div class="card"><p class="empty">No Matc
   const allFin=ns=>SET.showFin!==true&&ns.length>0&&ns.every(m=>m&&mState(m,d)==='fin');   // 3.43: a slip whose games are all over moves to Results
   const fm=n=>(d.matches||[]).find(x=>x.n===n);
   const pDone=ptd&&allFin((ptd.picks||[]).map(g=>findM(d,g))),tDone=allFin((d.top_picks||[]).map(g=>fm(g.n))),bDone=d.banker&&allFin((d.banker.games||[]).map(g=>fm(g.n)));
-  const pinP=(ptd&&!pDone?`<div class="sechd" style="margin:0 0 8px"><span class="sect goldc" style="margin:0">👑 Vision Premium · pinned</span></div>`+premTicketHTML(ptd):'')+(ptd?top10Block(ptd,false)+rollHTML(ptd):'')+(tDone?'':topPin(d))+bonusBlock(d)+(d.banker&&(d.banker.games||[]).length&&SET.bankPin!==false&&!bDone?`<div class="sechd" style="margin:0 0 8px"><span class="sect" style="margin:0">🏦 2 odds banker · pinned</span></div>`+bankerBlock(d,bst)+`<button class="btn-half w100" data-card="banker" data-dk="${d.date}" style="margin:-6px 0 14px">↗ Share the banker picture</button>`:'');
+  const pinP=(ptd?rollHTML(ptd):'')+(ptd&&!pDone?`<div class="sechd" style="margin:0 0 8px"><span class="sect goldc" style="margin:0">👑 Vision Premium · pinned</span></div>`+premTicketHTML(ptd):'')+(ptd?top10Block(ptd,false):'')+(tDone?'':topPin(d))+bonusBlock(d)+(d.banker&&(d.banker.games||[]).length&&SET.bankPin!==false&&!bDone?`<div class="sechd" style="margin:0 0 8px"><span class="sect" style="margin:0">🏦 2 odds banker · pinned</span></div>`+bankerBlock(d,bst)+`<button class="btn-half w100" data-card="banker" data-dk="${d.date}" style="margin:-6px 0 14px">↗ Share the banker picture</button>`:'');
   if(matchFilter==='vip')return banner+chips+(ptd?top10Block(ptd,false)+premLive(ptd):`<div class="card"><p class="empty">${prem?'No Vision Premium slip for this day.':'Vision Premium is locked: open the Premium tab and type your PIN.'}</p></div>`);
   const finP=matchFilter==='fin'&&SET.finSlips!==false?((ptd?top10Block(ptd,true):'')+(ptd&&pDone?premBlock(ptd,true):'')+(tDone?topPin(d,true):'')+(bDone?`<div class="sechd" style="margin:0 0 8px"><span class="sect" style="margin:0">🏦 2 odds banker · finished</span></div>`+bankerBlock(d,bst):'')):'';   // 3.71 (Philip 2 Dec #8)
   return banner+chips+finP+pinP+(list.length?list.map(m=>matchCard(m,d)).join(''):`<div class="card"><p class="empty">${matchFilter==='all'&&ms.length?'Every game is over: see Results.':'No matches here.'}</p></div>`)+`<button class="btn-half w100" data-act="copypicks" style="margin-top:2px">📋 Copy the picks</button>`;}
@@ -2766,7 +2785,7 @@ function mg5Card(m,d){const L=liveOf(m,d);const st0=L&&L.st;const tot=(d.matches
   const mk=s==='w'?'<span class="wmk ww">✔</span>':s==='v'?'<span class="wmk wv">✔</span>':s==='l'?'<span class="wmk wl">✕</span>':s==='up'?'<span class="wmk wu">↑</span>':s==='dn'?'<span class="wmk wd">↓</span>':'<span class="wmk">•</span>';
   return `<div class="wpr ${s==='l'?'wls':''} ${s==='w'?'wws':''}"><span class="wn">${i+1}</span><span class="wtx"><b class="gcp">${esc(typeof shortPk==='function'?shortPk(p.text,m):p.text)}</b><small><span class="mvk6">${esc(i===0?(KIND[(p.rule||{}).t]||'Prediction'):marketOf(p,i))}</span>${cPill(p.chance)}${isP?'<em>👑</em>':''}</small></span><span class="wod">${p.odds?Number(p.odds).toFixed(2):''}</span>${mk}</div>`;}).join('');
  return `<div class="mg5${live?' islive':''}" data-m="${m.n}" data-dk="${d.date}"><div class="whd">${mg5Lg(m)}<span class="wln"><b>${esc(m.league||'')}</b><small>Match ${m.n} · ${ko}</small></span>${pill}</div>
-  <div class="w5r"><button class="wmini" data-big="${m.n}" data-dk="${d.date}" aria-label="The match card" style="padding:0;border:0;background:none">${mvCard(m,d,tot,true)}</button><div class="w5s"><div class="wtm">${esc(H)} <i>vs</i> ${esc(A)}</div>
+  <div class="wtm wtm1">${esc(H)} <i>vs</i> ${esc(A)}</div><div class="w5r"><button class="wmini" data-big="${m.n}" data-dk="${d.date}" aria-label="The match card" style="padding:0;border:0;background:none">${mvCard(m,d,tot,true)}</button><div class="w5s">
   <div class="x5split x5one ${cls}"><span><small>${sl}</small><b>${sv}</b>${m.score?`<em class="pv5${ok?' ok5':''}">Predicted ${esc(m.score)}${ok?' ✓':''}</em>`:''}</span></div>${ok}</div></div>
   <div class="wrs">${rows}</div></div>`;}
 matchCard=mg5Card;
@@ -2796,6 +2815,10 @@ matchCard=mg5Card;
   document.querySelectorAll('.whyl').forEach(x=>{if(x.dataset.wk!==key)return;const nx=x.nextElementSibling;if(nx&&nx.classList.contains('mvr'))nx.remove();x.outerHTML=line(key);});},true);
  new MutationObserver(()=>{clearTimeout(deco.t);deco.t=setTimeout(deco,60);}).observe(document.documentElement,{childList:true,subtree:true});setInterval(deco,1500);
 })();
+
+/* #343: the team line on one line, smaller when it is long (never cut while 13px fits) */
+(function(){function fit(){document.querySelectorAll('.mg5 .wtm1').forEach(t=>{if(!t.clientWidth)return;const k=t.textContent+'|'+t.clientWidth;if(t.dataset.fk===k)return;t.style.fontSize='';let f=17;while(t.scrollWidth>t.clientWidth+1&&f>13){f-=.5;t.style.setProperty('font-size',f+'px','important');}t.dataset.fk=k;});}
+ new MutationObserver(()=>{clearTimeout(fit.t);fit.t=setTimeout(fit,40);}).observe(document.documentElement,{childList:true,subtree:true});setInterval(fit,1000);})();
 
 /* #323 (Philip 13 Dec 23:25 + 23:27 "on the app ... both the apps"): the ROLLOVER live card, his style 2 (MV lime band) */
 function rollHTML(td){const R=td&&td.rollover;if(!R||!(R.picks||[]).length)return '';const d=dayOf(td.date);const dt=dateOf(td.date);
@@ -2905,7 +2928,7 @@ renderHome=function(){const el=$('p-home');if(!feed){el.innerHTML=M8L;return;}co
   const vp=(d.posts||[]).find(x=>x.group==='video');const im=vp&&(vp.images||[])[0];const lk=typeof d.video_link==='string'?d.video_link.trim():'';const id=ytId(lk);
   const th=im?media(im):id?`https://img.youtube.com/vi/${id}/hqdefault.jpg`:'';const td=premDay(d);
   let h=th?(lk?`<a class="mvcard" href="${esc(lk)}" target="_blank" rel="noopener"><img src="${esc(th)}" alt=""></a>`:`<div class="mvcard"><img src="${esc(th)}" alt=""></div>`):'';
-  try{if(d.banker&&d.banker.games)h+=bankerBlock(d,bankerState(d));}catch(e){}try{h+=bonusBlock(d)||'';}catch(e){}try{h+=topPin(d,false)||'';}catch(e){}try{if(td)h+=premTicketHTML(td)||'';}catch(e){}try{if(td)h+=top10Block(td,false)||'';}catch(e){}try{if(td)h+=rollHTML(td)||'';}catch(e){}
+  try{if(td)h+=rollHTML(td)||'';}catch(e){}try{if(d.banker&&d.banker.games)h+=bankerBlock(d,bankerState(d));}catch(e){}try{h+=bonusBlock(d)||'';}catch(e){}try{h+=topPin(d,false)||'';}catch(e){}try{if(td)h+=premTicketHTML(td)||'';}catch(e){}try{if(td)h+=top10Block(td,false)||'';}catch(e){}
   el.innerHTML=h||'<div class="card"><p class="empty">The picks come here soon.</p></div>';};
 /* Games: every game card, live first */
 renderVideo=function(){const el=$('p-video');if(!feed){el.innerHTML=M8L;return;}const d=pickDay();if(!d){el.innerHTML=M8L;return;}
