@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<title>Match Vision 4.23</title>
+<title>Match Vision 4.24</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -1343,16 +1343,17 @@ html body .vt2.rl2 .rdots i.rdone{background:#22C55E url("data:image/svg+xml,%3C
 html body .vt2 .vft span{font-size:10.47px!important}
 html body .vt2 .vft em{font-size:12.88px!important;padding:4px 11.5px!important}
 </style>
-<script>window.MV_VER="4.23";</script>
+<script>window.MV_VER="4.24";</script>
 <style id="mv-436">/* 4.22 #436 (Philip 15 Dec 14:33 "I want the 4. Apply it to all everywhere on the app, both my apps"): every fully WON status = solid green pill (#16A34A), white tick circle, white WON; every green tick 15% bigger (18 -> 21 px, 24 -> 28 px) */
 html body .mv4w{display:inline-flex!important;align-items:center;gap:6px;color:#fff!important;background:#16A34A!important;border:1px solid #16A34A!important;border-radius:99px!important;padding:4px 11px 4px 5px!important;font-weight:900!important;letter-spacing:.5px;white-space:nowrap;line-height:1.1}
 html body .mv4w .tk{width:19px;height:19px;flex:none;display:inline-block;background:center/19px 19px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23fff'/%3E%3Cpath d='M7 12.4l3.2 3.2L17 8.8' fill='none' stroke='%2316A34A' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 html body .leg.won.won,html body .leg.vw.vw{width:21px!important;height:21px!important;background-size:21px 21px!important;vertical-align:-5px!important}
 html body .wmk.ww.ww,html body .vt2 .tn.tw{width:28px!important;height:28px!important;min-width:28px!important;background-size:28px 28px!important}
+.vt2 .vsub{align-items:center}.vt2 .vsub .vst{flex:none}.vt2 .vsub .vst.mv4w{background:#16A34A!important;color:#fff!important;border-color:#16A34A!important}
 </style>
 <script id="mv-436s">/* 4.22 #436: the style-4 WON pill wherever a status says WON (all won) */
 (function(){function ok(t){t=t.replace(/^[\u2714\u2705]\uFE0F?\s*/,"").trim();const m=t.match(/^(\d+)\/(\d+)\s*WON$/i);return /^WON$/i.test(t)||!!(m&&+m[2]>0&&m[1]===m[2]);}
-function run(){document.querySelectorAll(".bds .pill,.vft em,.vtk .th > span,.bkh > .pill").forEach(function(e){if(e.classList.contains("mv4w"))return;var t=(e.textContent||"").trim();if(!ok(t))return;e.classList.add("mv4w");e.innerHTML="<i class=\"tk\"></i>"+t.replace(/^[\u2714\u2705]\uFE0F?\s*/,"").replace(/&/g,"&amp;").replace(/</g,"&lt;");});}
+function run(){document.querySelectorAll(".bds .pill,.vft em,.vtk .th > span,.bkh > .pill,.vsub .vst").forEach(function(e){if(e.classList.contains("mv4w"))return;var t=(e.textContent||"").trim();if(!ok(t))return;e.classList.add("mv4w");e.innerHTML="<i class=\"tk\"></i>"+t.replace(/^[\u2714\u2705]\uFE0F?\s*/,"").replace(/&/g,"&amp;").replace(/</g,"&lt;");});}
 var q=0;function go(){if(q)return;q=requestAnimationFrame(function(){q=0;try{run();}catch(e){}});}
 new MutationObserver(go).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("DOMContentLoaded",go);})();</script>
 </head>
@@ -1384,7 +1385,7 @@ new MutationObserver(go).observe(document.documentElement,{childList:true,subtre
 // (after every review, every finished match and the results). The app never sends anything back: the bot is the boss.
 // Live scores: the app asks YOUR API-Football (the same key as the laptop) itself while it is open (3.66).
 // Storage: only keys that start with "mv_app_" (never touches other apps).
-const VERSION='4.23';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.23' (the laptop reads this line for its "APP UPDATED" message)
+const VERSION='4.24';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.24' (the laptop reads this line for its "APP UPDATED" message)
 try{document.getElementById('tver').textContent='v'+VERSION;}catch(e){}
 // 3.51 (Philip, 9 Nov, #MV19/#MV31): Top Picks follow the laptop switch TOPPICKS_ALL_ON (Off = hidden in the app too)
 function tpOn(){try{const x=((typeof feed!=='undefined'&&feed&&feed.settings)||[]).find(s=>s.k==='TOPPICKS_ALL_ON');return !x||x.v!==false;}catch(e){return true;}}
@@ -2199,12 +2200,6 @@ async function botWord(kind,name){let w='';
 function findM(d,g){const ms=(d&&d.matches)||[];const n=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]/g,'');return ms.find(x=>n(x.home)===n(g.home)&&n(x.away)===n(g.away))||ms.find(x=>(n(x.home).includes(n(g.home))||n(g.home).includes(n(x.home)))&&n(g.home))||ms.find(x=>x.n===g.n&&!g.home);}
 function premState(g,d){if(g&&g.void&&SET.voidWon!==false)return 'v';const r=premState0(g,d);if(r==null&&SET.voidWon!==false&&d){const m=findM(d,g);const L=m?liveOf(m,d):null;if(L&&['PST','CANC'].includes(L.st))return 'v';}return r;}
 function premState0(g,d){const m=findM(d,g);if(!m)return g.won===true?'w':g.won===false?'l':null;const i=(m.picks||[]).findIndex(p=>p.text===g.text);if(g.won===true)return 'w';if(g.won===false)return 'l';if(i<0)return judgeText(g.text,m.home,m.away,liveOf(m,d));return pickState(m.picks[i],i,m,d,liveOf(m,d));}
-/* 4.23 #446 (Philip 15 Dec 20:32 "The us should be like the other ones, which is waiting. And if you win, you bring the won"):
-   a game still being played never shows a tick or WON on any card, even when its pick is already sure (0-2 at 45' = Over 1.5);
-   it waits like the others and gets its WON tick when the game is over. A card's RESULT n/n WON comes only when every game is over. */
-const _liv446=s=>['LIVE','HT','1H','2H','ET','BT','P','INT','SUSP'].includes(String(s||''));
-{const _p=pickState;pickState=function(p,i,m,d,L){if(L&&_liv446(L.st))return null;return _p(p,i,m,d,L);};
- const _q=premState;premState=function(g,d){try{const m=d&&findM(d,g);const L=m?liveOf(m,d):null;if(L&&_liv446(L.st))return null;}catch(e){}return _q(g,d);};}
 // 3.10.2: a Premium pick that is not one of the 3 match picks ("Leverkusen to score") is judged from the final score
 function judgeText(t,home,away,L){if(!L||L.st!=='FT'||L.gh==null)return null;const q=String(t||'').toLowerCase().trim(),gh=+L.gh,ga=+L.ga,tot=gh+ga,h=String(home||'').toLowerCase(),a=String(away||'').toLowerCase();let m;
   if((m=q.match(/^(over|under) (\d+(?:\.\d)?) goals 1st half$/))){if(L.hh==null)return null;const t1=(+L.hh)+(+L.ha);return (m[1]==='over'?t1>+m[2]:t1<+m[2])?'w':'l';}
@@ -3094,7 +3089,7 @@ function mvTicket(td){const d=dayOf(td.date);const P=td.picks||[];const G={};P.f
   return `<div class="tsh"><b>SLIP ${k}</b>${cf?`<i>${cf}%</i>`:''}${lost?'<em class="sl">LOST</em>':fin?'<em class="sw">WON</em>':''}<span>${odds.toFixed(2)} ODDS</span></div>${rows}`;}).join('');
  const allDone=ks.length&&done===ks.length;
  return `<div class="vt2"><div class="vh"><span class="vc"><svg viewBox="0 0 30 26"><path fill="#111" d="M1 6l7 7 7-12 7 12 7-7-3 18H4z"/></svg>VISION PREMIUM</span><b>${dt.getDate()} ${MONTHS[dt.getMonth()].slice(0,3).toUpperCase()}</b></div>
-  <div class="vb"><div class="vsub"><span>${sub}</span><span>ODDS</span></div>${slips}
+  <div class="vb"><div class="vsub"><span>${sub}</span>${(()=>{/* 4.24 #446 (Philip 15 Dec 20:40 "remove the ODDS ... make it like waiting, like the banker style ... if you win, change it to the WON we did"): the ticket's status in the top line, banker style */const vs=!allDone?'WAITING':won===ks.length?'WON':won===0?'\u2716 LOST':won+'/'+ks.length+' WON';return `<span class="pill ${!allDone?'wait':won===0?'lost':'won'} vst">${vs}</span>`;})()}</div>${slips}
   <div class="vft"><b>${allDone?'RESULT':'TODAY'}</b><span>${P.length} PICKS</span><em>${allDone?won+'/'+ks.length+' WON':ks.length+' SLIPS'}</em></div><div class="vmv">MV.</div></div></div>`;}
 premTicketHTML=mvTicket;
 (function(){function fit(){document.querySelectorAll('.vt2 .tpk').forEach(t=>{if(!t.clientWidth)return;if(t.dataset.f&&t.scrollWidth<=t.clientWidth+1)return;t.dataset.f=1;let f=15;t.style.fontSize=f+'px';t.style.whiteSpace='nowrap';t.style.zoom='';while(t.scrollWidth>t.clientWidth+1&&f>8){f-=.5;t.style.fontSize=f+'px';}let z=1;while(t.scrollWidth>t.clientWidth+1&&z>.5){z-=.04;t.style.zoom=z;}});
