@@ -235,6 +235,11 @@ def settle(text, gh, ga, home, away, hh=None, ha=None):
     q = _clean(text, home, away)
     if not q:
         return None
+    mq = re.match(r'^(home|away) to qualify$', q)    # 4.99.2 (Philip 15 Dec 23:48, Predictor 14.8 "<team> to qualify
+    if mq:                                            # (knockouts only)"): a win in the 90 minutes = through; level
+        if gh == ga:                                  # after 90 = decided by extra time or penalties, so not judged
+            return None                               # here (asked)
+        return 'won' if (gh > ga) == (mq.group(1) == 'home') else 'lost'
     # combos: every part must win ("home win & over 1.5", "win and btts", "home or draw + under 3.5")
     parts = [p.strip() for p in re.split(r'\s(?:&|and|\+|with)\s', ' ' + q + ' ') if p.strip()]
     if len(parts) > 1 and not re.search(r'\bwin both halves\b', q):
