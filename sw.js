@@ -10,7 +10,7 @@
 // feed.json is still fetched fresh by the app itself (it already shows the last saved picks first).
 // Videos and other websites' files are never kept here (only Google's fonts, so the letters show at once).
 // Match Vision app 4.21 (15 Dec #430): members Ranked rows no longer shrink to circles.
-const VERSION = '4.24';
+const VERSION = '4.25';
 const CACHE = 'mv-app-' + VERSION;          // the app itself (renewed with every version)
 const PICS = 'mv-pics';                      // logos + pictures (kept between versions)
 const FONTS = 'mv-fonts';                    // Inter / Outfit letters from Google (kept between versions)
