@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<title>Match Vision 4.24</title>
+<title>Match Vision 4.25</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -1343,7 +1343,7 @@ html body .vt2.rl2 .rdots i.rdone{background:#22C55E url("data:image/svg+xml,%3C
 html body .vt2 .vft span{font-size:10.47px!important}
 html body .vt2 .vft em{font-size:12.88px!important;padding:4px 11.5px!important}
 </style>
-<script>window.MV_VER="4.24";</script>
+<script>window.MV_VER="4.25";</script>
 <style id="mv-436">/* 4.22 #436 (Philip 15 Dec 14:33 "I want the 4. Apply it to all everywhere on the app, both my apps"): every fully WON status = solid green pill (#16A34A), white tick circle, white WON; every green tick 15% bigger (18 -> 21 px, 24 -> 28 px) */
 html body .mv4w{display:inline-flex!important;align-items:center;gap:6px;color:#fff!important;background:#16A34A!important;border:1px solid #16A34A!important;border-radius:99px!important;padding:4px 11px 4px 5px!important;font-weight:900!important;letter-spacing:.5px;white-space:nowrap;line-height:1.1}
 html body .mv4w .tk{width:19px;height:19px;flex:none;display:inline-block;background:center/19px 19px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23fff'/%3E%3Cpath d='M7 12.4l3.2 3.2L17 8.8' fill='none' stroke='%2316A34A' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
@@ -1385,7 +1385,7 @@ new MutationObserver(go).observe(document.documentElement,{childList:true,subtre
 // (after every review, every finished match and the results). The app never sends anything back: the bot is the boss.
 // Live scores: the app asks YOUR API-Football (the same key as the laptop) itself while it is open (3.66).
 // Storage: only keys that start with "mv_app_" (never touches other apps).
-const VERSION='4.24';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.24' (the laptop reads this line for its "APP UPDATED" message)
+const VERSION='4.25';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.25' (the laptop reads this line for its "APP UPDATED" message)
 try{document.getElementById('tver').textContent='v'+VERSION;}catch(e){}
 // 3.51 (Philip, 9 Nov, #MV19/#MV31): Top Picks follow the laptop switch TOPPICKS_ALL_ON (Off = hidden in the app too)
 function tpOn(){try{const x=((typeof feed!=='undefined'&&feed&&feed.settings)||[]).find(s=>s.k==='TOPPICKS_ALL_ON');return !x||x.v!==false;}catch(e){return true;}}
@@ -1922,7 +1922,7 @@ function weeklyBlock(wk){if(!wk||!(wk.games||[]).length)return '';let w=0,n=0;  
     const row=d&&m?pinRow(d,m,g.text,g.odds,s,false,g.p):pinRow(null,{home:g.home,away:g.away,hc:g.hc,ac:g.ac},g.text,g.odds,s,false,g.p);
     return row.replace('<span class="t"><b>','<span class="t"><b><span class="cpill" style="margin:0 6px 0 0">'+esc(sday(g.date))+'</span>');}).join('');
   const N=wk.games.length,all=n===N&&w===n;const res=all&&((feed&&feed.site_weekly)||[]).find(x=>x.date===wk.week);
-  return `<div class="sechd" style="margin:0 0 8px"><span class="sect goldc" style="margin:0">👑 VIP Weekly Acca · ${esc(longDate(wk.week))}</span></div><div class="bkcard ${all?'won':''}"><div class="bkh col"><b style="white-space:nowrap">👑 VIP WEEKLY ACCA ${Number(wk.total||0).toFixed(2)}</b><span class="pill ${all?'won':'wait'}">${n===N?`${w}/${N} WON`:n?`${w} WON · ${N-n} TO PLAY`:`${N} GAMES`}</span></div>${body}</div>${res&&res.img?`<img src="${esc(res.img)}" alt="VIP Weekly Acca result" style="width:100%;border-radius:14px;margin:8px 0 0">`:''}<div style="height:12px"></div>`;}
+  return `<div class="sechd" style="margin:0 0 8px"><span class="sect goldc" style="margin:0">👑 VIP Weekly Acca · ${esc(longDate(wk.week))}</span></div><div class="bkcard ${all?'won':''}"><div class="bkh col"><b style="white-space:nowrap">👑 VIP WEEKLY ACCA ${Number(wk.total||0).toFixed(2)}</b><span class="pill ${all?'won':n>w?'lost':'wait'}">${all?'WON':n>w?'\u2716 LOST':'WAITING'}</span></div>${body}</div>${res&&res.img?`<img src="${esc(res.img)}" alt="VIP Weekly Acca result" style="width:100%;border-radius:14px;margin:8px 0 0">`:''}<div style="height:12px"></div>`;}
 function bonusBlock(d){const b=d&&d.bonus;if(!b||!(b.picks||[]).length)return '';let w=0,n=0,tot=1;   // 3.74 (Philip 6 Dec): TELEGRAM BONUS; 3.77 (#118, Philip 8 Dec): all won = TELEGRAM BONUS WON + the total odds pill
   const rows=b.picks.map(g=>{const m=findM(d,g);if(g.odds)tot*=g.odds;const s=g.void&&SET.voidWon!==false?'v':g.won===true?'w':g.won===false?'l':(m?premState(g,d):null);if(s==='w'||s==='l'||s==='v'){n++;if(s!=='l')w++;}return m?pinRow(d,m,g.text,g.odds,s,false,g.p):`<div class="bkr one"><span class="t"><b>${esc(g.text)}</b><small>${esc(g.home)} vs ${esc(g.away)}</small></span>${g.odds?`<span class="o">${Number(g.odds).toFixed(2)}</span>`:''}${legMark(s)}</div>`;}).join('');
   const all=n===b.picks.length&&w===n;return `<div class="sechd" style="margin:0 0 8px"><span class="sect" style="margin:0;color:#2AABEE">🎁 Telegram Bonus · ${all?'won':'pinned'}</span></div><div class="bkcard ${all?'won':''}" style="${all?'':'border-color:#2AABEE'}"><div class="bkh col"><b style="white-space:nowrap;color:#2AABEE">${all?'🎁 TELEGRAM BONUS WON':`🎁 TELEGRAM BONUS ${Number(b.total||tot).toFixed(2)}`}</b><span class="pill ${all?'won':'wait'}">${all?`${Number(b.total||tot).toFixed(2)} TOTAL ODDS`:n?`${w}/${n} WON`:`${b.picks.length} PICKS`}</span></div>${rows}</div><div style="height:12px"></div>`;}
@@ -2962,7 +2962,9 @@ matchCard=mg5Card;
   tick:'<span class="bdk"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'};
  function bands(){document.querySelectorAll('.bkcard:not(.bnd):not(.v6wrap):not(.rkb)').forEach(c=>{const h=c.querySelector(':scope > .bkh');if(!h)return;const t=h.textContent||'';
   const kind=/BANKER/.test(t)?'bk':/TELEGRAM/.test(t)?'tg':/SINGLE OF THE DAY/.test(t)?'sg':/TOP 10/.test(t)?'t10':'';if(!kind)return;
-  const pill=h.querySelector('.pill');const ps=pill?pill.textContent.trim():'';const r=c.querySelector('.bkr[data-dk]');
+  const pill=h.querySelector('.pill');let ps=pill?pill.textContent.trim():'';
+  /* 4.25 #446 (Philip 15 Dec 21:44 "All the cards, the slips ... if it wins, you have to show the WON there. If it is ongoing, show waiting", preview OK + GO 21:48): the top line of every slip card says WAITING while it plays, WON (the green 4.22 pill) when every pick won, ✖ LOST like the banker when a pick lost */
+  if(kind!=='t10'){const lg=[...c.querySelectorAll('.leg')];const wn=lg.filter(x=>x.matches('.won,.vw')).length,ls=lg.filter(x=>x.matches('.lost')).length;if(lg.length)ps=ls?'\u2716 LOST':wn===lg.length?'WON':'WAITING';}const r=c.querySelector('.bkr[data-dk]');
   const dk=(r&&r.dataset.dk)||(typeof today==='function'?today():'');const dt=dk?new Date(dk+'T12:00:00'):null;
   const odds=kind==='bk'?(t.match(/(\d+\.\d+)\s*ODDS/)||[])[1]:kind==='tg'?(t.match(/BONUS\s*(\d+\.\d{2})/)||[])[1]:kind==='sg'?((c.querySelector('.bkr .o')||{}).textContent||'').trim():'';
   const mm=ps.match(/^(\d+)\/(\d+)\s*WON/i);const allw=(mm&&+mm[2]>0&&mm[1]===mm[2])||/^(\u2714\s*)?WON$/i.test(ps);   /* 4.22 #436: '✔ WON' is won too */
