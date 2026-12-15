@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script id="mv-perf">/* 4.26 #450 (Philip 15 Dec 22:04 "since we made the change the app has been glitching ... when I open, some of the text will be popping up ... when I scroll down and I'm coming back to the top, it glitches"): the card touch-ups that waited 30-60 ms after each change (so the plain card was painted first, then changed = flashing) now run together once, just before the screen is painted; the every-second checks rest while you scroll and while the app is hidden */
+(function(){const Q=new Set();let r=0;window.__mvScroll=0;const mark=()=>{window.__mvScroll=performance.now();};
+addEventListener('scroll',mark,{passive:true,capture:true});addEventListener('touchmove',mark,{passive:true,capture:true});
+window.mvq=function(f){Q.add(f);if(!r)r=requestAnimationFrame(()=>{r=0;const a=[...Q];Q.clear();for(const g of a){try{g();}catch(e){}}});};
+const _si=window.setInterval.bind(window);
+window.setInterval=function(fn,ms,...a){if(typeof fn!=='function'||!(ms>=500))return _si(fn,ms,...a);return _si(function(){if(document.hidden)return;if(performance.now()-window.__mvScroll<600)return;return fn.apply(this,arguments);},ms,...a);};})();</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
@@ -1343,7 +1350,7 @@ html body .vt2.rl2 .rdots i.rdone{background:#22C55E url("data:image/svg+xml,%3C
 html body .vt2 .vft span{font-size:10.47px!important}
 html body .vt2 .vft em{font-size:12.88px!important;padding:4px 11.5px!important}
 </style>
-<script>window.MV_VER="4.25";</script>
+<script>window.MV_VER="4.26";</script>
 <meta name="robots" content="noindex,nofollow">
 <base href="https://kwabenaphill.github.io/matchvision-app/">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -1470,7 +1477,7 @@ new MutationObserver(go).observe(document.documentElement,{childList:true,subtre
 // (after every review, every finished match and the results). The app never sends anything back: the bot is the boss.
 // Live scores: the app asks YOUR API-Football (the same key as the laptop) itself while it is open (3.66).
 // Storage: only keys that start with "mv_app_" (never touches other apps).
-const VERSION='4.25';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.25' (the laptop reads this line for its "APP UPDATED" message)
+const VERSION='4.26';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.26' (the laptop reads this line for its "APP UPDATED" message)
 try{document.getElementById('tver').textContent='v'+VERSION;}catch(e){}
 // 3.51 (Philip, 9 Nov, #MV19/#MV31): Top Picks follow the laptop switch TOPPICKS_ALL_ON (Off = hidden in the app too)
 function tpOn(){try{const x=((typeof feed!=='undefined'&&feed&&feed.settings)||[]).find(s=>s.k==='TOPPICKS_ALL_ON');return !x||x.v!==false;}catch(e){return true;}}
@@ -2947,7 +2954,7 @@ window.__mv={styled,xParts,get feed(){return feed;},showTab,openDay,bigCard,open
   const lg=r.querySelector(':scope>.leg');if(lg&&lg.classList.contains('lost'))lg.textContent='✕';
   fitP(P);requestAnimationFrame(()=>fitP(P));}
  function scan(){document.querySelectorAll('.bkr[data-rf]:not([data-pv])').forEach(build);document.querySelectorAll('.pvpk').forEach(P=>{if(P.clientWidth&&P.scrollWidth>P.clientWidth+1)fitP(P);});}
- new MutationObserver(()=>{clearTimeout(scan.t);scan.t=setTimeout(scan,30);}).observe(document.documentElement,{childList:true,subtree:true});
+ new MutationObserver(()=>{mvq(scan);}).observe(document.documentElement,{childList:true,subtree:true});
  setInterval(scan,800);setTimeout(scan,50);})();
 /* #299 the game card 5B */
 function mg5Lg(m){const sl=String(m.league||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');return `<span class="wlg"><img src="media/leagues/${sl}.png" alt="" onerror="this.parentNode.style.display='none'"></span>`;}
@@ -2966,7 +2973,7 @@ function mg5Card(m,d){const L=liveOf(m,d);const st0=L&&L.st;const tot=(d.matches
   <div class="wrs">${rows}</div></div>`;}
 matchCard=mg5Card;
 (function(){function fitAll(){document.querySelectorAll('.mg5 .gcp').forEach(t=>{if(!t.clientWidth||t.scrollWidth<=t.clientWidth+1)return;let f=parseFloat(t.style.fontSize)||15.5;while(t.scrollWidth>t.clientWidth+1&&f>11){f-=.5;t.style.fontSize=f+'px';}});}setInterval(fitAll,900);
- new MutationObserver(()=>{clearTimeout(fitAll.t);fitAll.t=setTimeout(fitAll,40);}).observe(document.documentElement,{childList:true,subtree:true});setTimeout(fitAll,60);})();
+ new MutationObserver(()=>{mvq(fitAll);}).observe(document.documentElement,{childList:true,subtree:true});setTimeout(fitAll,60);})();
 
 
 /* mv-ui7 */
@@ -3093,17 +3100,17 @@ matchCard=mg5Card;
  function fast(){try{shx();}catch(e){}try{x5day();}catch(e){}try{hero();}catch(e){}try{v6();}catch(e){}try{bands();}catch(e){}try{lazy();}catch(e){}try{fitB();}catch(e){}}
  document.addEventListener('click',e=>{const l=e.target.closest('.whyl,.mvr');if(!l)return;e.stopPropagation();e.preventDefault();const key=l.dataset.wk;OPEN[key]=!OPEN[key];
   document.querySelectorAll('.whyl').forEach(x=>{if(x.dataset.wk!==key)return;const host=x.parentElement;x.outerHTML=wl(key);panel(host,key);});},true);
- new MutationObserver(()=>{fast();clearTimeout(deco.t);deco.t=setTimeout(deco,60);}).observe(document.documentElement,{childList:true,subtree:true});setInterval(deco,1500);fast();
+ new MutationObserver(()=>{fast();mvq(deco);}).observe(document.documentElement,{childList:true,subtree:true});setInterval(deco,1500);fast();
  /* #360 (Philip 14 Dec 02:38/02:47, his pick 1): the big card opens full screen, turned sideways to fill the phone; tap anywhere closes */
  function big(){const sb=document.getElementById('sheetBox'),sh=document.getElementById('sheet');if(!sb||!sh)return;const on=false&&sh.classList.contains('open')&&!!sb.querySelector(':scope > .m8sheet,:scope > .bigcard'); /* 4.09 (Philip 14 Dec 03:35): the big card opens in the OLD style again; the sideways full screen is off */sh.classList.toggle('mvfs',on);if(!on)return;
   const W=innerWidth,H=innerHeight;const c=sb.querySelector('.mvx');const ch=(c&&c.offsetHeight)||191;const side=H>W;const sc=side?Math.min((H-24)/340,(W-12)/ch):Math.min((W-24)/340,(H-24)/ch);sb.style.setProperty('--mvsc',sc.toFixed(3));sb.style.setProperty('--mvrot',side?'90deg':'0deg');}
- new MutationObserver(()=>{clearTimeout(big.t);big.t=setTimeout(big,0);}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});addEventListener('resize',big);
+ new MutationObserver(()=>{mvq(big);}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});addEventListener('resize',big);
  document.addEventListener('click',e=>{const sh=document.getElementById('sheet');if(!sh||!sh.classList.contains('mvfs')||!e.target.closest('#sheet'))return;if(e.target.closest('.whyl,.mvr'))return;e.stopPropagation();e.preventDefault();sh.classList.remove('mvfs');if(typeof closeSheet==='function')closeSheet();else sh.classList.remove('open');},true);
 })();
 
 /* #343: the team line on one line, smaller when it is long (never cut while 13px fits) */
 (function(){function fit(){document.querySelectorAll('.mg5 .wtm1').forEach(t=>{if(!t.clientWidth)return;const k=t.textContent+'|'+t.clientWidth;if(t.dataset.fk===k)return;t.style.fontSize='';let f=17;while(t.scrollWidth>t.clientWidth+1&&f>13){f-=.5;t.style.setProperty('font-size',f+'px','important');}t.dataset.fk=k;});}
- new MutationObserver(()=>{clearTimeout(fit.t);fit.t=setTimeout(fit,40);}).observe(document.documentElement,{childList:true,subtree:true});setInterval(fit,1000);})();
+ new MutationObserver(()=>{mvq(fit);}).observe(document.documentElement,{childList:true,subtree:true});setInterval(fit,1000);})();
 
 /* #323 (Philip 13 Dec 23:25 + 23:27 "on the app ... both the apps"): the ROLLOVER live card, his style 2 (MV lime band) */
 function rollHTML(td){const R=td&&td.rollover;if(!R||!(R.picks||[]).length)return '';const d=dayOf(td.date);const dt=dateOf(td.date);
@@ -3127,7 +3134,7 @@ function rollHTML(td){const R=td&&td.rollover;if(!R||!(R.picks||[]).length)retur
 /* #311: live / full-time mark on every game row (his pick A) */
 (function(){function mark(){document.querySelectorAll('.bkr[data-pv]').forEach(r=>{const t=r.querySelector('.pvti');const x=t?t.textContent:'';
  const L=!!t&&(t.classList.contains('live')||/●|HT/.test(x)),F=!!t&&/FT/.test(x);if(r.classList.contains('rkL')!==L)r.classList.toggle('rkL',L);if(r.classList.contains('rkF')!==F)r.classList.toggle('rkF',F);});}
- new MutationObserver(()=>{clearTimeout(mark.t);mark.t=setTimeout(mark,40);}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});setInterval(mark,1000);})();
+ new MutationObserver(()=>{mvq(mark);}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});setInterval(mark,1000);})();
 
 /* 13 Dec 13:12 (#309, Philip: "let members read from the API ... even if I'm offline, the members can read the live
    scores"): in the VIP members app the phone gets the live scores from the members link (Cloudflare), which asks
@@ -3160,7 +3167,7 @@ const _lo6=liveOf;liveOf=function(m,d){const L=_lo6(m,d);if(!L||L.st!=='LIVE'||!
 (function(){function line(){document.querySelectorAll('.mg5,.mvx').forEach(c=>{const ks=[...c.querySelectorAll(c.classList.contains('mvx')?'.lbt':'.mvk6')];if(!ks.length)return;
  const key=ks.map(k=>k.textContent).join('|')+'|'+c.offsetWidth;if(c.dataset.ak===key)return;ks.forEach(k=>{k.style.minWidth='';k.style.width='max-content';});
  const w=Math.max(...ks.map(k=>k.offsetWidth));if(!w)return;ks.forEach(k=>k.style.width=w+'px');c.dataset.ak=key;});}
- new MutationObserver(()=>{clearTimeout(line.t);line.t=setTimeout(line,30);}).observe(document.documentElement,{childList:true,subtree:true});setInterval(line,1000);})();
+ new MutationObserver(()=>{mvq(line);}).observe(document.documentElement,{childList:true,subtree:true});setInterval(line,1000);})();
 
 /* #301 the live VIP ticket (T1) */
 function mvTicket(td){const d=dayOf(td.date);const P=td.picks||[];const G={};P.forEach(g=>{const k=g.slip||1;(G[k]=G[k]||[]).push(g);});
@@ -3182,16 +3189,16 @@ function mvTicket(td){const d=dayOf(td.date);const P=td.picks||[];const G={};P.f
 premTicketHTML=mvTicket;
 (function(){function fit(){document.querySelectorAll('.vt2 .tpk').forEach(t=>{if(!t.clientWidth)return;if(t.dataset.f&&t.scrollWidth<=t.clientWidth+1)return;t.dataset.f=1;let f=15;t.style.fontSize=f+'px';t.style.whiteSpace='nowrap';t.style.zoom='';while(t.scrollWidth>t.clientWidth+1&&f>8){f-=.5;t.style.fontSize=f+'px';}let z=1;while(t.scrollWidth>t.clientWidth+1&&z>.5){z-=.04;t.style.zoom=z;}});
  document.querySelectorAll('.vt2 .vh,.vt2 .tsh,.vt2 .vsub,.vt2 .vft').forEach(r=>{if(!r.clientWidth)return;let z=parseFloat(r.style.zoom)||1;if(r.scrollWidth<=r.clientWidth+1)return;while(r.scrollWidth>r.clientWidth+1&&z>.45){z-=.03;r.style.zoom=z;}});}
- new MutationObserver(()=>{clearTimeout(fit.t);fit.t=setTimeout(fit,40);}).observe(document.documentElement,{childList:true,subtree:true});setInterval(fit,900);})();
+ new MutationObserver(()=>{mvq(fit);}).observe(document.documentElement,{childList:true,subtree:true});setInterval(fit,900);})();
 /* mv-ui7 tail */
 
 /* 4.18 #396: every confidence % takes the colour of its own value (80+ green, 70-79 lime, 60-69 yellow, under 60 orange) */
 (function(){const K=v=>v>=80?'cf-g':v>=70?'cf-l':v>=60?'cf-y':'cf-r';
  function cf(){document.querySelectorAll('.page span,.page b,.page em,.page i,.page small').forEach(e=>{if(e.children.length)return;const m=/^(\d{1,3})%$/.exec((e.textContent||'').trim());if(!m)return;const k=K(+m[1]);if(e.dataset.cf!==k){e.classList.remove('cf-g','cf-l','cf-y','cf-r');e.classList.add(k);e.dataset.cf=k;}});}
- new MutationObserver(()=>{clearTimeout(cf.t);cf.t=setTimeout(cf,60);}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});setInterval(cf,1500);cf();
+ new MutationObserver(()=>{mvq(cf);}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});setInterval(cf,1500);cf();
  /* 4.18 #389: the version at the bottom of Home */
  function ver(){const h=document.getElementById('p-home');if(!h)return;let v=h.querySelector(':scope > .mvver');const n=window.MV_VER||((document.title||'').match(/(\d+\.\d+(?:\.\d+)?)/)||[])[1]||'';if(!n)return;const t=(window.MV_APP_NAME||'Match Vision App')+' \u00b7 v'+n;if(!v){v=document.createElement('div');v.className='mvver';h.appendChild(v);}else if(v!==h.lastElementChild){h.appendChild(v);}if(v.textContent!==t)v.textContent=t;}
- new MutationObserver(()=>{clearTimeout(ver.t);ver.t=setTimeout(ver,80);}).observe(document.documentElement,{childList:true,subtree:true});setInterval(ver,2000);ver();
+ new MutationObserver(()=>{mvq(ver);}).observe(document.documentElement,{childList:true,subtree:true});setInterval(ver,2000);ver();
 })();
 
 /* #363 (Philip 14 Dec 03:44/03:51, his pick 2): tap a day of the Rollover: a day already played shows that day's ticket
