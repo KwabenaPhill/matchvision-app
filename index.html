@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<title>Match Vision 4.21</title>
+<title>Match Vision 4.22</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -1343,7 +1343,18 @@ html body .vt2.rl2 .rdots i.rdone{background:#22C55E url("data:image/svg+xml,%3C
 html body .vt2 .vft span{font-size:10.47px!important}
 html body .vt2 .vft em{font-size:12.88px!important;padding:4px 11.5px!important}
 </style>
-<script>window.MV_VER="4.21";</script>
+<script>window.MV_VER="4.22";</script>
+<style id="mv-436">/* 4.22 #436 (Philip 15 Dec 14:33 "I want the 4. Apply it to all everywhere on the app, both my apps"): every fully WON status = solid green pill (#16A34A), white tick circle, white WON; every green tick 15% bigger (18 -> 21 px, 24 -> 28 px) */
+html body .mv4w{display:inline-flex!important;align-items:center;gap:6px;color:#fff!important;background:#16A34A!important;border:1px solid #16A34A!important;border-radius:99px!important;padding:4px 11px 4px 5px!important;font-weight:900!important;letter-spacing:.5px;white-space:nowrap;line-height:1.1}
+html body .mv4w .tk{width:19px;height:19px;flex:none;display:inline-block;background:center/19px 19px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23fff'/%3E%3Cpath d='M7 12.4l3.2 3.2L17 8.8' fill='none' stroke='%2316A34A' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+html body .leg.won.won,html body .leg.vw.vw{width:21px!important;height:21px!important;background-size:21px 21px!important;vertical-align:-5px!important}
+html body .wmk.ww.ww,html body .vt2 .tn.tw{width:28px!important;height:28px!important;min-width:28px!important;background-size:28px 28px!important}
+</style>
+<script id="mv-436s">/* 4.22 #436: the style-4 WON pill wherever a status says WON (all won) */
+(function(){function ok(t){t=t.replace(/^[\u2714\u2705]\uFE0F?\s*/,"").trim();const m=t.match(/^(\d+)\/(\d+)\s*WON$/i);return /^WON$/i.test(t)||!!(m&&+m[2]>0&&m[1]===m[2]);}
+function run(){document.querySelectorAll(".bds .pill,.vft em,.vtk .th > span,.bkh > .pill").forEach(function(e){if(e.classList.contains("mv4w"))return;var t=(e.textContent||"").trim();if(!ok(t))return;e.classList.add("mv4w");e.innerHTML="<i class=\"tk\"></i>"+t.replace(/^[\u2714\u2705]\uFE0F?\s*/,"").replace(/&/g,"&amp;").replace(/</g,"&lt;");});}
+var q=0;function go(){if(q)return;q=requestAnimationFrame(function(){q=0;try{run();}catch(e){}});}
+new MutationObserver(go).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("DOMContentLoaded",go);})();</script>
 </head>
 <body>
 <header class="app-top"><div class="brand"><span class="blogo" id="hLogo"><img src="icons/icon-192.png" alt=""></span><div><div class="bn">MATCH <b>VISION</b></div><div class="bd" id="hDate"></div></div></div><span class="topr"><span class="tver" id="tver">v3.67</span><button class="askbtn" id="askBtn" aria-label="Ask the bot"><svg viewBox="0 0 40 40" width="22" height="22"><rect x="9" y="13" width="22" height="17" rx="5" fill="#29A9EB"/><circle cx="15.5" cy="21" r="2.6" fill="#fff"/><circle cx="24.5" cy="21" r="2.6" fill="#fff"/><path d="M16 26.5h8" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M20 13V8" stroke="#29A9EB" stroke-width="2"/><circle cx="20" cy="7" r="2.2" fill="#DFFB51"/></svg>Ask</button></span></header>
@@ -1373,7 +1384,7 @@ html body .vt2 .vft em{font-size:12.88px!important;padding:4px 11.5px!important}
 // (after every review, every finished match and the results). The app never sends anything back: the bot is the boss.
 // Live scores: the app asks YOUR API-Football (the same key as the laptop) itself while it is open (3.66).
 // Storage: only keys that start with "mv_app_" (never touches other apps).
-const VERSION='4.21';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.21' (the laptop reads this line for its "APP UPDATED" message)
+const VERSION='4.22';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.22' (the laptop reads this line for its "APP UPDATED" message)
 try{document.getElementById('tver').textContent='v'+VERSION;}catch(e){}
 // 3.51 (Philip, 9 Nov, #MV19/#MV31): Top Picks follow the laptop switch TOPPICKS_ALL_ON (Off = hidden in the app too)
 function tpOn(){try{const x=((typeof feed!=='undefined'&&feed&&feed.settings)||[]).find(s=>s.k==='TOPPICKS_ALL_ON');return !x||x.v!==false;}catch(e){return true;}}
@@ -2953,7 +2964,7 @@ matchCard=mg5Card;
   const pill=h.querySelector('.pill');const ps=pill?pill.textContent.trim():'';const r=c.querySelector('.bkr[data-dk]');
   const dk=(r&&r.dataset.dk)||(typeof today==='function'?today():'');const dt=dk?new Date(dk+'T12:00:00'):null;
   const odds=kind==='bk'?(t.match(/(\d+\.\d+)\s*ODDS/)||[])[1]:kind==='tg'?(t.match(/BONUS\s*(\d+\.\d{2})/)||[])[1]:kind==='sg'?((c.querySelector('.bkr .o')||{}).textContent||'').trim():'';
-  const mm=ps.match(/^(\d+)\/(\d+)\s*WON/i);const allw=(mm&&+mm[2]>0&&mm[1]===mm[2])||/^WON$/i.test(ps);
+  const mm=ps.match(/^(\d+)\/(\d+)\s*WON/i);const allw=(mm&&+mm[2]>0&&mm[1]===mm[2])||/^(\u2714\s*)?WON$/i.test(ps);   /* 4.22 #436: '✔ WON' is won too */
   const T={bk:['bdl',IC.shield,'BANKER'],tg:['bdb w',IC.tg,'TELEGRAM BONUS'],sg:['bdl',IC.star,'SINGLE OF THE DAY'],t10:['bdl',IC.tick,'TOP 10 PICKS']}[kind];
   const right=kind==='t10'?(dt?dt.getDate()+' '+MO[dt.getMonth()].slice(0,3):''):(odds?odds+' ODDS':'');
   const sub=kind==='t10'?'':`<div class="bds"><span>${dt?DY[dt.getDay()]+' · '+dt.getDate()+' '+MO[dt.getMonth()]:''}</span>${ps?`<span class="pill bdp${allw?' bdw':''}">${allw?'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#111" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>':''}${esc(ps)}</span>`:''}</div>`;
