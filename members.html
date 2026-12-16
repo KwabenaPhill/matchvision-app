@@ -1350,7 +1350,7 @@ html body .vt2.rl2 .rdots i.rdone{background:#22C55E url("data:image/svg+xml,%3C
 html body .vt2 .vft span{font-size:10.47px!important}
 html body .vt2 .vft em{font-size:12.88px!important;padding:4px 11.5px!important}
 </style>
-<script>window.MV_VER="4.26";</script>
+<script>window.MV_VER="4.27";</script>
 <meta name="robots" content="noindex,nofollow">
 <base href="https://kwabenaphill.github.io/matchvision-app/">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -1415,6 +1415,24 @@ window.MVH=function(){var t=(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.i
 </style>
 <script>window.MV_APP_NAME="Vision Premium App";</script>
 <script>window.MV_AF_MS=5000;</script>
+<style id="mv-427">/* 4.27 (Philip 16 Dec 00:52-01:08, his picks, GO 01:08) */
+/* 1 won cards outlined in their OWN colour + glow (style 1): Banker / Single / Rollover MV lime, Telegram Bonus blue, Vision Premium + Top 10 gold */
+html body .bkcard.won.bnd-bk,html body .bkcard.won.bnd-sg{border:2px solid #DFFB51!important;box-shadow:0 0 16px rgba(223,251,81,.30)!important}
+html body .bkcard.won.bnd-tg{border:2px solid #32ADE6!important;box-shadow:0 0 16px rgba(50,173,230,.30)!important}
+html body .bkcard.won.bnd-t10{border:2px solid #ECC462!important;box-shadow:0 0 16px rgba(236,196,98,.30)!important}
+html body .vt2:not(.rl2):has(.vst.won){border:2px solid #ECC462!important;box-shadow:0 0 16px rgba(236,196,98,.30)!important}
+html body .vt2.rl2.rlwon{border:2px solid #DFFB51!important;box-shadow:0 0 16px rgba(223,251,81,.30)!important}
+/* 3 the correct score game card (style 1): green outline + glow, green score, "CORRECT SCORE 1-1" green pill */
+html body .mg5:has(em.ok5){border:2px solid #22C55E!important;box-shadow:0 0 18px rgba(34,197,94,.35)!important}
+html body .mg5 .x5split span:has(> em.ok5) b{color:#22C55E!important}
+html body .mg5 .w5s .x5split.x5one em.ok5{background:#16A34A!important;color:#fff!important;border-radius:999px!important;padding:4px 12px!important;letter-spacing:.5px}
+html body .mg5 .w5s .x5split.x5one em.ok5 .pvok{box-shadow:0 0 0 1.5px #fff;border-radius:50%}
+/* 4 Ranked: AVERAGE CONFIDENCE and the TOTAL ODDS text 10% bigger */
+html body .t10f{font-size:12.1px!important}
+html body .rkb .rktot em{font-size:12.3px!important}
+/* 5 the VIP WON picture on the VIP tab (style 1) */
+.vwp img{display:block;width:100%;border:2px solid #22C55E;box-shadow:0 0 18px rgba(34,197,94,.35);border-radius:24px;margin:0 0 10px}
+</style>
 <style id="mv-436">/* 4.22 #436 (Philip 15 Dec 14:33 "I want the 4. Apply it to all everywhere on the app, both my apps"): every fully WON status = solid green pill (#16A34A), white tick circle, white WON; every green tick 15% bigger (18 -> 21 px, 24 -> 28 px) */
 html body .mv4w{display:inline-flex!important;align-items:center;gap:6px;color:#fff!important;background:#16A34A!important;border:1px solid #16A34A!important;border-radius:99px!important;padding:4px 11px 4px 5px!important;font-weight:900!important;letter-spacing:.5px;white-space:nowrap;line-height:1.1}
 html body .mv4w .tk{width:19px;height:19px;flex:none;display:inline-block;background:center/19px 19px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23fff'/%3E%3Cpath d='M7 12.4l3.2 3.2L17 8.8' fill='none' stroke='%2316A34A' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
@@ -1477,7 +1495,7 @@ new MutationObserver(go).observe(document.documentElement,{childList:true,subtre
 // (after every review, every finished match and the results). The app never sends anything back: the bot is the boss.
 // Live scores: the app asks YOUR API-Football (the same key as the laptop) itself while it is open (3.66).
 // Storage: only keys that start with "mv_app_" (never touches other apps).
-const VERSION='4.26';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.26' (the laptop reads this line for its "APP UPDATED" message)
+const VERSION='4.27';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.27' (the laptop reads this line for its "APP UPDATED" message)
 try{document.getElementById('tver').textContent='v'+VERSION;}catch(e){}
 // 3.51 (Philip, 9 Nov, #MV19/#MV31): Top Picks follow the laptop switch TOPPICKS_ALL_ON (Off = hidden in the app too)
 function tpOn(){try{const x=((typeof feed!=='undefined'&&feed&&feed.settings)||[]).find(s=>s.k==='TOPPICKS_ALL_ON');return !x||x.v!==false;}catch(e){return true;}}
@@ -2368,10 +2386,10 @@ function renderElite(){const el=$('p-elite');const head=`<div class="sechd" styl
     let w=0,n=0,w7=0,n7=0;for(const x of ds){const dx=dayOf(x.date);for(const g of x.picks||[]){const r=g.won!=null?g.won:premWon(g,dx);if(r==null)continue;n++;if(r)w++;if(x.date>addDays(t,-7)){n7++;if(r)w7++;}}}
     {const PR=feed&&feed.premium_record;if(SET.premAll!==false&&PR&&PR.of){w=PR.won;n=PR.of;}}   // 3.76 (Philip 7 Dec, N12): every premium pick (VIP + Top 10 + weekly), voids out
     body=`<div class="summary-grid"><div class="sbox"><div class="bl">Record</div><div class="big goldc">${pct(w,n)}</div><div class="sm2">${w} of ${n}</div></div><div class="sbox"><div class="bl">Your VIP</div><div class="big" style="font-size:24px;color:var(--acc)">ACTIVE</div><div class="sm2">${td&&td.date===t&&(td.picks||[]).length?((new Set((td.picks||[]).map(g=>g.slip||1))).size+' slips today'):'Today\'s slips soon'}</div></div></div>`;
-    if(td)body+=`<div>${premPictureHTML(td)}</div>`+`<button class="btn-save gold w100" data-cardshare="prem" style="margin:-2px 0 8px">Share this picture (any app)</button>`+(premDone(td)&&(td.picks||[]).every(g=>(g.won!=null?g.won:premWon(g,dayOf(td.date)))===true)?`<button class="btn-save w100" data-cardshare="premwon" style="margin:0 0 14px">✅ Share the Premium WINS</button>`:'<div style="height:8px"></div>');
+    if(td)body+=((premDone(td)&&(td.picks||[]).length&&(td.picks||[]).every(g=>(g.won!=null?g.won:premWon(g,dayOf(td.date)))===true)&&SET.vipWonPic!==false)?`<div class="vwp"><img src="media/vip/${esc(td.date)}.jpg?v=${esc(String((feed&&feed.updated)||td.date))}" alt="Vision Premium WON" onerror="var w=this.closest('.vwp');if(w){w.nextElementSibling.style.display='';w.remove();}"></div><div style="display:none">${premPictureHTML(td)}</div>`:`<div>${premPictureHTML(td)}</div>`)   /* 4.27 (#455, Philip 16 Dec 00:55 "if you win the VIP, you have to show the winning VIP card"): the VIP WON picture, the card when it is missing */+`<button class="btn-save gold w100" data-cardshare="prem" style="margin:-2px 0 8px">Share this picture (any app)</button>`+(premDone(td)&&(td.picks||[]).every(g=>(g.won!=null?g.won:premWon(g,dayOf(td.date)))===true)?`<button class="btn-save w100" data-cardshare="premwon" style="margin:0 0 14px">✅ Share the Premium WINS</button>`:'<div style="height:8px"></div>');
     // 3.54 (Philip 11 Nov): Today's picks on the Premium tab follow LIVE, the same rows as the Matches side (score, minute, tick)
     if(td)body+=top10Block(td,premDone(td))+rollHTML(td);if(td&&SET.premList!==false&&(td.picks||[]).some(g=>g.slip)){/* 13 Dec: the live ticket above shows the slips */}
-    else if(td&&SET.premList!==false){const dd=dayOf(td.date);let tot=1,w=0,l=0;const n=(td.picks||[]).length;const rows=(td.picks||[]).map(g=>{const m=dd?findM(dd,g):null;if(g.odds)tot*=g.odds;const s=dd?premState(g,dd):(g.won===true?'w':g.won===false?'l':null);if(s==='w'||s==='v')w++;if(s==='l')l++;return dd&&m?pinRow(dd,m,g.text,g.odds,s):`<div class="bkr one"><span class="t"><b>${esc(g.text)}</b><small>${esc(g.home)} vs ${esc(g.away)}${g.kickoff?' · '+esc(koT(g.kickoff,g.date)):''}</small></span>${g.odds?`<span class="o">${Number(g.odds).toFixed(2)}</span>`:''}${legMark(s)}</div>`;}).join('');const st=l?'l':(n&&w===n?'w':null);if(td.date!==t)body+=`<div class="sechd" style="margin:0 0 8px"><span class="sect goldc" style="margin:0">👑 ${td.date===t?"Today's picks · live":longDate(td.date)}</span></div><div class="bkcard ${st==='w'?'won':st==='l'?'lost':''}"><div class="bkh col"><b style="white-space:nowrap">👑 VISION PREMIUM</b><span class="pill ${st==='w'?'won':'wait'}">${w}/${n} WON</span></div>${rows}</div>`;}
+    else if(td&&SET.premList!==false&&SET.vipOneCard===false){   /* 4.27 (#454, Philip 16 Dec 00:52 "you were showing the VIP ticket twice"): the card above is the only one */const dd=dayOf(td.date);let tot=1,w=0,l=0;const n=(td.picks||[]).length;const rows=(td.picks||[]).map(g=>{const m=dd?findM(dd,g):null;if(g.odds)tot*=g.odds;const s=dd?premState(g,dd):(g.won===true?'w':g.won===false?'l':null);if(s==='w'||s==='v')w++;if(s==='l')l++;return dd&&m?pinRow(dd,m,g.text,g.odds,s):`<div class="bkr one"><span class="t"><b>${esc(g.text)}</b><small>${esc(g.home)} vs ${esc(g.away)}${g.kickoff?' · '+esc(koT(g.kickoff,g.date)):''}</small></span>${g.odds?`<span class="o">${Number(g.odds).toFixed(2)}</span>`:''}${legMark(s)}</div>`;}).join('');const st=l?'l':(n&&w===n?'w':null);if(td.date!==t)body+=`<div class="sechd" style="margin:0 0 8px"><span class="sect goldc" style="margin:0">👑 ${td.date===t?"Today's picks · live":longDate(td.date)}</span></div><div class="bkcard ${st==='w'?'won':st==='l'?'lost':''}"><div class="bkh col"><b style="white-space:nowrap">👑 VISION PREMIUM</b><span class="pill ${st==='w'?'won':'wait'}">${w}/${n} WON</span></div>${rows}</div>`;}
     else if(!td)body+='<div class="card"><p class="empty">No Vision Premium picks yet.</p></div>';
     body+=weeklyBlock(prem.weekly);   // 3.74 (Philip 6 Dec)
     // 3.53 (C2): join post, refund terms and members list moved to the Members side
@@ -2969,7 +2987,7 @@ function mg5Card(m,d){const L=liveOf(m,d);const st0=L&&L.st;const tot=(d.matches
   return `<div class="wpr ${s==='l'?'wls':''} ${s==='w'?'wws':''}"><span class="wn">${i+1}</span><span class="wtx"><b class="gcp">${esc(typeof shortPk==='function'?shortPk(p.text,m):p.text)}</b><small><span class="mvk6">${esc(i===0?(KIND[(p.rule||{}).t]||'Prediction'):marketOf(p,i))}</span>${cPill(p.chance)}${isP?'<em>👑</em>':''}</small></span><span class="wod">${p.odds?Number(p.odds).toFixed(2):''}</span>${mk}</div>`;}).join('');
  return `<div class="mg5${live?' islive':''}" data-m="${m.n}" data-dk="${d.date}"><div class="whd">${mg5Lg(m)}<span class="wln"><b>${esc(m.league||'')}</b><small>Match ${m.n} · ${ko}</small></span>${pill}</div>
   <div class="wtm wtm1">${esc(H)} <i>vs</i> ${esc(A)}</div><div class="w5r"><button class="wmini" data-big="${m.n}" data-dk="${d.date}" aria-label="The match card" style="padding:0;border:0;background:none">${(window.mvLazy?mvLazy(m,d,tot):mvCard(m,d,tot,true))}</button><div class="w5s">
-  <div class="x5split x5one ${cls}"><span><small>${sl}</small><b>${sv}</b>${m.score?`<em class="pv5${ok?' ok5':''}">Predicted ${esc(m.score)}${ok?'<i class="pvok"></i>':''}</em>`:''}</span></div>${ok}</div></div>
+  <div class="x5split x5one ${cls}"><span><small>${sl}</small><b>${sv}</b>${m.score?`<em class="pv5${ok?' ok5':''}">${ok&&SET.csWinPill!==false?'Correct score':'Predicted'} ${esc(m.score)}${ok?'<i class="pvok"></i>':''}</em>`:''}</span></div>${ok}</div></div>
   <div class="wrs">${rows}</div></div>`;}
 matchCard=mg5Card;
 (function(){function fitAll(){document.querySelectorAll('.mg5 .gcp').forEach(t=>{if(!t.clientWidth||t.scrollWidth<=t.clientWidth+1)return;let f=parseFloat(t.style.fontSize)||15.5;while(t.scrollWidth>t.clientWidth+1&&f>11){f-=.5;t.style.fontSize=f+'px';}});}setInterval(fitAll,900);
@@ -3125,7 +3143,7 @@ function rollHTML(td){const R=td&&td.rollover;if(!R||!(R.picks||[]).length)retur
  const tot=Number(R.total||R.picks.reduce((a,g)=>a*(g.odds||1),1));const done=fin||lost;
  const dots=Array.from({length:N},(_,i)=>`<i class="${i<n?'on':''}">${i+1}</i>`).join('');
  const sub=`${DAYS[dt.getDay()].toUpperCase()} · ${dt.getDate()} ${MONTHS[dt.getMonth()].toUpperCase()}`;
- return `<div class="vt2 rl2"><div class="vh"><span class="vc"><svg viewBox="0 0 30 26"><path fill="#111" d="M1 6l7 7 7-12 7 12 7-7-3 18H4z"/></svg>ROLLOVER</span><b>DAY ${n}/${N}${done?(lost?' · LOST':' · WON'):''}</b></div>
+ return `<div class="vt2 rl2${done&&!lost?' rlwon':''}"><div class="vh"><span class="vc"><svg viewBox="0 0 30 26"><path fill="#111" d="M1 6l7 7 7-12 7 12 7-7-3 18H4z"/></svg>ROLLOVER</span><b>DAY ${n}/${N}${done?(lost?' · LOST':' · WON'):''}</b></div>
   <div class="vb"><div class="vsub"><span>${sub}</span><span>ODDS</span></div><div class="rdots">${dots}</div>${rows}
   <div class="vft${lost?' rlost':''}"><b>${lost?'RESULT':'TOTAL'}</b><span>${R.picks.length} PICKS</span><em>${lost?won+'/'+R.picks.length+' WON':tot.toFixed(2)+' ODDS'}</em></div><div class="vmv">MV.</div></div></div>`;}
 
