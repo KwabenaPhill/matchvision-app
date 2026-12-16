@@ -1350,7 +1350,7 @@ html body .vt2.rl2 .rdots i.rdone{background:#22C55E url("data:image/svg+xml,%3C
 html body .vt2 .vft span{font-size:10.47px!important}
 html body .vt2 .vft em{font-size:12.88px!important;padding:4px 11.5px!important}
 </style>
-<script>window.MV_VER="4.27";</script>
+<script>window.MV_VER="4.28";</script>
 <meta name="robots" content="noindex,nofollow">
 <base href="https://kwabenaphill.github.io/matchvision-app/">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -1433,6 +1433,28 @@ html body .rkb .rktot em{font-size:12.3px!important}
 /* 5 the VIP WON picture on the VIP tab (style 1) */
 .vwp img{display:block;width:100%;border:2px solid #22C55E;box-shadow:0 0 18px rgba(34,197,94,.35);border-radius:24px;margin:0 0 10px}
 </style>
+<style id="mv-428">
+/* 4.28 (03:00 night build, Philip GO 16 Dec 02:35) */
+/* #467 the brown box behind the crests: the under-60% confidence colour (.cr) also hit the card picture's crest box */
+html body .mvx .cr{background:none!important;border-color:transparent!important;color:inherit!important;box-shadow:none!important}
+/* #459 Ranked header = the Top 10 band (his pick style 1) */
+.rkb.rkx{padding-top:0!important;overflow:hidden!important}
+.rkx .rkbd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 -14px 10px;padding:10px 16px;background:#DFFF4F;color:#111}
+.rkx .rkbd .t{flex:1;min-width:0;display:flex;align-items:center;gap:9px;font:900 21px/1 "MVX Black",Outfit,Inter,sans-serif;letter-spacing:-.2px;white-space:nowrap;color:#111}
+.rkx .rkbd .t svg{width:24px;height:24px;flex:none}
+.rkx .rkbd b{flex:none;font:900 17px/1 "MVX Black",Inter,sans-serif;white-space:nowrap;color:#111}
+.rkx .rksb{display:flex;justify-content:space-between;align-items:center;gap:10px;font:800 12px Inter,sans-serif;color:#8E8E93;margin:0 2px 10px}
+.rkx .rksb .rkwr2{font:900 11.5px Inter,sans-serif;letter-spacing:.4px;background:rgba(223,255,79,.12);color:#DFFF4F;border:1.5px solid #DFFF4F;border-radius:999px;padding:4px 10px;white-space:nowrap;flex:none}
+/* #464 one clean loading screen: the members check looks exactly like the page loader (no grey box, no border) */
+#mvGate .gbox{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+#mvGate .mvnet{margin-top:6px}
+.mvnw{color:#fff;font:800 17px Inter,sans-serif;margin:4px 0 4px;text-align:center;letter-spacing:0}
+.mvns{color:#8E8E93;font:600 13px Inter,sans-serif;text-align:center;margin:0 0 14px;letter-spacing:0;max-width:300px}
+.mvnb{display:block;margin:0 auto;padding:12px 28px;border-radius:99px;border:0;background:#DFFF4F;color:#111;font:900 15px Inter,sans-serif;cursor:pointer}
+/* #465 #466 pictures keep their place and fade in once they are ready (no empty-then-pop) */
+.mvx img,.mg5 .wlg img,.mvcard img,.vwp img{transition:opacity .22s ease}
+.mvx img.mvw,.mg5 .wlg img.mvw,.mvcard img.mvw,.vwp img.mvw{opacity:0}
+</style>
 <style id="mv-436">/* 4.22 #436 (Philip 15 Dec 14:33 "I want the 4. Apply it to all everywhere on the app, both my apps"): every fully WON status = solid green pill (#16A34A), white tick circle, white WON; every green tick 15% bigger (18 -> 21 px, 24 -> 28 px) */
 html body .mv4w{display:inline-flex!important;align-items:center;gap:6px;color:#fff!important;background:#16A34A!important;border:1px solid #16A34A!important;border-radius:99px!important;padding:4px 11px 4px 5px!important;font-weight:900!important;letter-spacing:.5px;white-space:nowrap;line-height:1.1}
 html body .mv4w .tk{width:19px;height:19px;flex:none;display:inline-block;background:center/19px 19px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23fff'/%3E%3Cpath d='M7 12.4l3.2 3.2L17 8.8' fill='none' stroke='%2316A34A' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
@@ -1457,12 +1479,13 @@ new MutationObserver(go).observe(document.documentElement,{childList:true,subtre
   var join='<a href="https://matchvision707.com/vip/" target="_blank" rel="noopener">Join Vision Premium</a>';
   var openBot='<a href="https://t.me/MatchVision707Bot" target="_blank" rel="noopener">Open the Match Vision bot</a>';
   if(!W||!W.initData){shut('The VIP App opens from the VISION PREMIUM channel in Telegram, for members.',join);return;}
-  (function chk(){fetch(MV_API+'/api/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:W.initData}),cache:'no-store'})
+  (function chk(){var _c=new AbortController();var _tm=setTimeout(function(){_c.abort();},12000);fetch(MV_API+'/api/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:W.initData}),cache:'no-store',signal:_c.signal})
+    .finally(function(){clearTimeout(_tm);})
     .then(function(r){return r.json();}).then(function(j){
       if(j&&j.member){var g=document.getElementById('mvGate');g.parentNode.removeChild(g);
         var t=document.querySelector('.topr');if(t&&!document.querySelector('.vipbadge')){var b=document.createElement('span');b.className='vipbadge';b.textContent='👑 VIP MEMBER';t.appendChild(b);}
       }else shut((j&&j.name?j.name+', y':'Y')+'our Vision Premium is not active. Join to get today\'s VIP slips, all predictions and live scores.',join);
-    }).catch(function(){window.__mvnf=(window.__mvnf||0)+1;if(window.__mvnf>=4&&document.getElementById('mvGate')){txt.textContent='Slow connection. Still trying…';bt.innerHTML='<a href="#" id="mvRetry">Try again</a>';var a=document.getElementById('mvRetry');if(a)a.onclick=function(e){e.preventDefault();txt.textContent='Loading…';bt.innerHTML='';chk();};}setTimeout(chk,3000);});})();   /* 13 Dec 12:07: a slow network keeps loading, no message */
+    }).catch(function(){window.__mvnf=(window.__mvnf||0)+1;if(window.__mvnf>=4&&document.getElementById('mvGate')){txt.textContent='Slow connection. Still trying…';bt.innerHTML='<a href="#" id="mvRetry">Try again</a>';var a=document.getElementById('mvRetry');if(a)a.onclick=function(e){e.preventDefault();txt.textContent='Loading…';bt.innerHTML='';chk();};}setTimeout(chk,1500);});})();   /* 4.28 (#473): asked again after 1.5 s. 13 Dec 12:07: a slow network keeps loading, no message */
   setInterval(function(){document.querySelectorAll('.card').forEach(function(c){var ct=c.querySelector('.ct');
     if(ct&&/Ready to send|To do now|Weekly results post|Connect|Laptop/.test(ct.textContent))c.style.display='none';});
     document.querySelectorAll('.btn-half,.btn-save').forEach(function(b){if(/Share|Send|send it/.test(b.textContent))b.style.display='none';});},400);
@@ -1495,7 +1518,7 @@ new MutationObserver(go).observe(document.documentElement,{childList:true,subtre
 // (after every review, every finished match and the results). The app never sends anything back: the bot is the boss.
 // Live scores: the app asks YOUR API-Football (the same key as the laptop) itself while it is open (3.66).
 // Storage: only keys that start with "mv_app_" (never touches other apps).
-const VERSION='4.27';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.27' (the laptop reads this line for its "APP UPDATED" message)
+const VERSION='4.28';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.28' (the laptop reads this line for its "APP UPDATED" message)
 try{document.getElementById('tver').textContent='v'+VERSION;}catch(e){}
 // 3.51 (Philip, 9 Nov, #MV19/#MV31): Top Picks follow the laptop switch TOPPICKS_ALL_ON (Off = hidden in the app too)
 function tpOn(){try{const x=((typeof feed!=='undefined'&&feed&&feed.settings)||[]).find(s=>s.k==='TOPPICKS_ALL_ON');return !x||x.v!==false;}catch(e){return true;}}
@@ -1545,16 +1568,18 @@ let feed=null,source='',prem=null,premErr='',lastLoad=0;
 function fetchT(url,opt,ms){const c=new AbortController();const tm=setTimeout(()=>c.abort(),ms||20000);return fetch(url,Object.assign({},opt||{},{signal:c.signal})).finally(()=>clearTimeout(tm));}
 let feedBusy=0,feedOkAt=0,afOkAt=0;
 async function loadFeed(quiet){
-  if(feedBusy&&Date.now()-feedBusy<60000){if(!quiet)toast('Still loading, one moment…');return;}feedBusy=Date.now();let same=false;
-  try{const u=MV_API+'/api/feed';const r=await fetchT(u+'?t='+Date.now(),{cache:'no-store',headers:MVH()},45000);if(!r.ok)throw new Error(r.status);
+  if(feedBusy&&Date.now()-feedBusy<35000){if(!quiet)toast('Still loading, one moment…');return;}feedBusy=Date.now();let same=false;const _had=!!feed;
+  /* 4.28 (#473, Philip 16 Dec 02:34): a stuck request gives up after 12 s and is tried again at once (20 s, then 30 s), never blocked for a minute */
+  const _ms=[12000,20000,30000][Math.min(window.__mvTry||0,2)];
+  try{const u=MV_API+'/api/feed';const r=await fetchT(u+'?t='+Date.now(),{cache:'no-store',headers:MVH()},_ms);if(!r.ok)throw new Error(r.status);
     const j=await r.json();if(!j||j.app!=='Match Vision')throw new Error('not a Match Vision feed');
     // 3.87 (#240): the same feed as the one on screen (checked every 2 minutes) = nothing saved again and nothing redrawn,
     // so a tap never waits for a 1.4 MB save and a full redraw that change nothing
     same=!!(feed&&source==='online'&&j.updated&&feed.updated===j.updated);
-    if(!same){feed=j;source='online';await unlockPremium(true);}lastLoad=Date.now();feedOkAt=Date.now();if(!quiet)toast('Updated ✓');if(!same)warmPics();}
-  catch(e){if(!quiet)toast(feed?'Slow network: showing the last saved picks, trying again':'No picks yet');if(!feed){setTimeout(()=>{try{window.mvNoNet&&mvNoNet();}catch(_){}},60);clearTimeout(window.__mvRt);window.__mvRt=setTimeout(()=>loadFeed(true),5000);}}
+    if(!same){feed=j;source='online';try{store.set(K.feed,JSON.stringify(j));}catch(_){}await unlockPremium(true);}lastLoad=Date.now();feedOkAt=Date.now();window.__mvTry=0;if(!quiet)toast('Updated ✓');if(!same)warmPics();}
+  catch(e){window.__mvTry=(window.__mvTry||0)+1;if(!feed){const _s=store.get(K.feed);if(_s){try{feed=JSON.parse(_s);source='saved';await unlockPremium(true);}catch(_){}}}if(!quiet)toast(feed?'Slow network: showing the last saved picks, trying again':'No picks yet');clearTimeout(window.__mvRt);window.__mvRt=setTimeout(()=>loadFeed(true),feed?15000:1500);}
   finally{feedBusy=0;}
-  if(!same||!quiet)refresh();}
+  if(!same||!quiet)refresh(quiet&&_had);}
 /* 3.80 (Philip 10 Dec 13:53, #193 "save everything on my phone"): every team logo in the feed and the pictures of
    yesterday, today and tomorrow are saved on the phone in the background (sw.js keeps them), so they show at once. */
 let warmBusy=false,warmDone='',saving=0;   /* 3.82 (#202): saving>0 = a Save is running, the background picture saving waits */
@@ -1696,6 +1721,11 @@ function settleAny(text,home,away,L){const gh=+L.gh,ga=+L.ga,hh=L.hh!=null?+L.hh
    .replace(/\bto win\b|\bwins?\b|\bvictory\b/g,' win ').replace(/\bdraw no bet\b|\bdnb\b/g,' dnb ').replace(/[|:;,]/g,' ').replace(/\s+/g,' ').trim();
   const ah=(mg,l)=>{const one=x=>{const v=mg+x;return v>0?'w':v<0?'l':'v';};if(Math.abs(((l*4)%2+2)%2-1)<1e-9){const x=one(l-.25),y=one(l+.25);return x===y?x:(x==='w'||y==='w'?'w':'l');}return one(l);};
   const one=(q,gh,ga,hh,ha)=>{q=q.trim();const tot=gh+ga;let m;if(!q||/\b(corners?|cards?|bookings?|offsides?|shots?|fouls?|throw-?ins?|throws?)\b/i.test(q))return null;
+    if(/highest scoring half/.test(q)){if(hh==null)return null;const f1=hh+ha,s2=tot-f1;const k=/\b(1st|first)\b/.test(q)?1:/\b(2nd|second)\b/.test(q)?2:/\b(equal|tie|draw|same)\b/.test(q)?3:0;if(!k)return null;return (k===1?f1>s2:k===2?s2>f1:f1===s2)?'w':'l';}
+    if((m=q.match(/\bht ?\/ ?(?:ft)?\s*(home|away|draw|x|1|2)\s*\/\s*(home|away|draw|x|1|2)\b/))){if(hh==null)return null;const rr=(a,b)=>a>b?'home':a<b?'away':'draw';const nm=x=>x==='1'?'home':x==='2'?'away':x==='x'?'draw':x;return rr(hh,ha)===nm(m[1])&&rr(gh,ga)===nm(m[2])?'w':'l';}
+    if((m=q.match(/\bmulti ?goals?\s*(\d+)\s*[-–]\s*(\d+)/)))return tot>=+m[1]&&tot<=+m[2]?'w':'l';
+    if((m=q.match(/\b(home|away)\s*(?:to )?score (?:in )?both halv?e?s?\b/))){if(hh==null)return null;const a1=m[1]==='home'?hh:ha,a2=m[1]==='home'?gh-hh:ga-ha;return a1>0&&a2>0?'w':'l';}
+    if(/\bboth halv?e?s?\b/.test(q)&&!/\b(home|away)\b/.test(q)){if(hh==null)return null;return (hh+ha)>0&&(tot-hh-ha)>0?'w':'l';}
     if(/\b(2nd half|second half|2h)\b/.test(q)){if(hh==null)return null;return one(q.replace(/\b(2nd half|second half|2h)\b/g,' '),gh-hh,ga-ha,null,null);}
     if(/\b(1st half|first half|half ?time|ht|1h)\b/.test(q)&&!/\bht ?\/ ?ft\b/.test(q)){if(hh==null)return null;return one(q.replace(/\b(1st half|first half|half ?time|ht|1h)\b/g,' '),hh,ha,null,null);}
     if((m=q.match(/^(?:correct score\s*)?(\d{1,2})\s*[-:]\s*(\d{1,2})$/))||(/correct score/.test(q)&&(m=q.match(/(\d{1,2})\s*[-:]\s*(\d{1,2})/))))return gh===+m[1]&&ga===+m[2]?'w':'l';
@@ -2021,7 +2051,7 @@ function topPin(d,fin){const tp=(d.top_picks||[]);if(!tp.length||SET.topPin===fa
   const rows=it.map(x=>pinRow(d,x.m,x.g.text,x.g.odds,x.v?'v':x.s,true,x.g.p)).join('');const np=tp.length-nv;
   const st=np&&w===np?'w':null;
   const one=d.one_single===true&&tp.length===1;   // 3.72 (Philip 2 Dec): ONE single = THE SINGLE OF THE DAY; 5 singles stay as before
-  return `<div class="sechd" style="margin:0 0 8px"><span class="sect" style="margin:0">⭐ ${one?'Single':'Singles'} of the day · ${fin?'finished':'pinned'}</span></div><div class="bkcard ${st==='w'?'won':st==='l'?'lost':''}"><div class="bkh col"><b style="white-space:nowrap">${one?'SINGLE OF THE DAY':'SINGLES OF THE DAY'}</b><span class="pill ${st==='w'?'won':'wait'}">${(w||l||nv)?w+'/'+np+' WON':'WAITING'}</span></div>${rows}${one?'<div class="t10f">PLAY IT ON ITS OWN</div>':''}</div><button class="btn-half w100" data-card="picks" data-dk="${d.date}" style="margin:-6px 0 14px">↗ Share the ${one?'single':'singles'} picture</button>`;}
+  return `<div class="bkcard ${st==='w'?'won':st==='l'?'lost':''}"><div class="bkh col"><b style="white-space:nowrap">${one?'SINGLE OF THE DAY':'SINGLES OF THE DAY'}</b><span class="pill ${st==='w'?'won':'wait'}">${(w||l||nv)?w+'/'+np+' WON':'WAITING'}</span></div>${rows}${one?'<div class="t10f">PLAY IT ON ITS OWN</div>':''}</div><button class="btn-half w100" data-card="picks" data-dk="${d.date}" style="margin:-6px 0 14px">↗ Share the ${one?'single':'singles'} picture</button>`;}
 // 3.72 (Philip 2 Dec): THE VISION PREMIUM TOP 10 MOST CONFIDENT. It comes inside the Premium lock, so without the
 // PIN there is nothing to see, exactly like the VIP picks. After the games every pick has its tick or cross.
 function weeklyBlock(wk){if(!wk||!(wk.games||[]).length)return '';let w=0,n=0;   // 3.74 (Philip 6 Dec): VIP WEEKLY ACCA
@@ -2035,7 +2065,7 @@ function weeklyBlock(wk){if(!wk||!(wk.games||[]).length)return '';let w=0,n=0;  
   return `<div class="sechd" style="margin:0 0 8px"><span class="sect goldc" style="margin:0">👑 VIP Weekly Acca · ${esc(longDate(wk.week))}</span></div><div class="bkcard ${all?'won':''}"><div class="bkh col"><b style="white-space:nowrap">👑 VIP WEEKLY ACCA ${Number(wk.total||0).toFixed(2)}</b><span class="pill ${all?'won':n>w?'lost':'wait'}">${all?'WON':n>w?'\u2716 LOST':'WAITING'}</span></div>${body}</div>${res&&res.img?`<img src="${esc(res.img)}" alt="VIP Weekly Acca result" style="width:100%;border-radius:14px;margin:8px 0 0">`:''}<div style="height:12px"></div>`;}
 function bonusBlock(d){const b=d&&d.bonus;if(!b||!(b.picks||[]).length)return '';let w=0,n=0,tot=1;   // 3.74 (Philip 6 Dec): TELEGRAM BONUS; 3.77 (#118, Philip 8 Dec): all won = TELEGRAM BONUS WON + the total odds pill
   const rows=b.picks.map(g=>{const m=findM(d,g);if(g.odds)tot*=g.odds;const s=g.void&&SET.voidWon!==false?'v':g.won===true?'w':g.won===false?'l':(m?premState(g,d):null);if(s==='w'||s==='l'||s==='v'){n++;if(s!=='l')w++;}return m?pinRow(d,m,g.text,g.odds,s,false,g.p):`<div class="bkr one"><span class="t"><b>${esc(g.text)}</b><small>${esc(g.home)} vs ${esc(g.away)}</small></span>${g.odds?`<span class="o">${Number(g.odds).toFixed(2)}</span>`:''}${legMark(s)}</div>`;}).join('');
-  const all=n===b.picks.length&&w===n;return `<div class="sechd" style="margin:0 0 8px"><span class="sect" style="margin:0;color:#2AABEE">🎁 Telegram Bonus · ${all?'won':'pinned'}</span></div><div class="bkcard ${all?'won':''}" style="${all?'':'border-color:#2AABEE'}"><div class="bkh col"><b style="white-space:nowrap;color:#2AABEE">${all?'🎁 TELEGRAM BONUS WON':`🎁 TELEGRAM BONUS ${Number(b.total||tot).toFixed(2)}`}</b><span class="pill ${all?'won':'wait'}">${all?`${Number(b.total||tot).toFixed(2)} TOTAL ODDS`:n?`${w}/${n} WON`:`${b.picks.length} PICKS`}</span></div>${rows}</div><div style="height:12px"></div>`;}
+  const all=n===b.picks.length&&w===n;return `<div class="bkcard ${all?'won':''}" style="${all?'':'border-color:#2AABEE'}"><div class="bkh col"><b style="white-space:nowrap;color:#2AABEE">${all?'🎁 TELEGRAM BONUS WON':`🎁 TELEGRAM BONUS ${Number(b.total||tot).toFixed(2)}`}</b><span class="pill ${all?'won':'wait'}">${all?`${Number(b.total||tot).toFixed(2)} TOTAL ODDS`:n?`${w}/${n} WON`:`${b.picks.length} PICKS`}</span></div>${rows}</div><div style="height:12px"></div>`;}
 function top10Block(td,done){const rows=(td&&td.top10)||[];if(!rows.length||SET.top10Pin===false)return '';
   const d=dayOf(td.date);let w=0,n=0;
   const body=rows.map(g=>{const m=d?findM(d,g):null;const s=g.void&&SET.voidWon!==false?'v':g.won===true?'w':g.won===false?'l':(d?premState(g,d):null);
@@ -2801,7 +2831,7 @@ document.querySelector('.bottom-nav').onclick=e=>{const b=e.target.closest('.nav
   const prev=tab;showTab(b.dataset.tab);pushLayer(()=>showTab(prev));};   // phone Back = the tab you came from (Philip, 1 Nov)
 
 // ---------- Start ----------
-(async()=>{showTab(tab);if(feed){try{await unlockPremium(true);if(prem)refresh();}catch(e){}}await loadFeed(true);liveTick(true);})();
+(async()=>{if(!feed){try{const _s=store.get(K.feed);if(_s){feed=JSON.parse(_s);source='saved';}}catch(_){}}showTab(tab);if(feed){try{await unlockPremium(true);if(prem)refresh();}catch(e){}}await loadFeed(true);liveTick(true);})();
 setInterval(()=>{if(document.visibilityState==='visible')liveTick(false);},window.MV_LIVE_MS||5000);
 setInterval(()=>{if(document.visibilityState==='visible')loadFeed(true);},120000);
 setInterval(()=>{if(document.visibilityState==='visible'&&tab==='home'&&!subRender&&!$('sheet').classList.contains('open'))renderHome(true);},60000);
@@ -3090,7 +3120,7 @@ matchCard=mg5Card;
  window.mvLazy=function(m,d,tot){const k='z'+(++lzN);LZ.set(k,()=>mvCard(m,d,tot,true));return `<span class="mvlz" data-lz="${k}"></span>`;};
  const lzIO=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;fill(e.target);}),{rootMargin:'500px 0px'}):null;
  function fill(el){if(lzIO)lzIO.unobserve(el);const f=LZ.get(el.dataset.lz);if(!f||!el.isConnected)return;LZ.delete(el.dataset.lz);try{el.outerHTML=f();}catch(e){}}
- function lazy(){document.querySelectorAll('.mvlz:not([data-lo])').forEach(el=>{el.dataset.lo='1';if(lzIO)lzIO.observe(el);else fill(el);});
+ function lazy(){let k0=0;document.querySelectorAll('.mvlz:not([data-lo])').forEach(el=>{el.dataset.lo='1';if(k0<3&&el.offsetParent&&el.getBoundingClientRect().top<innerHeight+300){k0++;fill(el);return;}if(lzIO)lzIO.observe(el);else fill(el);});   /* 4.28 (#465): the first cards on the screen are drawn at once, never empty-then-pop */
   if(LZ.size>300){const live=new Set([...document.querySelectorAll('.mvlz')].map(x=>x.dataset.lz));[...LZ.keys()].forEach(k=>{if(!live.has(k))LZ.delete(k);});}}
  window.mvLazyFill=function(){document.querySelectorAll('.mvlz').forEach(fill);};
  function fitB(){document.querySelectorAll('.bnd .bdt').forEach(t=>{const x=t.querySelector('.bdx');if(!x||!t.clientWidth)return;const k=t.clientWidth+'|'+x.textContent;if(t.dataset.fk===k)return;t.style.fontSize='';
@@ -3289,7 +3319,7 @@ renderHistory=function(){const el=$('p-history');if(!feed){el.innerHTML=M8L;retu
   el.innerHTML=`<div class="sechd" style="margin:0 0 10px"><span class="sect" style="margin:0;color:#DFFB51"><span class="rki"><svg viewBox="0 0 24 24"><path d="M4 20h16" stroke="#DFFB51" stroke-width="2.4" stroke-linecap="round"/><rect x="5.5" y="11" width="3" height="7" rx="1" fill="#DFFB51"/><rect x="10.5" y="5" width="3" height="13" rx="1" fill="#DFFB51"/><rect x="15.5" y="8.5" width="3" height="9.5" rx="1" fill="#DFFB51"/></svg></span>RANK BY PICK</span></div>
    <div class="m8seg">${[0,1,2].map(i=>`<button data-rl="${i}" class="${i===rkL?'on':''}">${NM[i]} Picks</button>`).join('')}</div>
    <button class="m8tg" data-ns="1"><span>Not started only</span><span class="m8sw ${rkNS?'on':''}"></span></button>
-   <div class="bkcard rkb"><div class="bkh col"><b style="white-space:nowrap;color:#fff">${NM[rkL].toUpperCase()} PICKS · ${rows.length} GAMES</b><span class="pill rkwr">WIN RATE ${pct}%</span></div>${body||'<p class="empty">No picks here.</p>'}${rows.length?`<div class="rktot"><b>TOTAL</b><i>${rows.length} PICKS</i><em>${rows.reduce((a,r)=>a*(Number(r.p.odds)||1),1).toFixed(2)} ODDS</em></div>`:''}</div>`;
+   <div class="bkcard rkb rkx"><div class="rkbd"><span class="t"><svg viewBox="0 0 24 24"><path d="M4 20h16" stroke="#111" stroke-width="2.4" stroke-linecap="round"/><rect x="5.5" y="11" width="3" height="7" rx="1" fill="#111"/><rect x="10.5" y="5" width="3" height="13" rx="1" fill="#111"/><rect x="15.5" y="8.5" width="3" height="9.5" rx="1" fill="#111"/></svg>${NM[rkL].toUpperCase()} PICKS</span><b>${rows.length} GAMES</b></div><div class="rksb"><span>Pick ${rkL+1} of every game, best first</span><span class="rkwr2">WIN RATE ${pct}%</span></div>${body||'<p class="empty">No picks here.</p>'}${rows.length?`<div class="rktot"><b>TOTAL</b><i>${rows.length} PICKS</i><em>${rows.reduce((a,r)=>a*(Number(r.p.odds)||1),1).toFixed(2)} ODDS</em></div>`:''}</div>`;
   if(window.mvRowFix)mvRowFix(el);};
 /* taps: only the card (#274), buttons */
 document.addEventListener('click',e=>{const pg=e.target.closest('#p-home,#p-video,#p-history,#p-elite');if(!pg)return;
@@ -3328,6 +3358,55 @@ const css=`.bkr{gap:7px!important}.bkr .t{flex:1;min-width:0}.bkr .t b{display:b
 .bkr .rfc .pill.live{font-size:9px!important;letter-spacing:-.3px}.bkr > .o{width:40px;text-align:right;flex:none}.bkr > .leg{width:16px;min-width:16px;text-align:center;flex:none}
 .cpill.cg{background:rgba(34,197,94,.14)!important;color:#22C55E!important;border-color:rgba(34,197,94,.45)!important}.cpill.co{background:rgba(236,196,98,.14)!important;color:#ECC462!important;border-color:rgba(236,196,98,.45)!important}.cpill.cy{background:rgba(250,204,21,.12)!important;color:#FACC15!important;border-color:rgba(250,204,21,.4)!important}`;
 const s=document.createElement('style');s.id='mv-rowfix';s.textContent=css;(document.head||document.documentElement).appendChild(s);
+})();
+</script>
+<script id="mv-428js">
+/* 4.28 (Philip 16 Dec 02:09-02:34): #464 #473 never a blank or endless loading screen, #465 #466 pictures fade in when
+   ready, #468 coming back to the app keeps the screen. Outside the app code: it only looks at the page. */
+(function(){
+  var t0=Date.now();
+  function net(box){if(!box||box.querySelector('.mvnb'))return;
+    var bar=box.querySelector('.gbar,.m8bar');if(bar)bar.style.display='none';
+    var t=box.querySelector('#mvGateTxt')||box.querySelector(':scope>span:last-child');
+    var h='<div class="mvnet"><div class="mvnw">Check your internet</div><div class="mvns">Your connection is slow. We keep trying, or tap Refresh.</div><button class="mvnb" type="button">Refresh</button></div>';
+    if(t){t.outerHTML=h;}else box.insertAdjacentHTML('beforeend',h);}
+  document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.mvnb')){e.preventDefault();e.stopPropagation();try{sessionStorage.setItem('mv_reload',String(Date.now()));}catch(_){}location.reload();}},true);
+  /* #464: the members check keeps the logo exactly where the page loader shows it (no jump between the two) */
+  var al=0,alf=function(){var gl=document.querySelector('#mvGate .mvlg'),pl=document.querySelector('.page.active .m8load .mvlg'),bx=document.querySelector('#mvGate .gbox');
+    if(!gl||!bx){clearInterval(al);return;}if(!pl||document.getElementById('mvGateH').offsetParent)return;
+    var a=gl.getBoundingClientRect(),c=pl.getBoundingClientRect(),cur=parseFloat(bx.dataset.dy||'0'),dy=cur+(c.top-a.top);
+    if(Math.abs(c.top-a.top)>1){bx.dataset.dy=dy;bx.style.transform='translateY('+dy+'px)';}};alf();al=setInterval(alf,120);
+  var seen={};
+  setInterval(function(){
+    var now=Date.now();
+    /* #464 #473: a loader showing for 10 s gets Check your internet + Refresh */
+    var g=document.querySelector('#mvGate .gbox');
+    if(g){if(!g.dataset.t0)g.dataset.t0=now;if(now-g.dataset.t0>10000&&!document.getElementById('mvGateH').offsetParent)net(g);}
+    var ls=[].filter.call(document.querySelectorAll('.m8load'),function(x){return !!x.offsetParent;});
+    if(ls.length){if(!window.__mvLT0)window.__mvLT0=now;if(now-window.__mvLT0>10000)ls.forEach(net);}else window.__mvLT0=0;
+    /* #473: an open page that is empty (black) is drawn again by tapping its own tab */
+    if(!document.getElementById('mvGate')){var p=document.querySelector('.page.active');
+      if(p&&p.id!=='p-settings'){var empty=!p.children.length||p.getBoundingClientRect().height<60;
+        if(empty){seen[p.id]=(seen[p.id]||0)+1;if(seen[p.id]>=2){seen[p.id]=-5;var b=document.querySelector('.nav-btn.active');if(b)b.click();}}else seen[p.id]=0;}}
+  },1000);
+  /* #465 #466: card pictures and league logos fade in only when they are ready (their space is kept) */
+  var SEL='.mvx img,.mg5 .wlg img,.mvcard img,.vwp img';
+  function prep(img){if(img.dataset.mvf)return;img.dataset.mvf='1';
+    if(img.complete&&img.naturalWidth)return;
+    img.classList.add('mvw');var done=function(){var f=function(){img.classList.remove('mvw');};if(img.decode)img.decode().then(f,f);else f();};
+    img.addEventListener('load',done,{once:true});img.addEventListener('error',function(){img.classList.remove('mvw');},{once:true});
+    setTimeout(function(){img.classList.remove('mvw');},4000);}
+  function scan(root){try{(root.querySelectorAll?root:document).querySelectorAll(SEL).forEach(prep);}catch(_){}}
+  new MutationObserver(function(ms){for(var i=0;i<ms.length;i++)for(var j=0;j<ms[i].addedNodes.length;j++){var n=ms[i].addedNodes[j];if(n.nodeType===1){if(n.matches&&n.matches(SEL))prep(n);else if(n.querySelector)scan(n);}}}).observe(document.documentElement,{childList:true,subtree:true});
+  /* #465: the opening moves of a tab play only the first time it opens, never again on each switch */
+  var vis={};
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.nav-btn');if(!b)return;var id='p-'+b.dataset.tab;var p=document.getElementById(id);
+    if(!p)return;if(vis[id])p.classList.add('noanim');else setTimeout(function(){vis[id]=1;},1600);},true);
+  setTimeout(function(){var p=document.querySelector('.page.active');if(p)vis[p.id]=1;},2500);
+  /* #468: coming back to the app keeps the screen still (no replay of the opening moves) */
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible')return;
+    document.querySelectorAll('.page').forEach(function(p){p.classList.add('noanim');});});
+  window.addEventListener('pageshow',function(e){if(e.persisted)document.querySelectorAll('.page').forEach(function(p){p.classList.add('noanim');});});
 })();
 </script>
 </body>
