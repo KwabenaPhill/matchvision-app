@@ -1350,7 +1350,7 @@ html body .vt2.rl2 .rdots i.rdone{background:#22C55E url("data:image/svg+xml,%3C
 html body .vt2 .vft span{font-size:10.47px!important}
 html body .vt2 .vft em{font-size:12.88px!important;padding:4px 11.5px!important}
 </style>
-<script>window.MV_VER="4.28";</script>
+<script>window.MV_VER="4.29";</script>
 <meta name="robots" content="noindex,nofollow">
 <base href="https://kwabenaphill.github.io/matchvision-app/">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -1518,7 +1518,7 @@ new MutationObserver(go).observe(document.documentElement,{childList:true,subtre
 // (after every review, every finished match and the results). The app never sends anything back: the bot is the boss.
 // Live scores: the app asks YOUR API-Football (the same key as the laptop) itself while it is open (3.66).
 // Storage: only keys that start with "mv_app_" (never touches other apps).
-const VERSION='4.28';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.28' (the laptop reads this line for its "APP UPDATED" message)
+const VERSION='4.29';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.29' (the laptop reads this line for its "APP UPDATED" message)
 try{document.getElementById('tver').textContent='v'+VERSION;}catch(e){}
 // 3.51 (Philip, 9 Nov, #MV19/#MV31): Top Picks follow the laptop switch TOPPICKS_ALL_ON (Off = hidden in the app too)
 function tpOn(){try{const x=((typeof feed!=='undefined'&&feed&&feed.settings)||[]).find(s=>s.k==='TOPPICKS_ALL_ON');return !x||x.v!==false;}catch(e){return true;}}
@@ -1616,7 +1616,7 @@ async function unlockWith(lock,pin){const enc=new TextEncoder();
    mvapp/premium/members.json (the laptop sends them, 4.89.7). Read at most every 2 minutes; an old feed's list stays until then. */
 let premMem=null,premMemT=0;
 async function premMembers(){if(!prem)return;if(mbxKey()&&Date.now()-premMemT>120000){premMemT=Date.now();try{const r=await mbx('mvapp/premium/members.json',true);if(r.ok){const j=await r.json();if(Array.isArray(j.members))premMem=j.members;}}catch(e){}}if(premMem&&prem)prem.members=premMem;}
-async function unlockPremium(quiet,pin){premErr='';try{const r=await fetch(MV_API+'/api/vip?t='+Date.now(),{headers:MVH(),cache:'no-store'});if(r.ok){const b=await r.json();if(b&&b.days){prem=b;prem.__h='member';return true;}}}catch(e){}prem=null;return false;const lock=feed&&feed.premium_lock;const p=pin||store.get(K.pin);if(!lock||!p){prem=null;return false;}if(!pin&&prem&&prem.__h&&prem.__h===lock.h){await premMembers();return true;}   // 3.74: opened already
+async function unlockPremium(quiet,pin){premErr='';try{const r=await fetchT(MV_API+'/api/vip?t='+Date.now(),{headers:MVH(),cache:'no-store'},12000);/* 4.29 (#478): 12 s limit */if(r.ok){const b=await r.json();if(b&&b.days){prem=b;prem.__h='member';return true;}}}catch(e){}prem=null;return false;const lock=feed&&feed.premium_lock;const p=pin||store.get(K.pin);if(!lock||!p){prem=null;return false;}if(!pin&&prem&&prem.__h&&prem.__h===lock.h){await premMembers();return true;}   // 3.74: opened already
   try{const body=await unlockWith(lock,p);if(!body){prem=null;premErr='Wrong PIN. Use the PIN typed in Connect > App on the laptop.';if(pin)store.del(K.pin);return false;}prem=body;prem.__h=lock.h;if(pin)store.set(K.pin,pin);await premMembers();return true;}
   catch(e){prem=null;premErr='This phone could not open the lock ('+e.message+').';return false;}}
 
@@ -1636,7 +1636,7 @@ function sameTeam(a,b){const al=x=>{const w=words(x).join(' ');return ALIAS[w]||
    kick-off is a different game. */
 const YOUTH=/\b(u ?1[3-9]|u ?2[0-3]|under ?(1[3-9]|2[0-3])|youth|juniors?|reserves?|women|womens|ladies|feminine|frauen|primavera)\b/i,YTEAM=/\b(ii|b team)\b|\s(b|w|ii)$/i;
 function isYouth(h,a,lg){const t=x=>String(x||'').toLowerCase().trim();return [h,a].some(x=>YOUTH.test(t(x))||YTEAM.test(t(x)))||YOUTH.test(t(lg));}   // team: U19, W, II, B; league: Youth, Women (never Serie B or Liga II)
-function findGame(m,games){if(m.live&&m.live.espn){const g=games.find(x=>x.id===String(m.live.espn));if(g)return g;}let best=null,sc=0;
+function findGame(m,games){if(m.live&&m.live.espn){const g=games.find(x=>x.id===String(m.live.espn)||x.id==='es'+m.live.espn);/* 4.29 (#477): ESPN ids are es+number */if(g)return g;}let best=null,sc=0;
   const ourY=isYouth(m.home,m.away,m.league);let ko=null;try{ko=m.date?koDate(m,{date:m.date}):null;}catch(e){ko=null;}
   for(const g of games){if(!ourY&&isYouth(g.home,g.away,g.lg))continue;if(ko&&g.ko){const t=new Date(g.ko);if(!isNaN(t)&&Math.abs(t-ko)>150*60e3)continue;}
     const s1=sameTeam(m.home,g.home),s2=sameTeam(m.away,g.away),s=Math.min(s1,s2)*.6+Math.max(s1,s2)*.4;if(Math.min(s1,s2)<0.5)continue;if(s>sc){sc=s;best=g;}}return sc>=0.72?best:null;}
@@ -3294,6 +3294,12 @@ function cardSheet(d,m,vip){openSheet(`<div class="m8sheet">${mvCard(m,d,(d.matc
 const M8L='<div class="m8load"><span class="mvlg" role="img" aria-label="Match Vision"><i class="m"></i><i class="b"></i></span><div class="m8bar"><i></i></div><span>Loading…</span></div>';
 (function(){function fitTop(){const b=document.querySelector('.app-top .bn');if(!b||!b.clientWidth)return;if(b.scrollWidth<=b.clientWidth+1)return;let z=parseFloat(b.style.zoom)||1;while(b.scrollWidth>b.clientWidth+1&&z>.5){z-=.04;b.style.zoom=z;}}setInterval(fitTop,700);window.addEventListener('resize',fitTop);})();
 const _m8re=renderElite;renderElite=function(){const el=$('p-elite');if(!feed||!prem){el.innerHTML=M8L;return;}if(!feed.premium_lock)feed.premium_lock=1;_m8re();};
+/* 4.29 (#478, Philip 16 Dec 15:03 "when I click on VIP, it says loading ... till forever"): the VIP picks were asked
+   once; one failed or stuck request left VIP on Loading for good. Now: asked again every few seconds (4 s, up to 15 s)
+   until they come, never two at once, paused while the app is in the background. */
+(function(){let busy=false,wait=4000,next=0;setInterval(async()=>{if(prem||busy||!feed||document.hidden||Date.now()<next)return;busy=true;
+ try{const ok=await unlockPremium(true);if(ok&&prem){wait=4000;try{refresh(true);}catch(e){try{renderElite();}catch(_){}}}else wait=Math.min(Math.round(wait*1.5),15000);}catch(e){wait=Math.min(Math.round(wait*1.5),15000);}
+ busy=false;next=Date.now()+wait;},1000);})();
 renderHome=function(){const el=$('p-home');if(!feed){el.innerHTML=M8L;return;}const d=pickDay();if(!d){el.innerHTML=M8L;return;}
   const vp=(d.posts||[]).find(x=>x.group==='video');const im=vp&&(vp.images||[])[0];const lk=typeof d.video_link==='string'?d.video_link.trim():'';const id=ytId(lk);
   const th=im?media(im):id?`https://img.youtube.com/vi/${id}/hqdefault.jpg`:'';const td=premDay(d);
