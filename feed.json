@@ -1,6 +1,6 @@
 {
  "app": "Match Vision",
- "updated": "2026-12-18T19:24:24",
+ "updated": "2026-12-18T19:26:40",
  "builder": {
   "busy": false,
   "step": "Finished: 2026-12-18 Friday",
@@ -165,15 +165,19 @@
      "hc": "media/crests/frosinone.png",
      "ac": "media/crests/lazio.png",
      "live": {
-      "st": "LIVE",
-      "min": 90,
+      "st": "FT",
+      "min": null,
       "gh": 2,
       "ga": 6,
       "hh": 0,
       "ha": 2,
       "espn": "1550241",
       "src": "API-Football",
-      "at": "2026-12-18T19:19:40"
+      "at": "2026-12-18T19:24:50",
+      "corners": 9,
+      "cards": 5,
+      "dtries": 1,
+      "done_details": true
      },
      "picks": [
       {
@@ -185,7 +189,7 @@
         "s": "a",
         "v": 1.5
        },
-       "live": null,
+       "live": true,
        "mine": false,
        "why": "Lazio are unbeaten in 15 league matches with 6 wins and 1 draw away, winning both recent meetings."
       },
@@ -197,7 +201,7 @@
         "t": "btts",
         "y": 1
        },
-       "live": null,
+       "live": true,
        "mine": false,
        "why": "Both teams scored in their last 2 meetings; Frosinone scored in 7/8 home games and Lazio 7/7 away."
       },
@@ -210,7 +214,7 @@
         "s": "a",
         "v": 1.5
        },
-       "live": null,
+       "live": true,
        "mine": false,
        "why": "Lazio scored 2+ goals in 5 of 7 away games and Frosinone miss suspended defender Ilario Monterisi."
       }
@@ -514,14 +518,14 @@
      "ac": "media/crests/petro-de-luanda.png",
      "live": {
       "st": "LIVE",
-      "min": 22,
+      "min": 24,
       "gh": 2,
       "ga": 0,
       "hh": 2,
       "ha": 0,
       "espn": "1647690",
       "src": "API-Football",
-      "at": "2026-12-18T19:22:34"
+      "at": "2026-12-18T19:24:50"
      },
      "picks": [
       {
@@ -1237,14 +1241,14 @@
      "ac": "media/crests/corvinul-hunedoara.png",
      "live": {
       "st": "LIVE",
-      "min": 62,
+      "min": 64,
       "gh": 1,
       "ga": 1,
       "hh": 1,
       "ha": 0,
       "espn": "1565335",
       "src": "API-Football",
-      "at": "2026-12-18T19:22:34"
+      "at": "2026-12-18T19:24:50"
      },
      "picks": [
       {
@@ -35575,5 +35579,5 @@
    "n": "Toppicks All On"
   }
  ],
- "priv_h": "970db4efe397"
+ "priv_h": "a82c80a4b318"
 }
