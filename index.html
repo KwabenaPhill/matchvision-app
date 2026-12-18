@@ -18,7 +18,7 @@ window.setInterval=function(fn,ms,...a){if(typeof fn!=='function'||!(ms>=500))re
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<title>Match Vision 4.32</title>
+<title>Match Vision 4.33</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -1350,7 +1350,7 @@ html body .vt2.rl2 .rdots i.rdone{background:#22C55E url("data:image/svg+xml,%3C
 html body .vt2 .vft span{font-size:10.47px!important}
 html body .vt2 .vft em{font-size:12.88px!important;padding:4px 11.5px!important}
 </style>
-<script>window.MV_VER="4.32";</script>
+<script>window.MV_VER="4.33";</script>
 <style id="mv-427">/* 4.27 (Philip 16 Dec 00:52-01:08, his picks, GO 01:08) */
 /* 1 won cards outlined in their OWN colour + glow (style 1): Banker / Single / Rollover MV lime, Telegram Bonus blue, Vision Premium + Top 10 gold */
 html body .bkcard.won.bnd-bk,html body .bkcard.won.bnd-sg{border:2px solid #DFFB51!important;box-shadow:0 0 16px rgba(223,251,81,.30)!important}
@@ -1432,7 +1432,7 @@ new MutationObserver(go).observe(document.documentElement,{childList:true,subtre
 // (after every review, every finished match and the results). The app never sends anything back: the bot is the boss.
 // Live scores: the app asks YOUR API-Football (the same key as the laptop) itself while it is open (3.66).
 // Storage: only keys that start with "mv_app_" (never touches other apps).
-const VERSION='4.32';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.32' (the laptop reads this line for its "APP UPDATED" message)
+const VERSION='4.33';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.33' (the laptop reads this line for its "APP UPDATED" message)
 try{document.getElementById('tver').textContent='v'+VERSION;}catch(e){}
 // 3.51 (Philip, 9 Nov, #MV19/#MV31): Top Picks follow the laptop switch TOPPICKS_ALL_ON (Off = hidden in the app too)
 function tpOn(){try{const x=((typeof feed!=='undefined'&&feed&&feed.settings)||[]).find(s=>s.k==='TOPPICKS_ALL_ON');return !x||x.v!==false;}catch(e){return true;}}
@@ -1481,6 +1481,15 @@ let feed=null,source='',prem=null,premErr='',lastLoad=0;
    says how fresh the scores are. */
 function fetchT(url,opt,ms){const c=new AbortController();const tm=setTimeout(()=>c.abort(),ms||20000);return fetch(url,Object.assign({},opt||{},{signal:c.signal})).finally(()=>clearTimeout(tm));}
 let feedBusy=0,feedOkAt=0,afOkAt=0;
+/* 5.1.0 / app 4.33 (audit P1 P6, Philip 18 Dec 15:47 "No one should see our public anything"): the laptop settings,
+   templates, template pictures and the PIN-locked VIP picks are no longer in the public feed.json. They come from the
+   PRIVATE mailbox (mvapp/private/app.json) with the mailbox key, are kept on this phone, and are read again only when
+   the feed says they changed (priv_h), at most every 2 minutes. */
+const PRIVK=['settings','templates','tabs_help','template','template_check','template_gallery','premium_lock'];let privT=0;
+async function privMerge(j){try{if(!j||!j.priv_h)return;let p=null;try{p=JSON.parse(localStorage.getItem('mv_priv')||'null');}catch(e){}
+  if((!p||p.h!==j.priv_h)&&mbxKey()&&Date.now()-privT>120000){privT=Date.now();const r=await mbx('mvapp/private/app.json',true);
+    if(r.ok){const q=await r.json();if(q&&q.h){p=q;try{localStorage.setItem('mv_priv',JSON.stringify(q));}catch(e){}}}}
+  if(p)PRIVK.forEach(k=>{if(p[k]!==undefined)j[k]=p[k];});}catch(e){}}
 async function loadFeed(quiet){
   if(feedBusy&&Date.now()-feedBusy<35000){if(!quiet)toast('Still loading, one moment…');return;}feedBusy=Date.now();let same=false;const _had=!!feed;
   const _ms=[12000,20000,30000][Math.min(window.__mvTry||0,2)];   /* 4.28 (#473) */
@@ -1489,7 +1498,7 @@ async function loadFeed(quiet){
     // 3.87 (#240): the same feed as the one on screen (checked every 2 minutes) = nothing saved again and nothing redrawn,
     // so a tap never waits for a 1.4 MB save and a full redraw that change nothing
     same=!!(feed&&source==='online'&&j.updated&&feed.updated===j.updated);
-    if(!same){feed=j;source='online';store.set(K.feed,JSON.stringify(j));await unlockPremium(true);}lastLoad=Date.now();feedOkAt=Date.now();if(!quiet)toast('Updated ✓');if(!same)warmPics();}
+    if(!same){await privMerge(j);feed=j;source='online';store.set(K.feed,JSON.stringify(j));await unlockPremium(true);}lastLoad=Date.now();feedOkAt=Date.now();if(!quiet)toast('Updated ✓');if(!same)warmPics();}
   catch(e){if(!feed){const s=store.get(K.feed);if(s){try{feed=JSON.parse(s);source='saved';await unlockPremium(true);}catch(_){}}}if(!quiet)toast(feed?'Slow network: showing the last saved picks, trying again':'No picks yet');if(!feed){setTimeout(()=>{try{window.mvNoNet&&mvNoNet();}catch(_){}},60);clearTimeout(window.__mvRt);window.__mvRt=setTimeout(()=>loadFeed(true),1500);}window.__mvTry=(window.__mvTry||0)+1;}
   finally{feedBusy=0;}
   if(!same||!quiet)refresh(quiet&&_had);}
