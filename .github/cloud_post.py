@@ -237,6 +237,14 @@ def _waits(day, it, ignore=None):
         dep = next((x for x in day.get('posts') or [] if x.get('id') == d), None)
         if dep is not None and not dep.get('posted'):
             return True
+        mins = int(it.get('after_minutes') or 0)       # 5.0.0 (#506, Philip 18 Dec 01:16 "post it like 10 minutes after,
+        if dep is not None and mins and dep.get('posted_at'):   # so that the games will be able to load"): the VIP
+            try:                                        # App post waits N minutes after TODAY'S GAMES went out
+                t0 = datetime.datetime.fromisoformat(str(dep['posted_at']))
+                if datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None) < t0 + datetime.timedelta(minutes=mins):
+                    return True
+            except ValueError:
+                print(f'{it.get("id")}: the time of {d} could not be read ({dep.get("posted_at")}), no wait.')
     return False
 
 
