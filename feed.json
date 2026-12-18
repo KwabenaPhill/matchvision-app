@@ -1,6 +1,6 @@
 {
  "app": "Match Vision",
- "updated": "2026-12-18T21:41:47",
+ "updated": "2026-12-18T21:43:57",
  "builder": {
   "busy": false,
   "step": "Finished: 2026-12-18 Friday",
@@ -109,15 +109,19 @@
      "hc": "media/crests/lecce.png",
      "ac": "media/crests/inter-milan.png",
      "live": {
-      "st": "LIVE",
-      "min": 90,
+      "st": "FT",
+      "min": null,
       "gh": 1,
       "ga": 5,
       "hh": 0,
       "ha": 3,
       "espn": "1550243",
       "src": "API-Football",
-      "at": "2026-12-18T21:35:38"
+      "at": "2026-12-18T21:42:14",
+      "corners": 9,
+      "cards": 0,
+      "dtries": 1,
+      "done_details": true
      },
      "picks": [
       {
@@ -129,7 +133,7 @@
         "o": "o",
         "v": 1.5
        },
-       "live": null,
+       "live": true,
        "mine": false,
        "why": "All 8 Inter away games and 6 of Lecce's 7 home matches saw 2 or more total goals."
       },
@@ -141,7 +145,7 @@
         "t": "win",
         "s": "a"
        },
-       "live": null,
+       "live": true,
        "mine": false,
        "why": "Inter won all 5 recent meetings while Lecce lost 6 of 7 home league matches this season."
       },
@@ -150,7 +154,7 @@
        "odds": 1.62,
        "chance": 0.64,
        "rule": null,
-       "live": null,
+       "live": true,
        "mine": false,
        "why": "Inter won the second half in all 5 recent meetings while Lecce have zero home second-half wins."
       }
@@ -260,15 +264,19 @@
      "hc": "media/crests/antwerp.png",
      "ac": "media/crests/oh-leuven.png",
      "live": {
-      "st": "LIVE",
-      "min": 90,
+      "st": "FT",
+      "min": null,
       "gh": 1,
       "ga": 0,
       "hh": 1,
       "ha": 0,
       "espn": "1558707",
       "src": "API-Football",
-      "at": "2026-12-18T21:33:41"
+      "at": "2026-12-18T21:42:14",
+      "corners": 11,
+      "cards": 7,
+      "dtries": 1,
+      "done_details": true
      },
      "picks": [
       {
@@ -280,7 +288,7 @@
         "o": "o",
         "v": 1.5
        },
-       "live": null,
+       "live": false,
        "mine": false,
        "why": "Seven of Antwerp's 8 home games and 6 of OH Leuven's 8 away trips saw 2 or more total goals."
       },
@@ -292,7 +300,7 @@
         "t": "dc",
         "s": "a"
        },
-       "live": null,
+       "live": false,
        "mine": false,
        "why": "OH Leuven went unbeaten in 8 of 9 matches and won 2-1 at Antwerp recently."
       },
@@ -301,7 +309,7 @@
        "odds": 2.04,
        "chance": 0.61,
        "rule": null,
-       "live": null,
+       "live": false,
        "mine": false,
        "why": "Seven of Antwerp's 8 home matches and 6 of OH Leuven's 8 away peaked after halftime."
       }
@@ -331,14 +339,14 @@
      "ac": "media/crests/sheffield-utd.png",
      "live": {
       "st": "LIVE",
-      "min": 81,
+      "min": 84,
       "gh": 2,
       "ga": 0,
       "hh": 1,
       "ha": 0,
       "espn": "1563345",
       "src": "API-Football",
-      "at": "2026-12-18T21:40:05"
+      "at": "2026-12-18T21:42:14"
      },
      "picks": [
       {
@@ -1082,14 +1090,14 @@
      "ac": "media/crests/difaa-el-jadida.png",
      "live": {
       "st": "LIVE",
-      "min": 78,
+      "min": 80,
       "gh": 2,
       "ga": 0,
       "hh": 0,
       "ha": 0,
       "espn": "1657494",
       "src": "API-Football",
-      "at": "2026-12-18T21:40:05"
+      "at": "2026-12-18T21:42:14"
      },
      "picks": [
       {
@@ -1828,15 +1836,19 @@
      "hc": "media/crests/versailles.png",
      "ac": "media/crests/nantes.png",
      "live": {
-      "st": "LIVE",
-      "min": 90,
+      "st": "FT",
+      "min": null,
       "gh": 3,
       "ga": 0,
       "hh": 2,
       "ha": 0,
       "espn": "1653680",
       "src": "API-Football",
-      "at": "2026-12-18T21:33:41"
+      "at": "2026-12-18T21:42:14",
+      "corners": 5,
+      "cards": 4,
+      "dtries": 1,
+      "done_details": true
      },
      "picks": [
       {
@@ -1848,7 +1860,7 @@
         "o": "u",
         "v": 3.5
        },
-       "live": null,
+       "live": true,
        "mine": false,
        "why": "Six of Versailles's 7 league home games and 6 of Nantes's 7 league away games stayed under 4 goals."
       },
@@ -1860,7 +1872,7 @@
         "t": "dc",
         "s": "a"
        },
-       "live": null,
+       "live": false,
        "mine": false,
        "why": "Nantes play a division higher and arrive unbeaten in 7 straight matches across competitions."
       },
@@ -1872,7 +1884,7 @@
         "t": "btts",
         "y": 0
        },
-       "live": null,
+       "live": true,
        "mine": false,
        "why": "Seven of Versailles's last 8 home games saw at least one team fail to score."
       }
@@ -35276,6 +35288,14 @@
  "bot": "MatchVision707Bot",
  "vip_record": [
   {
+   "date": "2026-12-18",
+   "won": 4,
+   "of": 6,
+   "odds": 3.29,
+   "img": "media/vip/2026-12-18.jpg",
+   "sm": "media/vip/s/2026-12-18.webp"
+  },
+  {
    "date": "2026-12-17",
    "won": 3,
    "of": 5,
@@ -35692,5 +35712,5 @@
    "n": "Toppicks All On"
   }
  ],
- "priv_h": "130b5c250796"
+ "priv_h": "e945e3f169ec"
 }
