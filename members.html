@@ -1350,7 +1350,7 @@ html body .vt2.rl2 .rdots i.rdone{background:#22C55E url("data:image/svg+xml,%3C
 html body .vt2 .vft span{font-size:10.47px!important}
 html body .vt2 .vft em{font-size:12.88px!important;padding:4px 11.5px!important}
 </style>
-<script>window.MV_VER="4.30";</script>
+<script>window.MV_VER="4.31";</script>
 <meta name="robots" content="noindex,nofollow">
 <base href="https://kwabenaphill.github.io/matchvision-app/">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -1530,7 +1530,7 @@ new MutationObserver(go).observe(document.documentElement,{childList:true,subtre
 // (after every review, every finished match and the results). The app never sends anything back: the bot is the boss.
 // Live scores: the app asks YOUR API-Football (the same key as the laptop) itself while it is open (3.66).
 // Storage: only keys that start with "mv_app_" (never touches other apps).
-const VERSION='4.30';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.30' (the laptop reads this line for its "APP UPDATED" message)
+const VERSION='4.31';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.31' (the laptop reads this line for its "APP UPDATED" message)
 try{document.getElementById('tver').textContent='v'+VERSION;}catch(e){}
 // 3.51 (Philip, 9 Nov, #MV19/#MV31): Top Picks follow the laptop switch TOPPICKS_ALL_ON (Off = hidden in the app too)
 function tpOn(){try{const x=((typeof feed!=='undefined'&&feed&&feed.settings)||[]).find(s=>s.k==='TOPPICKS_ALL_ON');return !x||x.v!==false;}catch(e){return true;}}
@@ -3277,7 +3277,9 @@ premTicketHTML=mvTicket;
   const dots=Array.from({length:N},(_,i)=>{const k=i+1;const done=k<n||(k===n&&wonToday);const c=(k===sel&&!done)?'rsel':done?('rdone'+(k===sel?' rsel2':'')):(k===n?'rcur':'');return `<i class="${c}" data-rd="${k}">${k}</i>`;}).join('');
   h=h.replace(/<div class="rdots">[\s\S]*?<\/div>/,`<div class="rdots">${dots}</div>`);
   if(sel>n)h=h.replace(/(<div class="rdots">[\s\S]*?<\/div>)[\s\S]*?(<div class="vmv">)/,`$1<div class="rnog"><b>Day ${sel} · no game yet</b><small>It comes after Day ${n} wins</small></div>$2`);
-  return h.replace('<div class="vt2 rl2">',`<div class="vt2 rl2" data-rdate="${esc(td.date)}">`);}catch(e){return _rb(td);}};
+  /* 4.31 (#516, Philip 18 Dec 03:08: after tapping yesterday's day he could not tap back to today): the day's card can carry
+     more classes (rlwon on a won day), so the date is added whatever classes it has; without it no day button worked */
+  return h.replace(/<div class="vt2 rl2([^"]*)">/,(_,c)=>`<div class="vt2 rl2${c}" data-rdate="${esc(td.date)}">`);}catch(e){return _rb(td);}};
  document.addEventListener('click',e=>{const d=e.target.closest('.vt2.rl2 .rdots i[data-rd]');if(!d)return;e.stopPropagation();e.preventDefault();const card=d.closest('.vt2.rl2');const dt=card&&card.dataset.rdate;if(!dt)return;
   const td=((typeof prem!=='undefined'&&prem&&prem.days)||[]).find(x=>x.date===dt);if(!td)return;const k=+d.dataset.rd;SEL[dt]=(SEL[dt]===k?((td.rollover&&td.rollover.day)||1):k);
   const h=rollHTML(td);if(h)card.outerHTML=h;},true);
