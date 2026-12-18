@@ -1,6 +1,6 @@
 {
  "app": "Match Vision",
- "updated": "2026-12-18T21:53:40",
+ "updated": "2026-12-18T22:23:11",
  "builder": {
   "busy": false,
   "step": "Finished: 2026-12-18 Friday",
@@ -105,7 +105,10 @@
       "THIRD PICK"
      ],
      "postponed": null,
-     "win": null,
+     "win": {
+      "img": "media/wins/2026-12-18-2.jpg",
+      "text": "✅ *Lecce 1-5 Inter Milan*\n\n✔️ Over 1.5 goals\n✔️ Inter to win\n✔️ Inter to win 2nd half\n\n🔥 *3 Of 3 Won*"
+     },
      "hc": "media/crests/lecce.png",
      "ac": "media/crests/inter-milan.png",
      "live": {
@@ -338,15 +341,19 @@
      "hc": "media/crests/west-brom.png",
      "ac": "media/crests/sheffield-utd.png",
      "live": {
-      "st": "LIVE",
-      "min": 90,
+      "st": "FT",
+      "min": null,
       "gh": 2,
       "ga": 0,
       "hh": 1,
       "ha": 0,
       "espn": "1563345",
       "src": "API-Football",
-      "at": "2026-12-18T21:49:46"
+      "at": "2026-12-18T22:13:54",
+      "corners": 8,
+      "cards": 9,
+      "dtries": 1,
+      "done_details": true
      },
      "picks": [
       {
@@ -357,7 +364,7 @@
         "t": "dc",
         "s": "h"
        },
-       "live": null,
+       "live": true,
        "mine": false,
        "why": "West Brom lost just 1 of 10 league home games and went unbeaten in 4 straight meetings."
       },
@@ -370,7 +377,7 @@
         "o": "o",
         "v": 1.5
        },
-       "live": null,
+       "live": true,
        "mine": false,
        "why": "All 5 recent meetings and 8 of Sheffield Utd's 10 away league games saw 2 or more total goals."
       },
@@ -382,7 +389,7 @@
         "t": "btts",
         "y": 1
        },
-       "live": null,
+       "live": false,
        "mine": false,
        "why": "West Brom scored in 9 of 10 home league matches and Sheffield Utd scored in 9/10 away."
       }
@@ -1085,19 +1092,26 @@
       "THIRD PICK"
      ],
      "postponed": null,
-     "win": null,
+     "win": {
+      "img": "media/wins/2026-12-18-15.jpg",
+      "text": "✅ *FUS Rabat 2-0 Difaa EL Jadida*\n\n✔️ Under 3.5 goals\n✔️ FUS Rabat draw no bet\n✔️ BTTS - No\n\n🔥 *3 Of 3 Won*"
+     },
      "hc": "media/crests/fus-rabat.png",
      "ac": "media/crests/difaa-el-jadida.png",
      "live": {
-      "st": "LIVE",
-      "min": 88,
+      "st": "FT",
+      "min": null,
       "gh": 2,
       "ga": 0,
       "hh": 0,
       "ha": 0,
       "espn": "1657494",
       "src": "API-Football",
-      "at": "2026-12-18T21:49:46"
+      "at": "2026-12-18T22:13:54",
+      "corners": 0,
+      "cards": 0,
+      "dtries": 1,
+      "done_details": true
      },
      "picks": [
       {
@@ -1109,7 +1123,7 @@
         "o": "u",
         "v": 3.5
        },
-       "live": null,
+       "live": true,
        "mine": false,
        "why": "All 8 FUS Rabat home matches stayed under 4 goals and the last 2 meetings produced 1 total goal."
       },
@@ -1118,7 +1132,7 @@
        "odds": 1.36,
        "chance": 0.7,
        "rule": null,
-       "live": null,
+       "live": true,
        "mine": false,
        "why": "FUS Rabat lost just 1 of their last 5 meetings while Difaa EL Jadida won only 2 of 8 away trips."
       },
@@ -1130,7 +1144,7 @@
         "t": "btts",
         "y": 0
        },
-       "live": null,
+       "live": true,
        "mine": false,
        "why": "Four of the last 5 meetings and 5 of FUS Rabat's 8 home games featured at least one clean sheet."
       }
@@ -1926,7 +1940,7 @@
       "text": "West Brom or draw",
       "odds": 1.25,
       "p": 80,
-      "won": null,
+      "won": true,
       "void": false
      },
      {
@@ -1935,7 +1949,7 @@
       "text": "Holstein Kiel or draw",
       "odds": 1.36,
       "p": 75,
-      "won": null,
+      "won": false,
       "void": false
      }
     ],
@@ -1961,7 +1975,800 @@
     "WhatsApp": false,
     "Community": false
    },
-   "results": {},
+   "results": {
+    "date": "2026-12-18",
+    "matches": [
+     {
+      "n": 1,
+      "home": "Bayern Munich",
+      "away": "Werder Bremen",
+      "status": "FT",
+      "score": "2-0",
+      "predicted": "3-1",
+      "picks": [
+       {
+        "text": "Over 2.5 goals",
+        "market": "GOALS",
+        "odds": 1.3,
+        "p": 0.79,
+        "won": false
+       },
+       {
+        "text": "BTTS - Yes",
+        "market": "BTTS",
+        "odds": 1.44,
+        "p": 0.7,
+        "won": false
+       },
+       {
+        "text": "Bayern München to win 1st half",
+        "market": "FIRST HALF",
+        "odds": 1.8,
+        "p": 0.57,
+        "won": true
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "home": "Lecce",
+      "away": "Inter Milan",
+      "status": "FT",
+      "score": "1-5",
+      "predicted": "0-3",
+      "picks": [
+       {
+        "text": "Over 1.5 goals",
+        "market": "GOALS",
+        "odds": 1.13,
+        "p": 0.86,
+        "won": true
+       },
+       {
+        "text": "Inter to win",
+        "market": "RESULT",
+        "odds": 1.31,
+        "p": 0.75,
+        "won": true
+       },
+       {
+        "text": "Inter to win 2nd half",
+        "market": "SECOND HALF",
+        "odds": 1.62,
+        "p": 0.64,
+        "won": true
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "home": "Frosinone",
+      "away": "Lazio",
+      "status": "FT",
+      "score": "2-6",
+      "predicted": "1-3",
+      "picks": [
+       {
+        "text": "Lazio +1.5",
+        "market": "RESULT",
+        "odds": 1.14,
+        "p": 0.89,
+        "won": true
+       },
+       {
+        "text": "BTTS - Yes",
+        "market": "BTTS",
+        "odds": 1.33,
+        "p": 0.75,
+        "won": true
+       },
+       {
+        "text": "Lazio over 1.5 goals",
+        "market": "GOALS",
+        "odds": 1.56,
+        "p": 0.65,
+        "won": true
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "home": "Antwerp",
+      "away": "OH Leuven",
+      "status": "FT",
+      "score": "1-0",
+      "predicted": "1-2",
+      "picks": [
+       {
+        "text": "Over 1.5 goals",
+        "market": "GOALS",
+        "odds": 1.22,
+        "p": 0.83,
+        "won": false
+       },
+       {
+        "text": "OH Leuven or draw",
+        "market": "RESULT",
+        "odds": 1.55,
+        "p": 0.68,
+        "won": false
+       },
+       {
+        "text": "Highest scoring half: 2nd half",
+        "market": "SECOND HALF",
+        "odds": 2.04,
+        "p": 0.61,
+        "won": false
+       }
+      ]
+     },
+     {
+      "n": 5,
+      "home": "West Brom",
+      "away": "Sheffield Utd",
+      "status": "FT",
+      "score": "2-0",
+      "predicted": "2-1",
+      "picks": [
+       {
+        "text": "West Brom or draw",
+        "market": "RESULT",
+        "odds": 1.25,
+        "p": 0.8,
+        "won": true
+       },
+       {
+        "text": "Over 1.5 goals",
+        "market": "GOALS",
+        "odds": 1.34,
+        "p": 0.74,
+        "won": true
+       },
+       {
+        "text": "BTTS - Yes",
+        "market": "BTTS",
+        "odds": 1.84,
+        "p": 0.58,
+        "won": false
+       }
+      ]
+     },
+     {
+      "n": 6,
+      "home": "Amed",
+      "away": "Göztepe",
+      "status": "FT",
+      "score": "3-0",
+      "predicted": "2-1",
+      "picks": [
+       {
+        "text": "Over 1.5 goals",
+        "market": "GOALS",
+        "odds": 1.26,
+        "p": 0.82,
+        "won": true
+       },
+       {
+        "text": "BTTS - Yes",
+        "market": "BTTS",
+        "odds": 1.62,
+        "p": 0.67,
+        "won": false
+       },
+       {
+        "text": "Highest scoring half: 2nd half",
+        "market": "SECOND HALF",
+        "odds": 2.05,
+        "p": 0.59,
+        "won": false
+       }
+      ]
+     },
+     {
+      "n": 7,
+      "home": "Kasımpaşa",
+      "away": "Fenerbahçe",
+      "status": "FT",
+      "score": "0-0",
+      "predicted": "1-2",
+      "picks": [
+       {
+        "text": "Over 1.5 goals",
+        "market": "GOALS",
+        "odds": 1.17,
+        "p": 0.85,
+        "won": false
+       },
+       {
+        "text": "Fenerbahçe to win",
+        "market": "RESULT",
+        "odds": 1.5,
+        "p": 0.66,
+        "won": false
+       },
+       {
+        "text": "BTTS - Yes",
+        "market": "BTTS",
+        "odds": 1.67,
+        "p": 0.62,
+        "won": false
+       }
+      ]
+     },
+     {
+      "n": 8,
+      "home": "ES Tunis",
+      "away": "Petro de Luanda",
+      "status": "FT",
+      "score": "4-3",
+      "predicted": "1-0",
+      "picks": [
+       {
+        "text": "ES Tunis draw no bet",
+        "market": "RESULT",
+        "odds": 1.17,
+        "p": 0.86,
+        "won": true
+       },
+       {
+        "text": "Under 2.5 goals",
+        "market": "GOALS",
+        "odds": 1.53,
+        "p": 0.68,
+        "won": false
+       },
+       {
+        "text": "BTTS - No",
+        "market": "BTTS",
+        "odds": 1.57,
+        "p": 0.64,
+        "won": false
+       }
+      ]
+     },
+     {
+      "n": 9,
+      "home": "Istra 1961",
+      "away": "NK Osijek",
+      "status": "FT",
+      "score": "1-3",
+      "predicted": "2-1",
+      "picks": [
+       {
+        "text": "Over 1.5 goals",
+        "market": "GOALS",
+        "odds": 1.22,
+        "p": 0.82,
+        "won": true
+       },
+       {
+        "text": "Istra 1961 draw no bet",
+        "market": "RESULT",
+        "odds": 1.5,
+        "p": 0.69,
+        "won": false
+       },
+       {
+        "text": "BTTS - Yes",
+        "market": "BTTS",
+        "odds": 1.62,
+        "p": 0.6,
+        "won": true
+       }
+      ]
+     },
+     {
+      "n": 10,
+      "home": "Energie Cottbus",
+      "away": "Holstein Kiel",
+      "status": "FT",
+      "score": "1-0",
+      "predicted": "1-2",
+      "picks": [
+       {
+        "text": "Over 1.5 goals",
+        "market": "GOALS",
+        "odds": 1.16,
+        "p": 0.84,
+        "won": false
+       },
+       {
+        "text": "Holstein Kiel or draw",
+        "market": "RESULT",
+        "odds": 1.36,
+        "p": 0.75,
+        "won": false
+       },
+       {
+        "text": "Highest scoring half: 2nd half",
+        "market": "SECOND HALF",
+        "odds": 2.0,
+        "p": 0.57,
+        "won": true
+       }
+      ]
+     },
+     {
+      "n": 11,
+      "home": "1. FC Nürnberg",
+      "away": "VfL Osnabrück",
+      "status": "FT",
+      "score": "2-2",
+      "predicted": "2-1",
+      "picks": [
+       {
+        "text": "Over 1.5 goals",
+        "market": "GOALS",
+        "odds": 1.2,
+        "p": 0.81,
+        "won": true
+       },
+       {
+        "text": "1. FC Nürnberg draw no bet",
+        "market": "RESULT",
+        "odds": 1.4,
+        "p": 0.72,
+        "won": true,
+        "void": true
+       },
+       {
+        "text": "1. FC Nürnberg to win 2nd half",
+        "market": "SECOND HALF",
+        "odds": 2.1,
+        "p": 0.55,
+        "won": false
+       }
+      ]
+     },
+     {
+      "n": 12,
+      "home": "Hellas Verona",
+      "away": "Cremonese",
+      "status": "FT",
+      "score": "2-2",
+      "predicted": "2-1",
+      "picks": [
+       {
+        "text": "Hellas Verona or draw",
+        "market": "RESULT",
+        "odds": 1.25,
+        "p": 0.78,
+        "won": true
+       },
+       {
+        "text": "Over 1.5 goals",
+        "market": "GOALS",
+        "odds": 1.27,
+        "p": 0.75,
+        "won": true
+       },
+       {
+        "text": "BTTS - Yes",
+        "market": "BTTS",
+        "odds": 1.75,
+        "p": 0.59,
+        "won": true
+       }
+      ]
+     },
+     {
+      "n": 13,
+      "home": "Al Khaleej Saihat",
+      "away": "Al Diriyah",
+      "status": "FT",
+      "score": "1-5",
+      "predicted": "2-1",
+      "picks": [
+       {
+        "text": "Over 1.5 goals",
+        "market": "GOALS",
+        "odds": 1.19,
+        "p": 0.82,
+        "won": true
+       },
+       {
+        "text": "Al Khaleej Saihat or draw",
+        "market": "RESULT",
+        "odds": 1.5,
+        "p": 0.67,
+        "won": false
+       },
+       {
+        "text": "BTTS - Yes",
+        "market": "BTTS",
+        "odds": 1.53,
+        "p": 0.64,
+        "won": true
+       }
+      ]
+     },
+     {
+      "n": 14,
+      "home": "Al Taawon",
+      "away": "Al-Faisaly FC",
+      "status": "FT",
+      "score": "2-0",
+      "predicted": "2-1",
+      "picks": [
+       {
+        "text": "Al Taawon or draw",
+        "market": "RESULT",
+        "odds": 1.29,
+        "p": 0.76,
+        "won": true
+       },
+       {
+        "text": "Over 1.5 goals",
+        "market": "GOALS",
+        "odds": 1.26,
+        "p": 0.73,
+        "won": true
+       },
+       {
+        "text": "BTTS - Yes",
+        "market": "BTTS",
+        "odds": 1.73,
+        "p": 0.58,
+        "won": false
+       }
+      ]
+     },
+     {
+      "n": 15,
+      "home": "FUS Rabat",
+      "away": "Difaa EL Jadida",
+      "status": "FT",
+      "score": "2-0",
+      "predicted": "1-0",
+      "picks": [
+       {
+        "text": "Under 3.5 goals",
+        "market": "GOALS",
+        "odds": 1.2,
+        "p": 0.81,
+        "won": true
+       },
+       {
+        "text": "FUS Rabat draw no bet",
+        "market": "RESULT",
+        "odds": 1.36,
+        "p": 0.7,
+        "won": true
+       },
+       {
+        "text": "BTTS - No",
+        "market": "BTTS",
+        "odds": 1.8,
+        "p": 0.56,
+        "won": true
+       }
+      ]
+     },
+     {
+      "n": 16,
+      "home": "Hapoel Katamon",
+      "away": "Hapoel Petah Tikva",
+      "status": "FT",
+      "score": "0-1",
+      "predicted": "1-0",
+      "picks": [
+       {
+        "text": "Hapoel Katamon or draw",
+        "market": "RESULT",
+        "odds": 1.33,
+        "p": 0.78,
+        "won": false
+       },
+       {
+        "text": "Under 3.5 goals",
+        "market": "GOALS",
+        "odds": 1.3,
+        "p": 0.74,
+        "won": true
+       },
+       {
+        "text": "BTTS - No",
+        "market": "BTTS",
+        "odds": 1.95,
+        "p": 0.55,
+        "won": true
+       }
+      ]
+     },
+     {
+      "n": 17,
+      "home": "Farul Constanta",
+      "away": "Arges Pitesti",
+      "status": "FT",
+      "score": "3-1",
+      "predicted": "0-1",
+      "picks": [
+       {
+        "text": "Arges Pitesti +1.5",
+        "market": "RESULT",
+        "odds": 1.26,
+        "p": 0.79,
+        "won": false
+       },
+       {
+        "text": "Under 3.5 goals",
+        "market": "GOALS",
+        "odds": 1.3,
+        "p": 0.74,
+        "won": false
+       },
+       {
+        "text": "BTTS - No",
+        "market": "BTTS",
+        "odds": 2.0,
+        "p": 0.55,
+        "won": false
+       }
+      ]
+     },
+     {
+      "n": 18,
+      "home": "CFR 1907 Cluj",
+      "away": "Corvinul Hunedoara",
+      "status": "FT",
+      "score": "1-1",
+      "predicted": "0-2",
+      "picks": [
+       {
+        "text": "Corvinul Hunedoara to score",
+        "market": "GOALS",
+        "odds": 1.21,
+        "p": 0.82,
+        "won": true
+       },
+       {
+        "text": "Corvinul Hunedoara or draw",
+        "market": "RESULT",
+        "odds": 1.4,
+        "p": 0.76,
+        "won": true
+       },
+       {
+        "text": "Under 1.5 goals 1st half",
+        "market": "FIRST HALF",
+        "odds": 1.53,
+        "p": 0.69,
+        "won": true
+       }
+      ]
+     },
+     {
+      "n": 19,
+      "home": "Olympique Akbou",
+      "away": "ES Setif",
+      "status": "FT",
+      "score": "2-1",
+      "predicted": "1-0",
+      "picks": [
+       {
+        "text": "Olympique Akbou or draw",
+        "market": "RESULT",
+        "odds": 1.25,
+        "p": 0.83,
+        "won": true
+       },
+       {
+        "text": "Under 2.5 goals",
+        "market": "GOALS",
+        "odds": 1.36,
+        "p": 0.77,
+        "won": false
+       },
+       {
+        "text": "Draw 1st half",
+        "market": "FIRST HALF",
+        "odds": 1.83,
+        "p": 0.59,
+        "won": false
+       }
+      ]
+     },
+     {
+      "n": 20,
+      "home": "CS Constantine",
+      "away": "MC Oran",
+      "status": "FT",
+      "score": "1-0",
+      "predicted": "1-0",
+      "picks": [
+       {
+        "text": "Under 3.5 goals",
+        "market": "GOALS",
+        "odds": 1.14,
+        "p": 0.85,
+        "won": true
+       },
+       {
+        "text": "CS Constantine draw no bet",
+        "market": "RESULT",
+        "odds": 1.36,
+        "p": 0.72,
+        "won": true
+       },
+       {
+        "text": "BTTS - No",
+        "market": "BTTS",
+        "odds": 1.57,
+        "p": 0.65,
+        "won": true
+       }
+      ]
+     },
+     {
+      "n": 21,
+      "home": "JS Saoura",
+      "away": "Témouchent",
+      "status": "FT",
+      "score": "4-1",
+      "predicted": "1-0",
+      "picks": [
+       {
+        "text": "JS Saoura draw no bet",
+        "market": "RESULT",
+        "odds": 1.22,
+        "p": 0.83,
+        "won": true
+       },
+       {
+        "text": "Under 2.5 goals",
+        "market": "GOALS",
+        "odds": 1.44,
+        "p": 0.76,
+        "won": false
+       },
+       {
+        "text": "Draw 1st half",
+        "market": "FIRST HALF",
+        "odds": 1.97,
+        "p": 0.61,
+        "won": false
+       }
+      ]
+     },
+     {
+      "n": 22,
+      "home": "Nice",
+      "away": "Toulouse",
+      "status": "FT",
+      "score": "3-1",
+      "predicted": "1-2",
+      "picks": [
+       {
+        "text": "Over 1.5 goals",
+        "market": "GOALS",
+        "odds": 1.2,
+        "p": 0.82,
+        "won": true
+       },
+       {
+        "text": "BTTS - Yes",
+        "market": "BTTS",
+        "odds": 1.57,
+        "p": 0.67,
+        "won": true
+       },
+       {
+        "text": "Toulouse or draw",
+        "market": "RESULT",
+        "odds": 1.72,
+        "p": 0.6,
+        "won": false
+       }
+      ]
+     },
+     {
+      "n": 23,
+      "home": "Reims",
+      "away": "Rouen",
+      "status": "FT",
+      "score": "2-2",
+      "predicted": "2-0",
+      "picks": [
+       {
+        "text": "Reims to score",
+        "market": "GOALS",
+        "odds": 1.17,
+        "p": 0.83,
+        "won": true
+       },
+       {
+        "text": "Under 1.5 goals 1st half",
+        "market": "FIRST HALF",
+        "odds": 1.5,
+        "p": 0.67,
+        "won": true
+       },
+       {
+        "text": "Reims to win",
+        "market": "RESULT",
+        "odds": 1.74,
+        "p": 0.58,
+        "won": false
+       }
+      ]
+     },
+     {
+      "n": 24,
+      "home": "Bayonne",
+      "away": "Angers",
+      "status": "FT",
+      "score": "3-0",
+      "predicted": "0-2",
+      "picks": [
+       {
+        "text": "Angers draw no bet",
+        "market": "RESULT",
+        "odds": 1.22,
+        "p": 0.79,
+        "won": false
+       },
+       {
+        "text": "Under 3.5 goals",
+        "market": "GOALS",
+        "odds": 1.32,
+        "p": 0.72,
+        "won": true
+       },
+       {
+        "text": "BTTS - No",
+        "market": "BTTS",
+        "odds": 1.91,
+        "p": 0.56,
+        "won": true
+       }
+      ]
+     },
+     {
+      "n": 25,
+      "home": "Versailles",
+      "away": "Nantes",
+      "status": "FT",
+      "score": "3-0",
+      "predicted": "0-1",
+      "picks": [
+       {
+        "text": "Under 3.5 goals",
+        "market": "GOALS",
+        "odds": 1.33,
+        "p": 0.76,
+        "won": true
+       },
+       {
+        "text": "Nantes or draw",
+        "market": "RESULT",
+        "odds": 1.37,
+        "p": 0.7,
+        "won": false
+       },
+       {
+        "text": "BTTS - No",
+        "market": "BTTS",
+        "odds": 2.0,
+        "p": 0.55,
+        "won": true
+       }
+      ]
+     }
+    ],
+    "checked": "2026-12-18T22:17:44",
+    "banker": {
+     "total": 1.71,
+     "won": true
+    },
+    "won": 44,
+    "lost": 31,
+    "waiting": 0,
+    "pick1": [
+     18,
+     25
+    ],
+    "correct_scores": 1
+   },
    "video_link": "https://youtu.be/aGhIIsI01kU",
    "posts": [
     {
@@ -2103,6 +2910,29 @@
      },
      "ready": true,
      "at": "2026-12-17T21:00"
+    },
+    {
+     "id": "win1",
+     "group": "results",
+     "title": "18/25 results (style 6)",
+     "when": "23:45",
+     "images": [
+      "media/2026-12-18/win-1.jpg"
+     ],
+     "texts": {
+      "tg": "✅ Friday Results | 18 December\nMatch Vision\n\n🔥 18 Of 25 Safest Picks Won\n✅ Banker 1.71 Won\n\nTomorrow's Games 👇\nhttps://www.youtube.com/@MatchVision707",
+      "wa": "✅ *Friday Results | 18 December*\nMatch Vision\n\n🔥 18 Of 25 Safest Picks Won\n✅ Banker 1.71 Won\n\n*Tomorrow's Games* 👇\nhttps://t.me/matchvision707",
+      "x": "✅ Friday Results | 18 December\nMatch Vision\n\n🔥 18 Of 25 Safest Picks Won\n\n📲 All picks: link in bio\n\n#MatchVision #Bundesliga #SerieA #FootballPredictions",
+      "ig": "✅ Friday Results | 18 December\nMatch Vision\n\n🔥 18 Of 25 Safest Picks Won\n✅ Banker 1.71 Won\n\nTomorrow's Games 👇\nhttps://t.me/matchvision707\n\n#matchvision #bundesliga #seriea #footballreels #footballpredictions",
+      "th": "✅ Friday Results | 18 December\nMatch Vision\n\n🔥 18 Of 25 Safest Picks Won\n✅ Banker 1.71 Won\n\nTomorrow's Games 👇\nhttps://www.youtube.com/@MatchVision707",
+      "yt": "✅ 18 Of 25 Won | Friday 18 December\nMatch Vision\n\nMore Winning Picks Coming Tomorrow. Subscribe And Turn On The Bell 🔔"
+     },
+     "auto": {
+      "tg": false
+     },
+     "note": "",
+     "ready": true,
+     "at": "2026-12-18T23:45"
     },
     {
      "id": "bkwon",
@@ -35062,36 +35892,36 @@
  ],
  "win_rate": {
   "DC": {
-   "won": 488,
-   "of": 690
+   "won": 493,
+   "of": 701
   },
   "U3.5": {
-   "won": 274,
-   "of": 371
+   "won": 279,
+   "of": 377
   },
   "TEAM": {
-   "won": 467,
-   "of": 625
+   "won": 470,
+   "of": 628
   },
   "BTTS-Y": {
-   "won": 270,
-   "of": 466
+   "won": 275,
+   "of": 476
   },
   "WIN": {
-   "won": 315,
-   "of": 430
+   "won": 316,
+   "of": 433
   },
   "O2.5": {
    "won": 171,
-   "of": 234
+   "of": 235
   },
   "O1.5": {
-   "won": 434,
-   "of": 548
+   "won": 443,
+   "of": 560
   },
   "BTTS-N": {
-   "won": 116,
-   "of": 201
+   "won": 121,
+   "of": 208
   },
   "O0.5 1st half": {
    "won": 94,
@@ -35143,7 +35973,7 @@
   },
   "U2.5": {
    "won": 42,
-   "of": 69
+   "of": 72
   },
   "U4.5 cards": {
    "won": 2,
@@ -35162,8 +35992,8 @@
    "of": 125
   },
   "U1.5 1st half": {
-   "won": 75,
-   "of": 112
+   "won": 77,
+   "of": 114
   },
   "O4.5 cards": {
    "won": 6,
@@ -35226,8 +36056,8 @@
    "of": 17
   },
   "RESULT": {
-   "won": 135,
-   "of": 183
+   "won": 141,
+   "of": 192
   },
   "U3.5 cards": {
    "won": 0,
@@ -35238,12 +36068,12 @@
    "of": 1
   },
   "SECOND HALF": {
-   "won": 18,
-   "of": 29
+   "won": 20,
+   "of": 34
   },
   "FIRST HALF": {
-   "won": 10,
-   "of": 15
+   "won": 11,
+   "of": 18
   },
   "COMBOS": {
    "won": 1,
@@ -35254,7 +36084,7 @@
    "of": 1
   }
  },
- "banker_streak": 0,
+ "banker_streak": 1,
  "version": "5.2.3",
  "short_names": {
   "Manchester City": "Man City",
@@ -35714,5 +36544,5 @@
    "n": "Toppicks All On"
   }
  ],
- "priv_h": "8d7c3859be7e"
+ "priv_h": "3834b0fb7f72"
 }
