@@ -9,12 +9,12 @@
 // Logos and pictures are saved on the phone the first time they show, so they always come, even on weak internet.
 // feed.json is still fetched fresh by the app itself (it already shows the last saved picks first).
 // Videos and other websites' files are never kept here (only Google's fonts, so the letters show at once).
-// Match Vision app 4.33 (18 Dec audit P1 P6: private parts from the mailbox only); was 4.32 (18 Dec #511 #514 #518 #503): pick cards without the grey band, deep ash lost cross, Games card with crests, profit line in parts.
+// Match Vision app 4.34 (18 Dec #524 no blink, #525 PREDICTED one line, #526 red Live); 4.33 (18 Dec audit P1 P6: private parts from the mailbox only); was 4.32 (18 Dec #511 #514 #518 #503): pick cards without the grey band, deep ash lost cross, Games card with crests, profit line in parts.
 // Match Vision app 4.31 (18 Dec #516): Rollover day buttons work again after tapping a won day.
 // Match Vision app 4.30 (16 Dec #480): update first on open, LIVE / REFRESH bar.
 // Match Vision app 4.29 (16 Dec #477 #478): VIP asked again until it comes; ESPN live games matched by id.
 // Match Vision app 4.21 (15 Dec #430): members Ranked rows no longer shrink to circles.
-const VERSION = '4.33';
+const VERSION = '4.34';
 const CACHE = 'mv-app-' + VERSION;          // the app itself (renewed with every version)
 const PICS = 'mv-pics';                      // logos + pictures (kept between versions)
 const FONTS = 'mv-fonts';                    // Inter / Outfit letters from Google (kept between versions)
