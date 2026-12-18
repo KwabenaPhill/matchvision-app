@@ -1350,7 +1350,7 @@ html body .vt2.rl2 .rdots i.rdone{background:#22C55E url("data:image/svg+xml,%3C
 html body .vt2 .vft span{font-size:10.47px!important}
 html body .vt2 .vft em{font-size:12.88px!important;padding:4px 11.5px!important}
 </style>
-<script>window.MV_VER="4.34";</script>
+<script>window.MV_VER="4.35";</script>
 <meta name="robots" content="noindex,nofollow">
 <base href="https://kwabenaphill.github.io/matchvision-app/">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -1530,7 +1530,7 @@ new MutationObserver(go).observe(document.documentElement,{childList:true,subtre
 // (after every review, every finished match and the results). The app never sends anything back: the bot is the boss.
 // Live scores: the app asks YOUR API-Football (the same key as the laptop) itself while it is open (3.66).
 // Storage: only keys that start with "mv_app_" (never touches other apps).
-const VERSION='4.34';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.34' (the laptop reads this line for its "APP UPDATED" message)
+const VERSION='4.35';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.35' (the laptop reads this line for its "APP UPDATED" message)
 try{document.getElementById('tver').textContent='v'+VERSION;}catch(e){}
 // 3.51 (Philip, 9 Nov, #MV19/#MV31): Top Picks follow the laptop switch TOPPICKS_ALL_ON (Off = hidden in the app too)
 function tpOn(){try{const x=((typeof feed!=='undefined'&&feed&&feed.settings)||[]).find(s=>s.k==='TOPPICKS_ALL_ON');return !x||x.v!==false;}catch(e){return true;}}
@@ -3018,7 +3018,7 @@ window.__mv={styled,xParts,get feed(){return feed;},showTab,openDay,bigCard,open
   const P=document.createElement('b');P.className='pvpk';P.textContent=pk.textContent.trim();
   const T=document.createElement('span');T.className='pvtm';T.innerHTML=tm.innerHTML;T.querySelectorAll('.pill,.cpill').forEach(x=>x.remove());
   const h=document.createElement('span');h.className='pvhd';h.append(T);
-  if(ti){const I=ti.cloneNode(true);I.classList.add('pvti');const t=I.textContent.trim();if(/^LIVE/.test(t))I.textContent='● '+t.replace(/^LIVE\s*/,'');else if(t==='HT'){I.classList.remove('live');I.classList.add('pvht');}else if(/^FT/.test(t))I.classList.add('pvft');h.append(I);}
+  if(ti){const I=ti.cloneNode(true);I.classList.add('pvti');const t=I.textContent.trim();if(/^LIVE/.test(t))I.textContent=t.replace(/^LIVE\s*/,'');else if(t==='HT'){I.classList.remove('live');I.classList.add('pvht');}else if(/^FT/.test(t))I.classList.add('pvft');h.append(I);}
   if(pc){const C=pc.cloneNode(true);C.classList.remove('rfe');C.classList.add('pvpc');h.append(C);}
   const bx=document.createElement('span');bx.className='pvb';const l1=document.createElement('span');l1.className='pvl1';l1.append(P);bx.append(l1);
   const t=r.querySelector(':scope>.t'),rf=r.querySelector(':scope>.rfc');if(t)t.replaceWith(bx);if(rf)rf.remove();r.prepend(h);
@@ -3128,7 +3128,7 @@ matchCard=mg5Card;
   const kind=/BANKER/.test(t)?'bk':/TELEGRAM/.test(t)?'tg':/SINGLE OF THE DAY/.test(t)?'sg':/TOP 10/.test(t)?'t10':'';if(!kind)return;
   const pill=h.querySelector('.pill');let ps=pill?pill.textContent.trim():'';
   /* 4.25 #446 (Philip 15 Dec 21:44 "All the cards, the slips ... if it wins, you have to show the WON there. If it is ongoing, show waiting", preview OK + GO 21:48): the top line of every slip card says WAITING while it plays, WON (the green 4.22 pill) when every pick won, ✖ LOST like the banker when a pick lost */
-  if(kind!=='t10'){const lg=[...c.querySelectorAll('.leg')];const wn=lg.filter(x=>x.matches('.won,.vw')).length,ls=lg.filter(x=>x.matches('.lost')).length;if(lg.length)ps=ls?'\u2716 LOST':wn===lg.length?'WON':'WAITING';}const r=c.querySelector('.bkr[data-dk]');
+  if(kind!=='t10'){const lg=[...c.querySelectorAll('.leg')];const wn=lg.filter(x=>x.matches('.won,.vw')).length,ls=lg.filter(x=>x.matches('.lost')||!!x.closest('.pklost')).length;if(lg.length)ps=ls?'\u2716 LOST':wn===lg.length?'WON':'WAITING';}const r=c.querySelector('.bkr[data-dk]');
   const dk=(r&&r.dataset.dk)||(typeof today==='function'?today():'');const dt=dk?new Date(dk+'T12:00:00'):null;
   const odds=kind==='bk'?(t.match(/(\d+\.\d+)\s*ODDS/)||[])[1]:kind==='tg'?(t.match(/BONUS\s*(\d+\.\d{2})/)||[])[1]:kind==='sg'?((c.querySelector('.bkr .o')||{}).textContent||'').trim():'';
   const mm=ps.match(/^(\d+)\/(\d+)\s*WON/i);const allw=(mm&&+mm[2]>0&&mm[1]===mm[2])||/^(\u2714\s*)?WON$/i.test(ps);   /* 4.22 #436: '✔ WON' is won too */
@@ -3516,6 +3516,12 @@ html body .m8chips button[data-gf=live] i{color:#FF453A!important}
 html body .m8chips button[data-gf=live].on{background:#FF3B30!important;border-color:#FF3B30!important;color:#fff!important}
 html body .m8chips button[data-gf=live].on i{color:#fff!important}
 html body .mg5 .s518.lv,html body .mg5 .s518.ht{background:#FF3B30!important;color:#fff!important}
+</style>
+<style id="mv-435s">
+/* 4.35 #538 (Philip 18 Dec 20:07 "they should all use the same lost, like the Telegram lost"): every LOST tag = the
+   Telegram bonus LOST: dark pill, thin dark line, white cross and white words (each keeps its own size) */
+html body .pill.lost,html body .dpill.lost,html body .vt2 .vsub .vst.lost,html body .vt2 .tsh .sl,html body .vtk .tsh em.l{background:#1C1C1F!important;border:1px solid #222226!important;color:#fff!important}
+html body .vt2 .tsh .sl:before,html body .vtk .tsh em.l:before{content:'\2716  ';}
 </style>
 </body>
 </html>
