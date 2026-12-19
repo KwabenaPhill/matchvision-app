@@ -1350,7 +1350,17 @@ html body .vt2.rl2 .rdots i.rdone{background:#22C55E url("data:image/svg+xml,%3C
 html body .vt2 .vft span{font-size:10.47px!important}
 html body .vt2 .vft em{font-size:12.88px!important;padding:4px 11.5px!important}
 </style>
-<script>window.MV_VER="4.36";</script>
+<style>/* 4.37 #556 (Philip 19 Dec 13:53 "No glitch, everything should run smoothly and fast"): the app opens with everything
+   already in place: no fade or slide on open (the tap moves stay) */
+@keyframes pageIn{from{opacity:1}to{opacity:1}}@keyframes cardIn{from{opacity:1}to{opacity:1}}</style>
+<script>window.MV_VER="4.37";</script>
+<script>/* 4.37 #556: every picture keeps its space while it loads (its shape is remembered on the phone the first time it shows) */
+(function(){var R={};try{R=JSON.parse(localStorage.getItem('mvPicR')||'{}')||{};}catch(e){}var key=function(s){return String(s||'').split('?')[0].slice(-160);};
+function put(im){try{var r=R[key(im.getAttribute('src'))];if(r&&!im.style.aspectRatio)im.style.aspectRatio=r;}catch(e){}}var sv=0;
+document.addEventListener('load',function(e){var im=e.target;if(!im||im.tagName!=='IMG'||!im.naturalWidth)return;var k=key(im.getAttribute('src'));var r=im.naturalWidth+'/'+im.naturalHeight;
+ if(R[k]!==r){R[k]=r;var ks=Object.keys(R);if(ks.length>600)delete R[ks[0]];clearTimeout(sv);sv=setTimeout(function(){try{localStorage.setItem('mvPicR',JSON.stringify(R));}catch(x){}},800);}},true);
+try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var a=ms[i].addedNodes;for(var j=0;j<a.length;j++){var n=a[j];if(n.nodeType!==1)continue;if(n.tagName==='IMG')put(n);else if(n.querySelectorAll){var l=n.querySelectorAll('img');for(var q=0;q<l.length;q++)put(l[q]);}}}}).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}})();</script>
+
 <meta name="robots" content="noindex,nofollow">
 <base href="https://kwabenaphill.github.io/matchvision-app/">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -1491,10 +1501,16 @@ new MutationObserver(go).observe(document.documentElement,{childList:true,subtre
   var join='<a href="https://matchvision707.com/vip/" target="_blank" rel="noopener">Join Vision Premium</a>';
   var openBot='<a href="https://t.me/MatchVision707Bot" target="_blank" rel="noopener">Open the Match Vision bot</a>';
   if(!W||!W.initData){shut('The VIP App opens from the VISION PREMIUM channel in Telegram, for members.',join);return;}
+  /* 4.37 #554 (Philip 19 Dec 13:48 "When you open and come back, it blinks"): the same Telegram member already checked on
+     this phone opens at once (no gate flash); the check still runs every open and closes the app if the VIP has ended */
+  var g0=document.getElementById('mvGate'),uid='';try{uid=String(W.initDataUnsafe&&W.initDataUnsafe.user&&W.initDataUnsafe.user.id||'');}catch(e){}
+  var mem=null;try{mem=JSON.parse(localStorage.getItem('mvMem')||'null');}catch(e){}
+  if(g0&&uid&&mem&&String(mem.id)===uid&&Date.now()-(+mem.at||0)<7*864e5)g0.style.display='none';
+  var _shut=shut;shut=function(m,b){try{localStorage.removeItem('mvMem');localStorage.removeItem('mvPremS');}catch(e){}if(g0)g0.style.display='';_shut(m,b);};
   (function chk(){var _c=new AbortController();var _tm=setTimeout(function(){_c.abort();},12000);fetch(MV_API+'/api/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:W.initData}),cache:'no-store',signal:_c.signal})
     .finally(function(){clearTimeout(_tm);})
     .then(function(r){return r.json();}).then(function(j){
-      if(j&&j.member){var g=document.getElementById('mvGate');g.parentNode.removeChild(g);
+      if(j&&j.member){try{if(uid)localStorage.setItem('mvMem',JSON.stringify({id:uid,at:Date.now()}));}catch(e){}var g=document.getElementById('mvGate');if(g)g.parentNode.removeChild(g);
         var t=document.querySelector('.topr');if(t&&!document.querySelector('.vipbadge')){var b=document.createElement('span');b.className='vipbadge';b.textContent='👑 VIP MEMBER';t.appendChild(b);}
       }else shut((j&&j.name?j.name+', y':'Y')+'our Vision Premium is not active. Join to get today\'s VIP slips, all predictions and live scores.',join);
     }).catch(function(){window.__mvnf=(window.__mvnf||0)+1;if(window.__mvnf>=4&&document.getElementById('mvGate')){txt.textContent='Slow connection. Still trying…';bt.innerHTML='<a href="#" id="mvRetry">Try again</a>';var a=document.getElementById('mvRetry');if(a)a.onclick=function(e){e.preventDefault();txt.textContent='Loading…';bt.innerHTML='';chk();};}setTimeout(chk,1500);});})();   /* 4.28 (#473): asked again after 1.5 s. 13 Dec 12:07: a slow network keeps loading, no message */
@@ -1530,7 +1546,7 @@ new MutationObserver(go).observe(document.documentElement,{childList:true,subtre
 // (after every review, every finished match and the results). The app never sends anything back: the bot is the boss.
 // Live scores: the app asks YOUR API-Football (the same key as the laptop) itself while it is open (3.66).
 // Storage: only keys that start with "mv_app_" (never touches other apps).
-const VERSION='4.36';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.36' (the laptop reads this line for its "APP UPDATED" message)
+const VERSION='4.37';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.37' (the laptop reads this line for its "APP UPDATED" message)
 try{document.getElementById('tver').textContent='v'+VERSION;}catch(e){}
 // 3.51 (Philip, 9 Nov, #MV19/#MV31): Top Picks follow the laptop switch TOPPICKS_ALL_ON (Off = hidden in the app too)
 function tpOn(){try{const x=((typeof feed!=='undefined'&&feed&&feed.settings)||[]).find(s=>s.k==='TOPPICKS_ALL_ON');return !x||x.v!==false;}catch(e){return true;}}
@@ -1573,6 +1589,9 @@ const savePosted=()=>{const keep=addDays(todayKey(),-21);for(const k of Object.k
 
 // ---------- the feed ----------
 let feed=null,source='',prem=null,premErr='',lastLoad=0;
+/* 4.37 #554: the Telegram member on this phone (the saved VIP picks are only ever shown to that same member) */
+function mvTgId(){try{const W=window.Telegram&&Telegram.WebApp;return String(W&&W.initDataUnsafe&&W.initDataUnsafe.user&&W.initDataUnsafe.user.id||'');}catch(e){return '';}}
+function mvSavedPrem(){try{const u=mvTgId();const m=JSON.parse(localStorage.getItem('mvMem')||'null');const s=JSON.parse(localStorage.getItem('mvPremS')||'null');if(u&&m&&String(m.id)===u&&Date.now()-(+m.at||0)<7*864e5&&s&&String(s.id)===u&&s.b&&s.b.days){const b=s.b;b.__h='member';return b;}}catch(e){}return null;}
 /* 3.85 (Philip 10 Dec 21:59, #207 "I keep on refreshing, nothing is being refreshed ... my network is slow ... everything is stuck"):
    every download now has a time limit, so one slow answer can never stop the next one (before: a stuck download held
    the live scores and the picks for as long as the phone waited); only one picks download at a time; the live banner
@@ -1628,7 +1647,7 @@ async function unlockWith(lock,pin){const enc=new TextEncoder();
    mvapp/premium/members.json (the laptop sends them, 4.89.7). Read at most every 2 minutes; an old feed's list stays until then. */
 let premMem=null,premMemT=0;
 async function premMembers(){if(!prem)return;if(mbxKey()&&Date.now()-premMemT>120000){premMemT=Date.now();try{const r=await mbx('mvapp/premium/members.json',true);if(r.ok){const j=await r.json();if(Array.isArray(j.members))premMem=j.members;}}catch(e){}}if(premMem&&prem)prem.members=premMem;}
-async function unlockPremium(quiet,pin){premErr='';try{const r=await fetchT(MV_API+'/api/vip?t='+Date.now(),{headers:MVH(),cache:'no-store'},12000);/* 4.29 (#478): 12 s limit */if(r.ok){const b=await r.json();if(b&&b.days){prem=b;prem.__h='member';return true;}}}catch(e){}prem=null;return false;const lock=feed&&feed.premium_lock;const p=pin||store.get(K.pin);if(!lock||!p){prem=null;return false;}if(!pin&&prem&&prem.__h&&prem.__h===lock.h){await premMembers();return true;}   // 3.74: opened already
+async function unlockPremium(quiet,pin){premErr='';try{const r=await fetchT(MV_API+'/api/vip?t='+Date.now(),{headers:MVH(),cache:'no-store'},12000);/* 4.29 (#478): 12 s limit */if(r.ok){const b=await r.json();if(b&&b.days){prem=b;prem.__h='member';try{const u=mvTgId();if(u)localStorage.setItem('mvPremS',JSON.stringify({id:u,b:b}));}catch(_){}return true;}}}catch(e){if(prem&&prem.__h==='member'&&mvSavedPrem())return false;/* 4.37 #554: a dropped network never takes the member's VIP off the screen */}prem=null;return false;const lock=feed&&feed.premium_lock;const p=pin||store.get(K.pin);if(!lock||!p){prem=null;return false;}if(!pin&&prem&&prem.__h&&prem.__h===lock.h){await premMembers();return true;}   // 3.74: opened already
   try{const body=await unlockWith(lock,p);if(!body){prem=null;premErr='Wrong PIN. Use the PIN typed in Connect > App on the laptop.';if(pin)store.del(K.pin);return false;}prem=body;prem.__h=lock.h;if(pin)store.set(K.pin,pin);await premMembers();return true;}
   catch(e){prem=null;premErr='This phone could not open the lock ('+e.message+').';return false;}}
 
@@ -2855,7 +2874,16 @@ document.querySelector('.bottom-nav').onclick=e=>{const b=e.target.closest('.nav
 
 // ---------- Start ----------
 (async()=>{/* 4.30 (#480, Philip 16 Dec 19:39 "the moment they enter, everything will update immediately? If it doesn't update, then it will give them the refresh"): the newest picks first; the saved copy only when no update came in 8 s */
- let _sv=null;if(!feed){try{const _s=store.get(K.feed);if(_s)_sv=JSON.parse(_s);}catch(_){}}showTab(tab);
+ let _sv=null;if(!feed){try{const _s=store.get(K.feed);if(_s)_sv=JSON.parse(_s);}catch(_){}}
+ /* 4.37 #554 (Philip 19 Dec 13:48, keeps #480): today's saved picks from the last 3 hours show at once, the newest replace
+    them quietly when they come; an older saved copy still waits up to 8 s for the newest first (#480) */
+ let _sf=null;try{if(_sv&&!feed){const up=String(_sv.updated||'');const t=Date.parse(up+(/(Z|[+-]\d\d:?\d\d)$/.test(up)?'':'Z'));
+   if((_sv.days||[]).some(x=>x&&x.date===todayKey())&&t&&Date.now()-t<(window.MV_SAVED_FIRST_MS||3*3600e3))_sf=_sv;}}catch(_){}
+ if(_sf){if(document.readyState==='loading')await new Promise(r=>document.addEventListener('DOMContentLoaded',r,{once:true}));   /* drawn once the whole page (every card style) is ready */
+   if(!feed){feed=_sf;source='saved';const sp=mvSavedPrem();if(sp)prem=sp;}
+   try{const m=JSON.parse(localStorage.getItem('mvMem')||'null');const t=document.querySelector('.topr');if(m&&String(m.id)===mvTgId()&&Date.now()-(+m.at||0)<7*864e5&&t&&!document.querySelector('.vipbadge')){const b=document.createElement('span');b.className='vipbadge';b.textContent='👑 VIP MEMBER';t.appendChild(b);}}catch(_){}
+   showTab(tab);unlockPremium(true).then(()=>refresh(true)).catch(()=>{});}
+ else showTab(tab);
  const _t8=setTimeout(async()=>{if(!feed&&_sv){feed=_sv;source='saved';try{await unlockPremium(true);}catch(e){}refresh();}},8000);
  await loadFeed(true);clearTimeout(_t8);liveTick(true);})();
 setInterval(()=>{if(document.visibilityState==='visible')liveTick(false);},window.MV_LIVE_MS||5000);
@@ -3336,7 +3364,9 @@ const _m8re=renderElite;renderElite=function(){const el=$('p-elite');if(!feed||!
   if(!el||!el.isConnected){el=document.createElement('div');el.id='mvLiveBar';h.insertAdjacentElement('afterend',el);last='';
    el.addEventListener('click',e=>{if(!e.target.closest('.mvlb-r')||el.dataset.busy)return;el.dataset.busy='1';draw();loadFeed(false);liveTick(true);setTimeout(()=>{delete el.dataset.busy;draw();},9000);});}
   if(!feed){el.style.display='none';return;}el.style.display='';
-  const ok=Math.max(feedOkAt||0,afOkAt||0);const old=source!=='online'||!ok||Date.now()-ok>5*60e3;let html;
+  let okS=0;try{okS=+localStorage.getItem('mvLiveOk')||0;}catch(_){}const sv=source==='saved'&&okS&&Date.now()-okS<=5*60e3;   /* 4.37 #554: a quick reopen keeps the LIVE line it had */
+  const ok=Math.max(feedOkAt||0,afOkAt||0,sv?okS:0);const old=(source!=='online'&&!sv)||!ok||Date.now()-ok>5*60e3;let html;
+  if(!old&&source==='online'){try{localStorage.setItem('mvLiveOk',String(ok));}catch(_){}}
   if(!old)html='<div class="mvlb k"><span class="mvlb-l"><span class="mvlb-d"></span><em>LIVE</em> Updated '+hm(ok)+'</span></div>';
   else{const since=(ok&&source==='online')?hm(ok):(feed.updated?String(feed.updated).slice(11,16):'');
    html='<div class="mvlb g"><span class="mvlb-l"><span class="mvlb-d"></span>'+(since?'Not updated since '+since:'Not updated yet')+'</span><b class="mvlb-r">'+(el.dataset.busy?'UPDATING…':'REFRESH')+'</b></div>';}
@@ -3474,7 +3504,7 @@ html body .mg5 .w518 .c5 b{font-weight:800;font-size:13.5px;color:#fff;max-width
 html body .mg5 .w518 .m5{flex:1;min-width:0;text-align:center}html body .mg5 .w518 .m5 b{display:block;font-weight:800;font-size:38px;line-height:1.05;color:#fff;white-space:nowrap}
 html body .mg5 .w518 .m5.lv b,html body .mg5 .w518 .m5.ht b{color:#DFFB51}
 html body .mg5 .w518 .m5 em{display:block;font-style:normal;font-weight:700;font-size:10px;letter-spacing:.14em;color:#8A8A8A;margin-top:4px;text-transform:uppercase}
-html body .mg5 .w518 .m5 em .pvok{display:inline-block;width:14px;height:14px;margin-left:5px;vertical-align:-2px}
+html body .mg5 .w518 .m5 em .pvok{display:inline-block;width:14px;height:14px;margin-left:5px;vertical-align:-2px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%2316A34A'/%3E%3Cpath d='M7 12.4l3.2 3.2L17 8.8' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px 14px no-repeat}   /* 4.37 #551 (his "All 1" 19 Dec 03:0x): the green check next to the correct score, like the other cards */
 html body .mg5 .s518{position:absolute;top:14px;right:14px;background:#2a2a2c;border-radius:99px;padding:5px 11px;font-weight:800;font-size:11.5px;letter-spacing:.06em;color:#d0d0d4;white-space:nowrap}
 html body .mg5 .s518.lv,html body .mg5 .s518.ht{color:#FF453A}html body .mg5 .s518.ft{background:#3A3A3C;color:#E5E5EA}
 html body .mg5.g518 .whd .wpl,html body .mg5.g518 .x5split{display:none!important}html body .mg5.g518 .whd .wln{padding-right:110px!important}
