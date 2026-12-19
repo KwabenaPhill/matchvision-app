@@ -1,6 +1,6 @@
 {
  "app": "Match Vision",
- "updated": "2026-12-19T14:56:12",
+ "updated": "2026-12-19T14:58:29",
  "builder": {
   "busy": false,
   "step": "Finished: 2026-12-19 Saturday",
@@ -440,14 +440,14 @@
      "ac": "media/crests/eintracht-frankfurt.png",
      "live": {
       "st": "LIVE",
-      "min": 24,
+      "min": 26,
       "gh": 1,
       "ga": 0,
       "hh": 1,
       "ha": 0,
       "espn": "1575259",
       "src": "API-Football",
-      "at": "2026-12-19T14:54:27"
+      "at": "2026-12-19T14:56:38"
      },
      "picks": [
       {
@@ -510,14 +510,14 @@
      "ac": "media/crests/sc-paderborn-07.png",
      "live": {
       "st": "LIVE",
-      "min": 25,
+      "min": 27,
       "gh": 0,
       "ga": 1,
       "hh": 0,
       "ha": 1,
       "espn": "1575261",
       "src": "API-Football",
-      "at": "2026-12-19T14:54:27"
+      "at": "2026-12-19T14:56:38"
      },
      "picks": [
       {
@@ -580,14 +580,14 @@
      "ac": "media/crests/hamburger-sv.png",
      "live": {
       "st": "LIVE",
-      "min": 23,
+      "min": 26,
       "gh": 0,
       "ga": 0,
       "hh": 0,
       "ha": 0,
       "espn": "1575264",
       "src": "API-Football",
-      "at": "2026-12-19T14:54:27"
+      "at": "2026-12-19T14:56:38"
      },
      "picks": [
       {
@@ -650,14 +650,14 @@
      "ac": "media/crests/1-fc-k-ln.png",
      "live": {
       "st": "LIVE",
-      "min": 24,
+      "min": 27,
       "gh": 2,
       "ga": 1,
       "hh": 2,
       "ha": 1,
       "espn": "1575265",
       "src": "API-Football",
-      "at": "2026-12-19T14:54:27"
+      "at": "2026-12-19T14:56:38"
      },
      "picks": [
       {
@@ -2486,15 +2486,19 @@
      "hc": "media/crests/ba-ak-ehir.png",
      "ac": "media/crests/erzurumspor-fk.png",
      "live": {
-      "st": "LIVE",
-      "min": 90,
+      "st": "FT",
+      "min": null,
       "gh": 1,
       "ga": 1,
       "hh": 1,
       "ha": 1,
       "espn": "1584503",
       "src": "API-Football",
-      "at": "2026-12-19T14:50:00"
+      "at": "2026-12-19T14:56:38",
+      "corners": 8,
+      "cards": 5,
+      "dtries": 1,
+      "done_details": true
      },
      "picks": [
       {
@@ -2506,7 +2510,7 @@
         "o": "o",
         "v": 1.5
        },
-       "live": null,
+       "live": true,
        "mine": false,
        "why": "All 8 Başakşehir home games and 6 of 7 Erzurumspor FK away trips saw 2 or more total goals."
       },
@@ -2515,7 +2519,7 @@
        "odds": 1.33,
        "chance": 0.74,
        "rule": null,
-       "live": null,
+       "live": false,
        "mine": false,
        "why": "Başakşehir won 6 of 8 home first halves while Erzurumspor FK lost 4 of 7 away second halves."
       },
@@ -2527,7 +2531,7 @@
         "t": "win",
         "s": "h"
        },
-       "live": null,
+       "live": false,
        "mine": false,
        "why": "Başakşehir won 5 of 8 home games while Erzurumspor FK travel over 1000 km missing defenders Yumlu and Mujakic."
       }
@@ -35881,5 +35885,5 @@
    "n": "Toppicks All On"
   }
  ],
- "priv_h": "cb79713a769d"
+ "priv_h": "afe6f54ab62f"
 }
