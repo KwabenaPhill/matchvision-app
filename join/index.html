@@ -385,6 +385,11 @@ body.lock .fab{visibility:hidden}
 @keyframes tilt{from{opacity:0;transform:rotate(-8deg) translateY(30px)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}
   .rv,.cal button,.lg img{opacity:1!important;transform:none!important;clip-path:none!important}}
+/* #556 (Philip 19 Dec 13:53 "No glitch, everything should run smoothly and fast"): the page opens with everything already in place */
+.rv{opacity:1!important;transform:none!important;transition:none!important}
+.hero.a>*,.hero.c>*,.hero.b .card>*,.hero.c .ticket,.bar{animation:none!important}
+.lg .lm,.lg .lv,.lg .ld{animation:none!important;opacity:1!important;transform:none!important;clip-path:none!important}
+.cal button,.board.go .cal button{animation:none!important;opacity:1!important;transform:none!important}
 </style>
 </head>
 <body data-hero="b">
