@@ -29,7 +29,7 @@
 
 
 
-const VERSION = '4.92';
+const VERSION = '4.93';
 const CACHE = 'mv-app-' + VERSION;          
 const PICS = 'mv-pics';                      
 const FONTS = 'mv-fonts';                    

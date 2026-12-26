@@ -18,7 +18,7 @@ window.setInterval=function(fn,ms,...a){if(typeof fn!=='function'||!(ms>=500))re
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<title>Match Vision 4.92</title>
+<title>Match Vision 4.93</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -1223,7 +1223,7 @@ html body .mg5 .cpill.cf-g,html body .cpill.cf-g{color:#22C55E!important;border-
 html body .mg5 .cpill.cf-l,html body .cpill.cf-l{color:#DFFB51!important;border-color:rgba(223,251,81,.55)!important;background:rgba(223,251,81,.12)!important}
 html body .mg5 .cpill.cf-y,html body .cpill.cf-y{color:#FACC15!important;border-color:rgba(250,204,21,.5)!important;background:rgba(250,204,21,.12)!important}
 html body .mg5 .cpill.cf-r,html body .cpill.cf-r{color:#F97316!important;border-color:rgba(249,115,22,.55)!important;background:rgba(249,115,22,.12)!important}</style>
-<script>window.MV_VER="4.92";try{document.documentElement.classList.toggle("crd",localStorage.getItem("mvCardLook")!=="Original");}catch(e){document.documentElement.classList.add("crd");}</script>
+<script>window.MV_VER="4.93";try{document.documentElement.classList.toggle("crd",localStorage.getItem("mvCardLook")!=="Original");}catch(e){document.documentElement.classList.add("crd");}</script>
 <script> 
 (function(){var R={};try{R=JSON.parse(localStorage.getItem('mvPicR')||'{}')||{};}catch(e){}var key=function(s){return String(s||'').split('?')[0].slice(-160);};
 function put(im){try{var r=R[key(im.getAttribute('src'))];if(r&&!im.style.aspectRatio)im.style.aspectRatio=r;}catch(e){}}var sv=0;
@@ -1350,7 +1350,7 @@ window.mvSeg=function(root){try{if(!root||!root.querySelectorAll)return;let move
 
 
 
-const VERSION='4.92';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.92' (the laptop reads this line for its "APP UPDATED" message)
+const VERSION='4.93';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.93' (the laptop reads this line for its "APP UPDATED" message)
 try{document.getElementById('tver').textContent='v'+VERSION;}catch(e){}
 
 function tpOn(){try{const x=((typeof feed!=='undefined'&&feed&&feed.settings)||[]).find(s=>s.k==='TOPPICKS_ALL_ON');return !x||x.v!==false;}catch(e){return true;}}
@@ -1452,8 +1452,8 @@ async function unlockWith(lock,pin){const enc=new TextEncoder();
   return JSON.parse(new TextDecoder().decode(out));}
 
 
-let premMem=null,premMemT=0;
-async function premMembers(){if(!prem)return;if(mbxKey()&&Date.now()-premMemT>120000){premMemT=Date.now();try{const r=await mbx('mvapp/premium/members.json',true);if(r.ok){const j=await r.json();if(Array.isArray(j.members))premMem=j.members;}}catch(e){}}if(premMem&&prem)prem.members=premMem;}
+let premMem=null,premMemT=0,premLeft=[];    
+async function premMembers(){if(!prem)return;if(mbxKey()&&Date.now()-premMemT>120000){premMemT=Date.now();try{const r=await mbx('mvapp/premium/members.json',true);if(r.ok){const j=await r.json();if(Array.isArray(j.members)){premMem=j.members;premLeft=j.left||[];}}}catch(e){}}if(premMem&&prem){prem.members=premMem;prem.left=premLeft;}}
 async function unlockPremium(quiet,pin){premErr='';const lock=feed&&feed.premium_lock;const p=pin||store.get(K.pin);if(!lock||!p){prem=null;return false;}if(!pin&&prem&&prem.__h&&prem.__h===lock.h){await premMembers();return true;}   
   try{const body=await unlockWith(lock,p);if(!body){prem=null;premErr='Wrong PIN. Use the PIN typed in Connect > App on the laptop.';if(pin)store.del(K.pin);return false;}prem=body;prem.__h=lock.h;if(pin)store.set(K.pin,pin);await premMembers();return true;}
   catch(e){prem=null;premErr='This phone could not open the lock ('+e.message+').';return false;}}
@@ -2348,7 +2348,7 @@ function renderElite(){const el=$('p-elite');const head=`<div class="sechd" styl
     if(td&&!(td.rollover&&(td.rollover.picks||[]).length)){const _L=(prem.days||[]).find(x=>x.date<td.date&&x.rollover&&(x.rollover.picks||[]).length);const _r=_L&&_L.rollover.result;if(_r&&_r.won<_r.of){const _w2=new Date(_L.date+'T12:00:00');do{_w2.setDate(_w2.getDate()+1);}while(_w2.getDay()!==3);if(td.date<_w2.toISOString().slice(0,10))_nr=naRoll(_L);}}{const _w=weeklyBlock(prem.weekly);const _l=_w.includes('class="pill lost"');const _nw=_l?naWeek(prem.weekly,_w):'';body=_l?body:SET.weeklyTop===false?body+_w:body.includes('<!--WK-->')?body.replace('<!--WK-->',_w):_w+body;if(_nr||_nw)body+=(SET.lostNotActive===false?'':'<div class="nah">Already Lost, Do Not Play</div>')+(_nr||'')+_nw;}       
     
     body+=`<div class="sect">Earlier days</div><div class="card" style="padding:4px 16px">${ds.filter(x=>x!==td).slice(0,14).map(x=>premEarlier(x,t)).join('')||'<p class="empty">Nothing yet.</p>'}</div>`;}
-  else if(eliteView==='members'){const list=memFilter==='due'?all.filter(isDue):memFilter==='exp'?all.filter(isExp):all;const mon=t.slice(0,7);let paid=0;for(const m of all)for(const p of m.payments||[])if((p.date||'').slice(0,7)===mon){const mo=Number(p.months)||1,am=Number(p.amount)||price*Math.abs(mo);paid+=(p.refund||mo<0||am<0?-1:1)*Math.abs(Number(p.ghs)||GHS(am,p.currency||p.cur,p.date));}
+  else if(eliteView==='members'){const list=memFilter==='due'?all.filter(isDue):memFilter==='exp'?all.filter(isExp):all;const mon=t.slice(0,7);let paid=0;for(const m of all.concat(prem.left||[]))for(const p of m.payments||[])if((p.date||'').slice(0,7)===mon){const mo=Number(p.months)||1,am=Number(p.amount)||price*Math.abs(mo);paid+=(p.refund||mo<0||am<0?-1:1)*Math.abs(Number(p.ghs)||GHS(am,p.currency||p.cur,p.date));}
     body=`<div class="member-count"><strong>${all.length} Member${all.length===1?'':'s'}</strong><span>${active} active · ${Math.max(0,(prem.seats||0)-active)} seats left${price?` · ${M$(paid)} this month`:''}</span></div><div class="member-filter">${[['all',`All ${all.length}`],['due',`Due soon ${due}`],['exp',`Ended ${exp}`]].map(([k,l])=>`<button data-mf="${k}" class="${memFilter===k?'on':''}">${l}</button>`).join('')}</div>
       <button class="btn-save gold w100" data-bw="add" style="margin-bottom:8px">+ Add member (through the bot)</button><div class="btn-row" style="margin-bottom:12px"><button class="btn-half" data-bw="msgall">✉️ Message all</button><button class="btn-half" data-bw="msgdue">✉️ Message due soon</button></div><div class="card">${list.length?list.map(m=>{const cls=isExp(m)?'exp':isDue(m)?'due':'ok',op=openMem.has(m.name),dl=daysBetween(t,m.until);
         return `<div class="mem"><button class="memhd" data-tog="${esc(m.name)}"><strong>${esc(m.name)}</strong><span class="tag ${cls}">${cls==='exp'?'Ended':cls==='due'?'Due soon':'Active'}</span><span class="ch">${op?'▴':'▾'}</span></button>${op?`<div class="s">${cls==='exp'?'Ended':'Ends'} ${longDate(m.until)}${dl>=0?` · <span class="${dl>=16?'dl-g':dl>=4?'dl-y':'dl-r'}">${dl} days left</span>`:''}</div><div class="s">${m.months||0} month${m.months===1?'':'s'} paid since ${longDate(m.since)}</div><div class="btn-row"><button class="btn-half" data-bw="renew" data-n="${esc(m.name)}">Renew</button><button class="btn-half" data-bw="remove" data-n="${esc(m.name)}">Remove</button></div>${cls!=='exp'?`<button class="btn-half w100" data-bw="msg" data-n="${esc(m.name)}" style="margin-top:8px">✉️ Message ${esc(m.name)}</button>`:''}`:''}</div>`;}).join(''):'<p class="empty">No members here.</p>'}</div>
@@ -2357,7 +2357,7 @@ function renderElite(){const el=$('p-elite');const head=`<div class="sechd" styl
       <div class="card vip-post-card"><div class="memhd"><strong>Refund terms</strong></div><div class="cs" style="margin:0 0 10px">Post and pin before anyone pays.</div><button class="btn-save gold w100" data-bw="refund terms">Get it from the bot</button></div>
       <div class="card vip-post-card"><div class="memhd"><strong>Members list</strong></div><div class="cs" style="margin:0 0 10px">Everyone and when it ends, from the bot.</div><button class="btn-half w100" data-bw="members">Ask the bot</button></div>`;}
   else{const inR=k=>{if(!k)return false;if(monRange==='month')return k.slice(0,7)===t.slice(0,7);if(monRange==='year')return k.slice(0,4)===t.slice(0,4);return true;};
-    const vip=[];for(const m of all)for(const p of m.payments||[]){const mo=Number(p.months)||1;const amt=Number(p.amount)||price*Math.abs(mo);const pd=p.date||m.since;vip.push({d:pd,n:m.name,a:Math.abs(Number(p.ghs)||GHS(amt,p.currency||p.cur,pd)),mo:Math.abs(mo),ref:p.ref||'',out:!!(p.refund||mo<0||amt<0)});}
+    const vip=[];for(const m of all.concat(prem.left||[]))for(const p of m.payments||[]){const mo=Number(p.months)||1;const amt=Number(p.amount)||price*Math.abs(mo);const pd=p.date||m.since;vip.push({d:pd,n:m.name,a:Math.abs(Number(p.ghs)||GHS(amt,p.currency||p.cur,pd)),mo:Math.abs(mo),ref:p.ref||'',out:!!(p.refund||mo<0||amt<0)});}
     const L=vip.filter(x=>inR(x.d)),M=MONEY.filter(x=>inR(x.d)).map(x=>Object.assign({},x,{a:GHS(x.a,x.cur||'USD',x.d)}));const rec=L.filter(x=>!x.out).reduce((s,x)=>s+x.a,0),ref=L.filter(x=>x.out).reduce((s,x)=>s+x.a,0);
     const add=M.filter(x=>x.type==='in').reduce((s,x)=>s+x.a,0),out=M.filter(x=>x.type==='out').reduce((s,x)=>s+x.a,0)+ref;const bal=rec+add-out;
     const row=(ic,n,sub,a,plus)=>`<div class="mi"><span class="ic2">${G[ic]}</span><span class="tt"><b>${esc(n)}</b><small>${esc(sub)}</small></span><span class="am ${plus?'plus':'minus'}">${plus?'+':'−'} ${M$(a)}</span></div>`;
