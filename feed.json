@@ -1,6 +1,6 @@
 {
  "app": "Match Vision",
- "updated": "2026-12-26T22:01:31",
+ "updated": "2026-12-26T22:03:06",
  "builder": {
   "busy": false,
   "step": "Finished: 2026-12-26 Saturday",
@@ -32,7 +32,10 @@
      ],
      "so": 8.0,
      "postponed": null,
-     "win": null,
+     "win": {
+      "img": "media/wins/2026-12-26-1.jpg",
+      "text": "🏆 *Correct Score Win: Newcastle United 1-2 Manchester City*\n\n✔️ Manchester City to score\n✔️ BTTS - Yes\n✔️ Manchester City to win\n\n🔥 *4 Of 4 Won*"
+     },
      "hc": "media/crests/newcastle-united.png",
      "ac": "media/crests/manchester-city.png",
      "live": {
@@ -2432,7 +2435,7 @@
       "text": "Over 1.5 goals",
       "odds": 1.19,
       "p": 86,
-      "won": null,
+      "won": false,
       "void": false
      },
      {
@@ -2441,7 +2444,7 @@
       "text": "BTTS - Yes",
       "odds": 1.42,
       "p": 71,
-      "won": null,
+      "won": false,
       "void": false
      }
     ],
@@ -2467,7 +2470,959 @@
     "WhatsApp": false,
     "Community": false
    },
-   "results": {},
+   "results": {
+    "date": "2026-12-26",
+    "matches": [
+     {
+      "n": 1,
+      "home": "Newcastle United",
+      "away": "Manchester City",
+      "status": "FT",
+      "score": "1-2",
+      "predicted": "1-2",
+      "picks": [
+       {
+        "text": "Manchester City to score",
+        "market": "GOALS",
+        "odds": 1.12,
+        "p": 0.88,
+        "won": true
+       },
+       {
+        "text": "BTTS - Yes",
+        "market": "BTTS",
+        "odds": 1.5,
+        "p": 0.64,
+        "won": true
+       },
+       {
+        "text": "Manchester City to win",
+        "market": "RESULT",
+        "odds": 1.93,
+        "p": 0.56,
+        "won": true
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "home": "Tottenham Hotspur",
+      "away": "Bournemouth",
+      "status": "FT",
+      "score": "1-0",
+      "predicted": "2-2",
+      "picks": [
+       {
+        "text": "Over 1.5 goals",
+        "market": "GOALS",
+        "odds": 1.26,
+        "p": 0.83,
+        "won": false
+       },
+       {
+        "text": "BTTS - Yes",
+        "market": "BTTS",
+        "odds": 1.62,
+        "p": 0.62,
+        "won": false
+       },
+       {
+        "text": "Over 2.5 goals & BTTS - Yes",
+        "market": "COMBO",
+        "odds": 2.0,
+        "p": 0.53,
+        "won": false
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "home": "Hull City",
+      "away": "Liverpool",
+      "status": "FT",
+      "score": "1-1",
+      "predicted": "1-2",
+      "picks": [
+       {
+        "text": "Over 1.5 goals",
+        "market": "GOALS",
+        "odds": 1.18,
+        "p": 0.84,
+        "won": true
+       },
+       {
+        "text": "Liverpool to win",
+        "market": "RESULT",
+        "odds": 1.57,
+        "p": 0.63,
+        "won": false
+       },
+       {
+        "text": "BTTS - Yes",
+        "market": "BTTS",
+        "odds": 1.67,
+        "p": 0.6,
+        "won": true
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "home": "Aston Villa",
+      "away": "Leeds United",
+      "status": "FT",
+      "score": "2-0",
+      "predicted": "2-1",
+      "picks": [
+       {
+        "text": "Aston Villa or draw",
+        "market": "RESULT",
+        "odds": 1.36,
+        "p": 0.74,
+        "won": true
+       },
+       {
+        "text": "BTTS - Yes",
+        "market": "BTTS",
+        "odds": 1.7,
+        "p": 0.62,
+        "won": false
+       },
+       {
+        "text": "Aston Villa to win & Over 1.5 goals",
+        "market": "COMBO",
+        "odds": 2.63,
+        "p": 0.4,
+        "won": true
+       }
+      ]
+     },
+     {
+      "n": 5,
+      "home": "Fulham",
+      "away": "Brighton",
+      "status": "FT",
+      "score": "0-4",
+      "predicted": "0-2",
+      "picks": [
+       {
+        "text": "Brighton or draw",
+        "market": "RESULT",
+        "odds": 1.28,
+        "p": 0.8,
+        "won": true
+       },
+       {
+        "text": "Under 3.5 goals",
+        "market": "GOALS",
+        "odds": 1.4,
+        "p": 0.74,
+        "won": false
+       },
+       {
+        "text": "BTTS - No",
+        "market": "BTTS",
+        "odds": 2.2,
+        "p": 0.51,
+        "won": true
+       }
+      ]
+     },
+     {
+      "n": 6,
+      "home": "Everton",
+      "away": "Sunderland",
+      "status": "FT",
+      "score": "0-2",
+      "predicted": "2-1",
+      "picks": [
+       {
+        "text": "Everton to score",
+        "market": "GOALS",
+        "odds": 1.2,
+        "p": 0.83,
+        "won": false
+       },
+       {
+        "text": "Everton draw no bet",
+        "market": "RESULT",
+        "odds": 1.36,
+        "p": 0.71,
+        "won": false
+       },
+       {
+        "text": "BTTS - Yes",
+        "market": "BTTS",
+        "odds": 1.95,
+        "p": 0.55,
+        "won": false
+       }
+      ]
+     },
+     {
+      "n": 7,
+      "home": "Ipswich",
+      "away": "Brentford",
+      "status": "FT",
+      "score": "0-0",
+      "predicted": "1-2",
+      "picks": [
+       {
+        "text": "Over 1.5 goals",
+        "market": "GOALS",
+        "odds": 1.2,
+        "p": 0.85,
+        "won": false
+       },
+       {
+        "text": "Brentford draw no bet",
+        "market": "RESULT",
+        "odds": 1.32,
+        "p": 0.72,
+        "won": true,
+        "void": true
+       },
+       {
+        "text": "BTTS - Yes",
+        "market": "BTTS",
+        "odds": 1.62,
+        "p": 0.63,
+        "won": false
+       }
+      ]
+     },
+     {
+      "n": 8,
+      "home": "Club Brugge",
+      "away": "Charleroi",
+      "status": "FT",
+      "score": "2-2",
+      "predicted": "3-1",
+      "picks": [
+       {
+        "text": "Club Brugge KV draw no bet",
+        "market": "RESULT",
+        "odds": 1.14,
+        "p": 0.86,
+        "won": true,
+        "void": true
+       },
+       {
+        "text": "Over 2.5 goals",
+        "market": "GOALS",
+        "odds": 1.38,
+        "p": 0.7,
+        "won": true
+       },
+       {
+        "text": "BTTS - Yes",
+        "market": "BTTS",
+        "odds": 1.62,
+        "p": 0.63,
+        "won": true
+       }
+      ]
+     },
+     {
+      "n": 9,
+      "home": "Kortrijk",
+      "away": "Cercle Brugge",
+      "status": "FT",
+      "score": "0-1",
+      "predicted": "1-2",
+      "picks": [
+       {
+        "text": "Over 1.5 goals",
+        "market": "GOALS",
+        "odds": 1.24,
+        "p": 0.79,
+        "won": false
+       },
+       {
+        "text": "Cercle Brugge or draw",
+        "market": "RESULT",
+        "odds": 1.57,
+        "p": 0.63,
+        "won": true
+       },
+       {
+        "text": "BTTS - Yes",
+        "market": "BTTS",
+        "odds": 1.62,
+        "p": 0.58,
+        "won": false
+       }
+      ]
+     },
+     {
+      "n": 10,
+      "home": "OH Leuven",
+      "away": "KVC Westerlo",
+      "status": "FT",
+      "score": "0-0",
+      "predicted": "2-1",
+      "picks": [
+       {
+        "text": "Over 1.5 goals",
+        "market": "GOALS",
+        "odds": 1.19,
+        "p": 0.86,
+        "won": false
+       },
+       {
+        "text": "OH Leuven draw no bet",
+        "market": "RESULT",
+        "odds": 1.47,
+        "p": 0.64,
+        "won": true,
+        "void": true
+       },
+       {
+        "text": "BTTS - Yes",
+        "market": "BTTS",
+        "odds": 1.53,
+        "p": 0.62,
+        "won": false
+       }
+      ]
+     },
+     {
+      "n": 11,
+      "home": "RAAL La Louvière",
+      "away": "SK Beveren",
+      "status": "FT",
+      "score": "0-1",
+      "predicted": "2-1",
+      "picks": [
+       {
+        "text": "Over 1.5 goals",
+        "market": "GOALS",
+        "odds": 1.27,
+        "p": 0.8,
+        "won": false
+       },
+       {
+        "text": "RAAL La Louvière or draw",
+        "market": "RESULT",
+        "odds": 1.57,
+        "p": 0.64,
+        "won": false
+       },
+       {
+        "text": "RAAL La Louvière to win either half",
+        "market": "HALVES",
+        "odds": 1.85,
+        "p": 0.55,
+        "won": false
+       }
+      ]
+     },
+     {
+      "n": 12,
+      "home": "Standard Liege",
+      "away": "Union St. Gilloise",
+      "status": "FT",
+      "score": "0-3",
+      "predicted": "0-3",
+      "picks": [
+       {
+        "text": "Union St. Gilloise draw no bet",
+        "market": "RESULT",
+        "odds": 1.2,
+        "p": 0.85,
+        "won": true
+       },
+       {
+        "text": "Union St. Gilloise over 1.5 goals",
+        "market": "GOALS",
+        "odds": 1.57,
+        "p": 0.65,
+        "won": true
+       },
+       {
+        "text": "Union St. Gilloise to win & Over 1.5 goals",
+        "market": "COMBO",
+        "odds": 1.74,
+        "p": 0.6,
+        "won": true
+       }
+      ]
+     },
+     {
+      "n": 13,
+      "home": "West Ham United",
+      "away": "Norwich",
+      "status": "FT",
+      "score": "1-1",
+      "predicted": "2-1",
+      "picks": [
+       {
+        "text": "West Ham to score",
+        "market": "GOALS",
+        "odds": 1.12,
+        "p": 0.89,
+        "won": true
+       },
+       {
+        "text": "West Ham to win",
+        "market": "RESULT",
+        "odds": 1.75,
+        "p": 0.55,
+        "won": false
+       },
+       {
+        "text": "West Ham to win & Over 1.5 goals",
+        "market": "COMBO",
+        "odds": 1.95,
+        "p": 0.53,
+        "won": false
+       }
+      ]
+     },
+     {
+      "n": 14,
+      "home": "Wolves",
+      "away": "Swansea",
+      "status": "FT",
+      "score": "2-2",
+      "predicted": "3-1",
+      "picks": [
+       {
+        "text": "Wolves draw no bet",
+        "market": "RESULT",
+        "odds": 1.21,
+        "p": 0.84,
+        "won": true,
+        "void": true
+       },
+       {
+        "text": "Over 2.5 goals",
+        "market": "GOALS",
+        "odds": 1.7,
+        "p": 0.64,
+        "won": true
+       },
+       {
+        "text": "Wolves to win & Over 1.5 goals",
+        "market": "COMBO",
+        "odds": 1.74,
+        "p": 0.6,
+        "won": false
+       }
+      ]
+     },
+     {
+      "n": 15,
+      "home": "Bolton",
+      "away": "Burnley",
+      "status": "FT",
+      "score": "2-1",
+      "predicted": "2-2",
+      "picks": [
+       {
+        "text": "Bolton to score",
+        "market": "GOALS",
+        "odds": 1.2,
+        "p": 0.85,
+        "won": true
+       },
+       {
+        "text": "BTTS - Yes",
+        "market": "BTTS",
+        "odds": 1.53,
+        "p": 0.66,
+        "won": true
+       },
+       {
+        "text": "Over 2.5 goals & BTTS - Yes",
+        "market": "COMBO",
+        "odds": 1.83,
+        "p": 0.54,
+        "won": true
+       }
+      ]
+     },
+     {
+      "n": 16,
+      "home": "Sheffield Utd",
+      "away": "Middlesbrough",
+      "status": "FT",
+      "score": "1-0",
+      "predicted": "0-1",
+      "picks": [
+       {
+        "text": "Under 3.5 goals",
+        "market": "GOALS",
+        "odds": 1.38,
+        "p": 0.78,
+        "won": true
+       },
+       {
+        "text": "Middlesbrough draw no bet",
+        "market": "RESULT",
+        "odds": 1.6,
+        "p": 0.6,
+        "won": false
+       },
+       {
+        "text": "BTTS - No",
+        "market": "BTTS",
+        "odds": 2.2,
+        "p": 0.5,
+        "won": true
+       }
+      ]
+     },
+     {
+      "n": 17,
+      "home": "Blackburn",
+      "away": "Birmingham",
+      "status": "FT",
+      "score": "0-2",
+      "predicted": "1-2",
+      "picks": [
+       {
+        "text": "Birmingham to score",
+        "market": "GOALS",
+        "odds": 1.2,
+        "p": 0.82,
+        "won": true
+       },
+       {
+        "text": "Birmingham draw no bet",
+        "market": "RESULT",
+        "odds": 1.53,
+        "p": 0.63,
+        "won": true
+       },
+       {
+        "text": "Birmingham to win & Over 1.5 goals",
+        "market": "COMBO",
+        "odds": 2.51,
+        "p": 0.41,
+        "won": true
+       }
+      ]
+     },
+     {
+      "n": 18,
+      "home": "Cardiff",
+      "away": "Millwall",
+      "status": "FT",
+      "score": "0-1",
+      "predicted": "3-1",
+      "picks": [
+       {
+        "text": "Over 1.5 goals",
+        "market": "GOALS",
+        "odds": 1.15,
+        "p": 0.9,
+        "won": false
+       },
+       {
+        "text": "BTTS - Yes",
+        "market": "BTTS",
+        "odds": 1.42,
+        "p": 0.71,
+        "won": false
+       },
+       {
+        "text": "Cardiff draw no bet",
+        "market": "RESULT",
+        "odds": 1.58,
+        "p": 0.61,
+        "won": false
+       }
+      ]
+     },
+     {
+      "n": 19,
+      "home": "Charlton",
+      "away": "Southampton",
+      "status": "FT",
+      "score": "2-1",
+      "predicted": "1-2",
+      "picks": [
+       {
+        "text": "Southampton to score",
+        "market": "GOALS",
+        "odds": 1.15,
+        "p": 0.86,
+        "won": true
+       },
+       {
+        "text": "Southampton draw no bet",
+        "market": "RESULT",
+        "odds": 1.42,
+        "p": 0.67,
+        "won": false
+       },
+       {
+        "text": "BTTS - Yes",
+        "market": "BTTS",
+        "odds": 1.62,
+        "p": 0.63,
+        "won": true
+       }
+      ]
+     },
+     {
+      "n": 20,
+      "home": "Lincoln",
+      "away": "West Brom",
+      "status": "FT",
+      "score": "0-0",
+      "predicted": "1-2",
+      "picks": [
+       {
+        "text": "West Brom to score",
+        "market": "GOALS",
+        "odds": 1.22,
+        "p": 0.82,
+        "won": false
+       },
+       {
+        "text": "West Brom draw no bet",
+        "market": "RESULT",
+        "odds": 1.42,
+        "p": 0.67,
+        "won": true,
+        "void": true
+       },
+       {
+        "text": "BTTS - Yes",
+        "market": "BTTS",
+        "odds": 1.95,
+        "p": 0.53,
+        "won": false
+       }
+      ]
+     },
+     {
+      "n": 21,
+      "home": "Portsmouth",
+      "away": "Watford",
+      "status": "FT",
+      "score": "4-4",
+      "predicted": "1-1",
+      "picks": [
+       {
+        "text": "Watford +1.5",
+        "market": "RESULT",
+        "odds": 1.3,
+        "p": 0.79,
+        "won": true
+       },
+       {
+        "text": "Over 1.5 goals",
+        "market": "GOALS",
+        "odds": 1.36,
+        "p": 0.71,
+        "won": true
+       },
+       {
+        "text": "BTTS - Yes",
+        "market": "BTTS",
+        "odds": 1.85,
+        "p": 0.53,
+        "won": true
+       }
+      ]
+     },
+     {
+      "n": 22,
+      "home": "Preston",
+      "away": "Derby",
+      "status": "FT",
+      "score": "1-1",
+      "predicted": "0-1",
+      "picks": [
+       {
+        "text": "Under 3.5 goals",
+        "market": "GOALS",
+        "odds": 1.34,
+        "p": 0.75,
+        "won": true
+       },
+       {
+        "text": "Derby or draw",
+        "market": "RESULT",
+        "odds": 1.53,
+        "p": 0.65,
+        "won": true
+       },
+       {
+        "text": "BTTS - No",
+        "market": "BTTS",
+        "odds": 2.15,
+        "p": 0.47,
+        "won": false
+       }
+      ]
+     },
+     {
+      "n": 23,
+      "home": "QPR",
+      "away": "Bristol City",
+      "status": "FT",
+      "score": "1-1",
+      "predicted": "2-1",
+      "picks": [
+       {
+        "text": "QPR to score",
+        "market": "GOALS",
+        "odds": 1.12,
+        "p": 0.88,
+        "won": true
+       },
+       {
+        "text": "QPR to win",
+        "market": "RESULT",
+        "odds": 1.67,
+        "p": 0.62,
+        "won": false
+       },
+       {
+        "text": "QPR to win & Over 1.5 goals",
+        "market": "COMBO",
+        "odds": 1.91,
+        "p": 0.53,
+        "won": false
+       }
+      ]
+     },
+     {
+      "n": 24,
+      "home": "Stoke City",
+      "away": "Wrexham",
+      "status": "FT",
+      "score": "1-2",
+      "predicted": "1-0",
+      "picks": [
+       {
+        "text": "Stoke City or draw",
+        "market": "RESULT",
+        "odds": 1.32,
+        "p": 0.74,
+        "won": false
+       },
+       {
+        "text": "Under 2.5 goals",
+        "market": "GOALS",
+        "odds": 1.55,
+        "p": 0.64,
+        "won": false
+       },
+       {
+        "text": "BTTS - No",
+        "market": "BTTS",
+        "odds": 1.8,
+        "p": 0.58,
+        "won": false
+       }
+      ]
+     },
+     {
+      "n": 25,
+      "home": "Avellino",
+      "away": "Juve Stabia",
+      "status": "FT",
+      "score": "6-0",
+      "predicted": "2-1",
+      "picks": [
+       {
+        "text": "Over 1.5 goals",
+        "market": "GOALS",
+        "odds": 1.26,
+        "p": 0.82,
+        "won": true
+       },
+       {
+        "text": "Avellino draw no bet",
+        "market": "RESULT",
+        "odds": 1.4,
+        "p": 0.7,
+        "won": true
+       },
+       {
+        "text": "BTTS - Yes",
+        "market": "BTTS",
+        "odds": 1.7,
+        "p": 0.61,
+        "won": false
+       }
+      ]
+     },
+     {
+      "n": 26,
+      "home": "Celtic",
+      "away": "Motherwell",
+      "status": "FT",
+      "score": "1-1",
+      "predicted": "3-1",
+      "picks": [
+       {
+        "text": "Celtic to win",
+        "market": "RESULT",
+        "odds": 1.22,
+        "p": 0.81,
+        "won": false
+       },
+       {
+        "text": "Over 2.5 goals",
+        "market": "GOALS",
+        "odds": 1.33,
+        "p": 0.73,
+        "won": false
+       },
+       {
+        "text": "BTTS - Yes",
+        "market": "BTTS",
+        "odds": 1.75,
+        "p": 0.58,
+        "won": true
+       }
+      ]
+     },
+     {
+      "n": 27,
+      "home": "Kilmarnock",
+      "away": "Rangers",
+      "status": "FT",
+      "score": "1-4",
+      "predicted": "1-3",
+      "picks": [
+       {
+        "text": "Rangers draw no bet",
+        "market": "RESULT",
+        "odds": 1.12,
+        "p": 0.88,
+        "won": true
+       },
+       {
+        "text": "Rangers over 1.5 goals",
+        "market": "GOALS",
+        "odds": 1.33,
+        "p": 0.76,
+        "won": true
+       },
+       {
+        "text": "BTTS - Yes",
+        "market": "BTTS",
+        "odds": 1.75,
+        "p": 0.62,
+        "won": true
+       }
+      ]
+     },
+     {
+      "n": 28,
+      "home": "Dundee",
+      "away": "St Mirren",
+      "status": "FT",
+      "score": "3-2",
+      "predicted": "1-2",
+      "picks": [
+       {
+        "text": "Over 1.5 goals",
+        "market": "GOALS",
+        "odds": 1.27,
+        "p": 0.81,
+        "won": true
+       },
+       {
+        "text": "BTTS - Yes",
+        "market": "BTTS",
+        "odds": 1.65,
+        "p": 0.62,
+        "won": true
+       },
+       {
+        "text": "St Mirren draw no bet",
+        "market": "RESULT",
+        "odds": 1.94,
+        "p": 0.5,
+        "won": false
+       }
+      ]
+     },
+     {
+      "n": 29,
+      "home": "Falkirk",
+      "away": "Dundee Utd",
+      "status": "FT",
+      "score": "0-1",
+      "predicted": "1-2",
+      "picks": [
+       {
+        "text": "Over 1.5 goals",
+        "market": "GOALS",
+        "odds": 1.19,
+        "p": 0.87,
+        "won": false
+       },
+       {
+        "text": "BTTS - Yes",
+        "market": "BTTS",
+        "odds": 1.47,
+        "p": 0.66,
+        "won": false
+       },
+       {
+        "text": "Dundee Utd draw no bet",
+        "market": "RESULT",
+        "odds": 1.88,
+        "p": 0.52,
+        "won": true
+       }
+      ]
+     },
+     {
+      "n": 30,
+      "home": "St Johnstone",
+      "away": "Aberdeen",
+      "status": "FT",
+      "score": "2-3",
+      "predicted": "2-2",
+      "picks": [
+       {
+        "text": "Over 1.5 goals",
+        "market": "GOALS",
+        "odds": 1.24,
+        "p": 0.81,
+        "won": true
+       },
+       {
+        "text": "BTTS - Yes",
+        "market": "BTTS",
+        "odds": 1.62,
+        "p": 0.63,
+        "won": true
+       },
+       {
+        "text": "Over 2.5 goals & BTTS - Yes",
+        "market": "COMBO",
+        "odds": 1.95,
+        "p": 0.53,
+        "won": true
+       }
+      ]
+     }
+    ],
+    "checked": "2026-12-26T22:02:04",
+    "banker": {
+     "total": 1.74,
+     "won": true
+    },
+    "won": 50,
+    "lost": 40,
+    "waiting": 0,
+    "pick1": [
+     19,
+     30
+    ],
+    "correct_scores": 2
+   },
    "video_link": "https://youtu.be/tE-VSFLs6AI",
    "posts": [
     {
@@ -2610,6 +3565,30 @@
      },
      "ready": true,
      "at": "2026-12-25T21:00"
+    },
+    {
+     "id": "win1",
+     "group": "results",
+     "title": "19/30 results (style 6)",
+     "when": "23:45",
+     "images": [
+      "media/2026-12-26/win-1.jpg",
+      "media/2026-12-26/win-1-2.jpg"
+     ],
+     "texts": {
+      "tg": "✅ Saturday Results | 26 December\nMatch Vision\n\n🔥 19 Of 30 Safest Picks Won\n✔️ 16 Of 30 Pick 2 Won\n✔️ 15 Of 30 Pick 3 Won\n✅ Banker 1.74 Won\n✅ Single Of The Day Won\n\nTomorrow's Games 👇\nhttps://www.youtube.com/@MatchVision707",
+      "wa": "✅ *Saturday Results | 26 December*\nMatch Vision\n\n🔥 19 Of 30 Safest Picks Won\n✔️ 16 Of 30 Pick 2 Won\n✔️ 15 Of 30 Pick 3 Won\n✅ Banker 1.74 Won\n✅ Single Of The Day Won\n\n*Tomorrow's Games* 👇\nhttps://t.me/matchvision707",
+      "x": "✅ Saturday Results | 26 December\nMatch Vision\n\n🔥 19 Of 30 Safest Picks Won\n\n📲 All picks: link in bio\n\n#MatchVision #PremierLeague #EPL #championship #FootballPredictions",
+      "ig": "✅ Saturday Results | 26 December\nMatch Vision\n\n🔥 19 Of 30 Safest Picks Won\n✔️ 16 Of 30 Pick 2 Won\n✔️ 15 Of 30 Pick 3 Won\n✅ Banker 1.74 Won\n✅ Single Of The Day Won\n\nTomorrow's Games 👇\nhttps://t.me/matchvision707\n\n#matchvision #premierleague #epl #championship #footballpredictions",
+      "th": "✅ Saturday Results | 26 December\nMatch Vision\n\n🔥 19 Of 30 Safest Picks Won\n✔️ 16 Of 30 Pick 2 Won\n✔️ 15 Of 30 Pick 3 Won\n✅ Banker 1.74 Won\n✅ Single Of The Day Won\n\nTomorrow's Games 👇\nhttps://www.youtube.com/@MatchVision707",
+      "yt": "✅ 19 Of 30 Won | Saturday 26 December\nMatch Vision\n\n✔️ 16 Of 30 Pick 2 Won\n✔️ 15 Of 30 Pick 3 Won\n\nMore Winning Picks Coming Tomorrow. Subscribe And Turn On The Bell 🔔"
+     },
+     "auto": {
+      "tg": false
+     },
+     "note": "",
+     "ready": true,
+     "at": "2026-12-26T23:45"
     }
    ]
   },
@@ -29519,36 +30498,36 @@
  ],
  "win_rate": {
   "DC": {
-   "won": 534,
-   "of": 757
+   "won": 538,
+   "of": 763
   },
   "U3.5": {
-   "won": 310,
-   "of": 420
+   "won": 312,
+   "of": 423
   },
   "TEAM": {
-   "won": 498,
-   "of": 666
+   "won": 506,
+   "of": 676
   },
   "BTTS-Y": {
-   "won": 296,
-   "of": 514
+   "won": 306,
+   "of": 534
   },
   "WIN": {
-   "won": 340,
-   "of": 469
+   "won": 341,
+   "of": 474
   },
   "O2.5": {
-   "won": 181,
-   "of": 249
+   "won": 185,
+   "of": 255
   },
   "O1.5": {
-   "won": 485,
-   "of": 612
+   "won": 490,
+   "of": 624
   },
   "BTTS-N": {
-   "won": 129,
-   "of": 223
+   "won": 131,
+   "of": 227
   },
   "O0.5 1st half": {
    "won": 94,
@@ -29572,19 +30551,19 @@
   },
   "U2.5": {
    "won": 59,
-   "of": 91
+   "of": 92
   },
   "O3.5 cards": {
    "won": 10,
    "of": 16
   },
   "HANDICAP": {
-   "won": 110,
-   "of": 163
+   "won": 111,
+   "of": 164
   },
   "DRAW NO BET": {
-   "won": 241,
-   "of": 310
+   "won": 251,
+   "of": 325
   },
   "U1.5 1st half": {
    "won": 80,
@@ -29600,7 +30579,7 @@
   },
   "HALVES": {
    "won": 185,
-   "of": 283
+   "of": 284
   },
   "HT/FT": {
    "won": 9,
@@ -29615,15 +30594,15 @@
    "of": 16
   },
   "COMBO": {
-   "won": 14,
-   "of": 25
+   "won": 17,
+   "of": 31
   },
   "SECOND HALF": {
    "won": 92,
    "of": 136
   }
  },
- "banker_streak": 1,
+ "banker_streak": 2,
  "card_look": "Neat",
  "version": "5.24.35",
  "short_names": {
@@ -30255,5 +31234,5 @@
    "n": "Top10 On"
   }
  ],
- "priv_h": "59a1b9d24cfb"
+ "priv_h": "36371bca8710"
 }
