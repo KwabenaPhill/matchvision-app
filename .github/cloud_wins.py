@@ -473,7 +473,11 @@ def run(day, now, root, tg, log=print):
             continue
         if not res or (not all(r is True for r in res) and not (day.get('cs_only') and cs_won)):
             continue                                   # corners or cards: the laptop decides
-        mr = refunds_last(m, g)                       # S14.12
+        if not all(r is True for r in res):           # S14.305 (audit Q-2): the correct score won: only the picks that surely won
+            m2 = dict(m, picks=[p for p, r in zip(m['picks'], res) if r is True])
+        else:
+            m2 = m
+        mr = refunds_last(m2, g)                      # S14.12
         text, is_html = caption(mr, g['gh'], g['ga'], cs_won, c)
         pic = None
         try:
@@ -487,7 +491,7 @@ def run(day, now, root, tg, log=print):
                     _dd = datetime.date.fromisoformat(str(d)[:10])
                     pic = draw_cs_lime(m, g['gh'], g['ga'], root, out, date_label=f'{DAYS[_dd.weekday()]} · {_dd.day} {MONTHS[_dd.month - 1]}')
                 else:
-                    pic = draw_cs(m, g['gh'], g['ga'], root, out, style=c.get('cs_style', 'gold'), brand=c.get('brand', 'MATCH VISION'))
+                    pic = draw_cs(m2, g['gh'], g['ga'], root, out, style=c.get('cs_style', 'gold'), brand=c.get('brand', 'MATCH VISION'))
             else:
                 pic = draw(mr, g['gh'], g['ga'], cs_won, root, out, brand=c.get('brand', 'MATCH VISION'))
         except Exception as ex:
