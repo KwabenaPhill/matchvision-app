@@ -33,6 +33,7 @@ def espn_day(date_iso):
             done = typ.get('state') == 'post' and not re.search(r'POSTPONED|CANCEL|ABANDON|SUSPEND|DELAYED', name, re.I)
             cs = {c.get('homeAway'): c for c in comp.get('competitors') or []}
             h, a = cs.get('home') or {}, cs.get('away') or {}
+            goals = [x for x in comp.get('details') or [] if x.get('scoringPlay') and not x.get('shootout')]
 
             def gi(v):
                 try:
@@ -40,14 +41,19 @@ def espn_day(date_iso):
                 except (TypeError, ValueError):
                     return None
 
+            def by(c, last):                          # S14.313 (audit H1-3): ESPN has no half scores, but the minute of every
+                return sum(1 for x in goals if str((x.get('team') or {}).get('id')) == str((c.get('team') or {}).get('id')) and   # goal
+                           float((x.get('clock') or {}).get('value') or 0) <= last)   # (45+3 = 2700 seconds, 90+5 = 5400)
+            full = all(gi(c.get('score')) is not None and by(c, 1e9) == gi(c.get('score')) for c in (h, a))   # the list is whole
+
             def fh(c):
                 ls = c.get('linescores') or []
-                return gi(ls[0].get('value')) if ls and isinstance(ls[0], dict) else None
+                return gi(ls[0].get('value')) if ls and isinstance(ls[0], dict) else by(c, 2700) if full else None
 
             def ninety(c):                            # 3.68: bets are settled on the 90-minute score
                 ls = c.get('linescores') or []
                 v = [gi(x.get('value')) if isinstance(x, dict) else None for x in ls[:2]]
-                return v[0] + v[1] if len(v) == 2 and None not in v else None
+                return v[0] + v[1] if len(v) == 2 and None not in v else by(c, 5400) if full else None
             et = bool(re.search(r'AET|PEN|EXTRA|SHOOTOUT', name, re.I)) or \
                 any(len(c.get('linescores') or []) > 2 for c in (h, a))
             out.append({'id': str(ev.get('id')), 'home': (h.get('team') or {}).get('displayName', ''),
