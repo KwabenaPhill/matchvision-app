@@ -1,6 +1,6 @@
 {
  "app": "Match Vision",
- "updated": "2026-12-27T20:55:45",
+ "updated": "2026-12-27T20:57:17",
  "builder": {
   "busy": false,
   "step": "Finished: 2026-12-27 Sunday",
@@ -1646,7 +1646,7 @@
       "text": "Catanzaro to score",
       "odds": 1.15,
       "p": 87,
-      "won": null,
+      "won": false,
       "void": false
      },
      {
@@ -1655,7 +1655,7 @@
       "text": "Mantova to win",
       "odds": 1.55,
       "p": 64,
-      "won": null,
+      "won": true,
       "void": false
      }
     ],
@@ -1681,7 +1681,645 @@
     "WhatsApp": false,
     "Community": false
    },
-   "results": {},
+   "results": {
+    "date": "2026-12-27",
+    "matches": [
+     {
+      "n": 1,
+      "home": "Manchester United",
+      "away": "Nottingham Forest",
+      "status": "FT",
+      "score": "2-0",
+      "predicted": "2-2",
+      "picks": [
+       {
+        "text": "Over 1.5 goals",
+        "market": "GOALS",
+        "odds": 1.21,
+        "p": 0.89,
+        "won": true
+       },
+       {
+        "text": "BTTS - Yes",
+        "market": "BTTS",
+        "odds": 1.57,
+        "p": 0.67,
+        "won": false
+       },
+       {
+        "text": "Nottingham Forest or draw",
+        "market": "RESULT",
+        "odds": 1.82,
+        "p": 0.56,
+        "won": false
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "home": "Crystal Palace",
+      "away": "Arsenal",
+      "status": "FT",
+      "score": "1-1",
+      "predicted": "0-2",
+      "picks": [
+       {
+        "text": "Arsenal to win either half",
+        "market": "HALVES",
+        "odds": 1.22,
+        "p": 0.86,
+        "won": false
+       },
+       {
+        "text": "Arsenal -1",
+        "market": "RESULT",
+        "odds": 1.62,
+        "p": 0.66,
+        "won": false
+       },
+       {
+        "text": "Arsenal to win 2nd half",
+        "market": "SECOND HALF",
+        "odds": 1.75,
+        "p": 0.57,
+        "won": false
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "home": "Coventry",
+      "away": "Chelsea",
+      "status": "FT",
+      "score": "1-3",
+      "predicted": "1-2",
+      "picks": [
+       {
+        "text": "Over 1.5 goals",
+        "market": "GOALS",
+        "odds": 1.18,
+        "p": 0.86,
+        "won": true
+       },
+       {
+        "text": "Chelsea to win",
+        "market": "RESULT",
+        "odds": 1.72,
+        "p": 0.6,
+        "won": true
+       },
+       {
+        "text": "Chelsea to win & Over 1.5 goals",
+        "market": "COMBO",
+        "odds": 1.85,
+        "p": 0.55,
+        "won": true
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "home": "Anderlecht",
+      "away": "St. Truiden",
+      "status": "FT",
+      "score": "2-2",
+      "predicted": "2-1",
+      "picks": [
+       {
+        "text": "Over 1.5 goals",
+        "market": "GOALS",
+        "odds": 1.18,
+        "p": 0.83,
+        "won": true
+       },
+       {
+        "text": "Anderlecht to win",
+        "market": "RESULT",
+        "odds": 1.9,
+        "p": 0.59,
+        "won": false
+       },
+       {
+        "text": "Anderlecht to win & Over 1.5 goals",
+        "market": "COMBO",
+        "odds": 2.05,
+        "p": 0.52,
+        "won": false
+       }
+      ]
+     },
+     {
+      "n": 5,
+      "home": "Genk",
+      "away": "Lommel United",
+      "status": "FT",
+      "score": "0-1",
+      "predicted": "2-1",
+      "picks": [
+       {
+        "text": "Over 1.5 goals",
+        "market": "GOALS",
+        "odds": 1.14,
+        "p": 0.88,
+        "won": false
+       },
+       {
+        "text": "BTTS - Yes",
+        "market": "BTTS",
+        "odds": 1.62,
+        "p": 0.66,
+        "won": false
+       },
+       {
+        "text": "Genk to win & BTTS - Yes",
+        "market": "COMBO",
+        "odds": 2.5,
+        "p": 0.44,
+        "won": false
+       }
+      ]
+     },
+     {
+      "n": 6,
+      "home": "Gent",
+      "away": "Antwerp",
+      "status": "FT",
+      "score": "3-0",
+      "predicted": "2-1",
+      "picks": [
+       {
+        "text": "Gent to score",
+        "market": "GOALS",
+        "odds": 1.12,
+        "p": 0.88,
+        "won": true
+       },
+       {
+        "text": "Gent to win",
+        "market": "RESULT",
+        "odds": 1.67,
+        "p": 0.62,
+        "won": true
+       },
+       {
+        "text": "Gent to win & Over 1.5 goals",
+        "market": "COMBO",
+        "odds": 1.88,
+        "p": 0.54,
+        "won": true
+       }
+      ]
+     },
+     {
+      "n": 7,
+      "home": "KV Mechelen",
+      "away": "Zulte Waregem",
+      "status": "FT",
+      "score": "2-1",
+      "predicted": "1-2",
+      "picks": [
+       {
+        "text": "Zulte Waregem to score",
+        "market": "GOALS",
+        "odds": 1.22,
+        "p": 0.83,
+        "won": true
+       },
+       {
+        "text": "Zulte Waregem draw no bet",
+        "market": "RESULT",
+        "odds": 1.73,
+        "p": 0.59,
+        "won": false
+       },
+       {
+        "text": "Zulte Waregem to win & Over 1.5 goals",
+        "market": "COMBO",
+        "odds": 2.8,
+        "p": 0.39,
+        "won": false
+       }
+      ]
+     },
+     {
+      "n": 8,
+      "home": "Santa Clara",
+      "away": "Estrela",
+      "status": "FT",
+      "score": "4-0",
+      "predicted": "1-0",
+      "picks": [
+       {
+        "text": "Santa Clara to score",
+        "market": "GOALS",
+        "odds": 1.22,
+        "p": 0.8,
+        "won": true
+       },
+       {
+        "text": "Santa Clara draw no bet",
+        "market": "RESULT",
+        "odds": 1.44,
+        "p": 0.64,
+        "won": true
+       },
+       {
+        "text": "Santa Clara to win either half",
+        "market": "HALVES",
+        "odds": 1.57,
+        "p": 0.58,
+        "won": true
+       }
+      ]
+     },
+     {
+      "n": 9,
+      "home": "Al Nassr",
+      "away": "Al-Wasl FC",
+      "status": "FT",
+      "score": "1-2",
+      "predicted": "2-2",
+      "picks": [
+       {
+        "text": "Over 1.5 goals",
+        "market": "GOALS",
+        "odds": 1.12,
+        "p": 0.87,
+        "won": true
+       },
+       {
+        "text": "BTTS - Yes",
+        "market": "BTTS",
+        "odds": 1.45,
+        "p": 0.67,
+        "won": true
+       },
+       {
+        "text": "Al-Wasl FC +1",
+        "market": "RESULT",
+        "odds": 1.88,
+        "p": 0.56,
+        "won": true
+       }
+      ]
+     },
+     {
+      "n": 10,
+      "home": "Arezzo",
+      "away": "Vicenza Virtus",
+      "status": "FT",
+      "score": "1-1",
+      "predicted": "1-0",
+      "picks": [
+       {
+        "text": "Under 3.5 goals",
+        "market": "GOALS",
+        "odds": 1.26,
+        "p": 0.8,
+        "won": true
+       },
+       {
+        "text": "Arezzo draw no bet",
+        "market": "RESULT",
+        "odds": 1.57,
+        "p": 0.65,
+        "won": true,
+        "void": true
+       },
+       {
+        "text": "Arezzo to win either half",
+        "market": "HALVES",
+        "odds": 1.67,
+        "p": 0.58,
+        "won": false
+       }
+      ]
+     },
+     {
+      "n": 11,
+      "home": "Catanzaro",
+      "away": "Empoli",
+      "status": "FT",
+      "score": "0-0",
+      "predicted": "2-1",
+      "picks": [
+       {
+        "text": "Catanzaro to score",
+        "market": "GOALS",
+        "odds": 1.15,
+        "p": 0.87,
+        "won": false
+       },
+       {
+        "text": "BTTS - Yes",
+        "market": "BTTS",
+        "odds": 1.67,
+        "p": 0.62,
+        "won": false
+       },
+       {
+        "text": "Catanzaro to win",
+        "market": "RESULT",
+        "odds": 1.87,
+        "p": 0.57,
+        "won": false
+       }
+      ]
+     },
+     {
+      "n": 12,
+      "home": "Cremonese",
+      "away": "Ascoli",
+      "status": "FT",
+      "score": "1-1",
+      "predicted": "2-1",
+      "picks": [
+       {
+        "text": "Over 1.5 goals",
+        "market": "GOALS",
+        "odds": 1.24,
+        "p": 0.82,
+        "won": true
+       },
+       {
+        "text": "Cremonese or draw",
+        "market": "RESULT",
+        "odds": 1.31,
+        "p": 0.73,
+        "won": true
+       },
+       {
+        "text": "BTTS - Yes",
+        "market": "BTTS",
+        "odds": 1.62,
+        "p": 0.6,
+        "won": true
+       }
+      ]
+     },
+     {
+      "n": 13,
+      "home": "Virtus Entella",
+      "away": "Benevento",
+      "status": "FT",
+      "score": "1-0",
+      "predicted": "0-1",
+      "picks": [
+       {
+        "text": "Benevento to score",
+        "market": "GOALS",
+        "odds": 1.25,
+        "p": 0.78,
+        "won": false
+       },
+       {
+        "text": "Benevento draw no bet",
+        "market": "RESULT",
+        "odds": 1.55,
+        "p": 0.6,
+        "won": false
+       },
+       {
+        "text": "Benevento to win either half",
+        "market": "HALVES",
+        "odds": 1.67,
+        "p": 0.57,
+        "won": false
+       }
+      ]
+     },
+     {
+      "n": 14,
+      "home": "Mantova",
+      "away": "Padova",
+      "status": "FT",
+      "score": "1-0",
+      "predicted": "2-1",
+      "picks": [
+       {
+        "text": "Over 1.5 goals",
+        "market": "GOALS",
+        "odds": 1.22,
+        "p": 0.85,
+        "won": false
+       },
+       {
+        "text": "Mantova to win",
+        "market": "RESULT",
+        "odds": 1.55,
+        "p": 0.64,
+        "won": true
+       },
+       {
+        "text": "Mantova to win & Over 1.5 goals",
+        "market": "COMBO",
+        "odds": 1.73,
+        "p": 0.57,
+        "won": false
+       }
+      ]
+     },
+     {
+      "n": 15,
+      "home": "Sudtirol",
+      "away": "Carrarese",
+      "status": "FT",
+      "score": "0-3",
+      "predicted": "0-1",
+      "picks": [
+       {
+        "text": "Under 3.5 goals",
+        "market": "GOALS",
+        "odds": 1.25,
+        "p": 0.87,
+        "won": true
+       },
+       {
+        "text": "Carrarese or draw",
+        "market": "RESULT",
+        "odds": 1.45,
+        "p": 0.69,
+        "won": true
+       },
+       {
+        "text": "Carrarese to win either half",
+        "market": "HALVES",
+        "odds": 1.85,
+        "p": 0.54,
+        "won": true
+       }
+      ]
+     },
+     {
+      "n": 16,
+      "home": "Cesena",
+      "away": "Pisa",
+      "status": "FT",
+      "score": "2-0",
+      "predicted": "1-2",
+      "picks": [
+       {
+        "text": "Pisa to score",
+        "market": "GOALS",
+        "odds": 1.2,
+        "p": 0.8,
+        "won": false
+       },
+       {
+        "text": "Pisa draw no bet",
+        "market": "RESULT",
+        "odds": 1.57,
+        "p": 0.61,
+        "won": false
+       },
+       {
+        "text": "Pisa to win either half",
+        "market": "HALVES",
+        "odds": 1.62,
+        "p": 0.57,
+        "won": false
+       }
+      ]
+     },
+     {
+      "n": 17,
+      "home": "Sampdoria",
+      "away": "Hellas Verona",
+      "status": "FT",
+      "score": "2-3",
+      "predicted": "2-1",
+      "picks": [
+       {
+        "text": "Sampdoria to score",
+        "market": "GOALS",
+        "odds": 1.33,
+        "p": 0.79,
+        "won": true
+       },
+       {
+        "text": "Sampdoria or draw",
+        "market": "RESULT",
+        "odds": 1.53,
+        "p": 0.63,
+        "won": false
+       },
+       {
+        "text": "BTTS - Yes",
+        "market": "BTTS",
+        "odds": 1.8,
+        "p": 0.57,
+        "won": true
+       }
+      ]
+     },
+     {
+      "n": 18,
+      "home": "Hearts",
+      "away": "Hibernian",
+      "status": "FT",
+      "score": "1-0",
+      "predicted": "3-1",
+      "picks": [
+       {
+        "text": "Over 1.5 goals",
+        "market": "GOALS",
+        "odds": 1.2,
+        "p": 0.9,
+        "won": false
+       },
+       {
+        "text": "Heart Of Midlothian to win",
+        "market": "RESULT",
+        "odds": 1.61,
+        "p": 0.63,
+        "won": true
+       },
+       {
+        "text": "Heart Of Midlothian to win & Over 1.5 goals",
+        "market": "COMBO",
+        "odds": 1.8,
+        "p": 0.6,
+        "won": false
+       }
+      ]
+     },
+     {
+      "n": 19,
+      "home": "Amal Tiznit",
+      "away": "Raja Casablanca",
+      "status": "FT",
+      "score": "2-1",
+      "predicted": "1-2",
+      "picks": [
+       {
+        "text": "Raja Casablanca to score",
+        "market": "GOALS",
+        "odds": 1.14,
+        "p": 0.82,
+        "won": true
+       },
+       {
+        "text": "Raja Casablanca draw no bet",
+        "market": "RESULT",
+        "odds": 1.32,
+        "p": 0.69,
+        "won": false
+       },
+       {
+        "text": "Raja Casablanca to win either half",
+        "market": "HALVES",
+        "odds": 1.44,
+        "p": 0.61,
+        "won": false
+       }
+      ]
+     },
+     {
+      "n": 20,
+      "home": "Widad Témara",
+      "away": "Ittihad Tanger",
+      "status": "FT",
+      "score": "1-1",
+      "predicted": "0-1",
+      "picks": [
+       {
+        "text": "Under 3.5 goals",
+        "market": "GOALS",
+        "odds": 1.17,
+        "p": 0.82,
+        "won": true
+       },
+       {
+        "text": "Ittihad Tanger or draw",
+        "market": "RESULT",
+        "odds": 1.39,
+        "p": 0.69,
+        "won": true
+       },
+       {
+        "text": "BTTS - No",
+        "market": "BTTS",
+        "odds": 1.7,
+        "p": 0.59,
+        "won": false
+       }
+      ]
+     }
+    ],
+    "checked": "2026-12-27T20:56:25",
+    "banker": {
+     "total": 1.85,
+     "won": true
+    },
+    "won": 30,
+    "lost": 30,
+    "waiting": 0,
+    "pick1": [
+     13,
+     20
+    ],
+    "correct_scores": 0
+   },
    "video_link": "https://youtu.be/13ywR9i4wEg",
    "posts": [
     {
@@ -1824,6 +2462,30 @@
      },
      "ready": true,
      "at": "2026-12-26T21:00"
+    },
+    {
+     "id": "win1",
+     "group": "results",
+     "title": "13/20 results (style 6)",
+     "when": "23:45",
+     "images": [
+      "media/2026-12-27/win-1.jpg",
+      "media/2026-12-27/win-1-2.jpg"
+     ],
+     "texts": {
+      "tg": "✅ Sunday Results | 27 December\nMatch Vision\n\n🔥 13 Of 20 Safest Picks Won\n✔️ 10 Of 20 Pick 2 Won\n✔️ 7 Of 20 Pick 3 Won\n✅ Banker 1.85 Won\n\nTomorrow's Games 👇\nhttps://www.youtube.com/@MatchVision707",
+      "wa": "✅ *Sunday Results | 27 December*\nMatch Vision\n\n🔥 13 Of 20 Safest Picks Won\n✔️ 10 Of 20 Pick 2 Won\n✔️ 7 Of 20 Pick 3 Won\n✅ Banker 1.85 Won\n\n*Tomorrow's Games* 👇\nhttps://t.me/matchvision707",
+      "x": "✅ Sunday Results | 27 December\nMatch Vision\n\n🔥 13 Of 20 Safest Picks Won\n\n📲 All picks: link in bio\n\n#MatchVision #PremierLeague #EPL #PrimeiraLiga #FootballPredictions",
+      "ig": "✅ Sunday Results | 27 December\nMatch Vision\n\n🔥 13 Of 20 Safest Picks Won\n✔️ 10 Of 20 Pick 2 Won\n✔️ 7 Of 20 Pick 3 Won\n✅ Banker 1.85 Won\n\nTomorrow's Games 👇\nhttps://t.me/matchvision707\n\n#matchvision #premierleague #epl #primeiraliga #footballpredictions",
+      "th": "✅ Sunday Results | 27 December\nMatch Vision\n\n🔥 13 Of 20 Safest Picks Won\n✔️ 10 Of 20 Pick 2 Won\n✔️ 7 Of 20 Pick 3 Won\n✅ Banker 1.85 Won\n\nTomorrow's Games 👇\nhttps://www.youtube.com/@MatchVision707",
+      "yt": "✅ 13 Of 20 Won | Sunday 27 December\nMatch Vision\n\n✔️ 10 Of 20 Pick 2 Won\n✔️ 7 Of 20 Pick 3 Won\n\nMore Winning Picks Coming Tomorrow. Subscribe And Turn On The Bell 🔔"
+     },
+     "auto": {
+      "tg": false
+     },
+     "note": "",
+     "ready": true,
+     "at": "2026-12-27T23:45"
     }
    ]
   },
@@ -28755,36 +29417,36 @@
  ],
  "win_rate": {
   "DC": {
-   "won": 538,
-   "of": 763
+   "won": 541,
+   "of": 768
   },
   "U3.5": {
-   "won": 312,
-   "of": 423
+   "won": 315,
+   "of": 426
   },
   "TEAM": {
-   "won": 506,
-   "of": 676
+   "won": 511,
+   "of": 684
   },
   "BTTS-Y": {
-   "won": 306,
-   "of": 534
+   "won": 309,
+   "of": 540
   },
   "WIN": {
-   "won": 341,
-   "of": 474
+   "won": 345,
+   "of": 480
   },
   "O2.5": {
    "won": 185,
    "of": 255
   },
   "O1.5": {
-   "won": 490,
-   "of": 624
+   "won": 495,
+   "of": 632
   },
   "BTTS-N": {
    "won": 131,
-   "of": 227
+   "of": 228
   },
   "O0.5 1st half": {
    "won": 94,
@@ -28815,12 +29477,12 @@
    "of": 16
   },
   "HANDICAP": {
-   "won": 111,
-   "of": 164
+   "won": 112,
+   "of": 166
   },
   "DRAW NO BET": {
-   "won": 251,
-   "of": 325
+   "won": 253,
+   "of": 331
   },
   "U1.5 1st half": {
    "won": 80,
@@ -28835,8 +29497,8 @@
    "of": 71
   },
   "HALVES": {
-   "won": 185,
-   "of": 284
+   "won": 187,
+   "of": 291
   },
   "HT/FT": {
    "won": 9,
@@ -28851,15 +29513,15 @@
    "of": 16
   },
   "COMBO": {
-   "won": 17,
-   "of": 31
+   "won": 19,
+   "of": 38
   },
   "SECOND HALF": {
    "won": 92,
-   "of": 136
+   "of": 137
   }
  },
- "banker_streak": 2,
+ "banker_streak": 3,
  "card_look": "Neat",
  "version": "5.24.37",
  "short_names": {
@@ -29501,5 +30163,5 @@
    "n": "Top10 On"
   }
  ],
- "priv_h": "abc689003e7f"
+ "priv_h": "9751883728f9"
 }
