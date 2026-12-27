@@ -19,7 +19,7 @@ window.setInterval=function(fn,ms,...a){if(typeof fn!=='function'||!(ms>=500))re
 <link rel="manifest" href="manifest-members.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<title>Match Vision VIP 4.93</title>
+<title>Match Vision VIP 4.94</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -1224,7 +1224,7 @@ html body .mg5 .cpill.cf-g,html body .cpill.cf-g{color:#22C55E!important;border-
 html body .mg5 .cpill.cf-l,html body .cpill.cf-l{color:#DFFB51!important;border-color:rgba(223,251,81,.55)!important;background:rgba(223,251,81,.12)!important}
 html body .mg5 .cpill.cf-y,html body .cpill.cf-y{color:#FACC15!important;border-color:rgba(250,204,21,.5)!important;background:rgba(250,204,21,.12)!important}
 html body .mg5 .cpill.cf-r,html body .cpill.cf-r{color:#F97316!important;border-color:rgba(249,115,22,.55)!important;background:rgba(249,115,22,.12)!important}</style>
-<script>window.MV_VER="4.93";try{document.documentElement.classList.toggle("crd",localStorage.getItem("mvCardLook")!=="Original");}catch(e){document.documentElement.classList.add("crd");}</script>
+<script>window.MV_VER="4.94";try{document.documentElement.classList.toggle("crd",localStorage.getItem("mvCardLook")!=="Original");}catch(e){document.documentElement.classList.add("crd");}</script>
 <script> 
 (function(){var R={};try{R=JSON.parse(localStorage.getItem('mvPicR')||'{}')||{};}catch(e){}var key=function(s){return String(s||'').split('?')[0].slice(-160);};
 function put(im){try{var r=R[key(im.getAttribute('src'))];if(r&&!im.style.aspectRatio)im.style.aspectRatio=r;}catch(e){}}var sv=0;
@@ -1426,7 +1426,7 @@ try{if(!localStorage.getItem('mv_mem_moved')){for(const k of Object.keys(localSt
 
 
 
-const VERSION='4.93';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.93' (the laptop reads this line for its "APP UPDATED" message)
+const VERSION='4.94';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.94' (the laptop reads this line for its "APP UPDATED" message)
 try{document.getElementById('tver').textContent='v'+VERSION;}catch(e){}
 
 function tpOn(){try{const x=((typeof feed!=='undefined'&&feed&&feed.settings)||[]).find(s=>s.k==='TOPPICKS_ALL_ON');return !x||x.v!==false;}catch(e){return true;}}
@@ -3052,7 +3052,7 @@ matchCard=mg5Card;
    
 
    const hsc=!!(L&&L.gh!=null&&!['NS','NF','PST','CANC'].includes(L.st));const lvc=!!(L&&(L.st==='LIVE'||L.st==='HT'));
-   const tn=n=>{let x=String(tn0(n)||'');if(!hsc)return x;if(window.mvOne)return mvOne(x);const y=x.replace(/\b(FC|SC|CF|AFC|FK|SK|AC|AS|CD|SV|BK|IF)\b\.?/gi,'').replace(/\s+/g,' ').trim();if(y)x=y;if(x.length>11){const w=x.split(' ');x=w[0].length>=4?w[0]:w.slice(0,2).join(' ');}return x;};
+   const tn=n=>{let x=String(tn0(n)||'');if(!hsc)return x;if(window.mvOne){const a=mvOne(tn0(m.home)),b=mvOne(tn0(m.away));return a===b&&m.home!==m.away?x:mvOne(x);}const y=x.replace(/\b(FC|SC|CF|AFC|FK|SK|AC|AS|CD|SV|BK|IF)\b\.?/gi,'').replace(/\s+/g,' ').trim();if(y)x=y;if(x.length>11){const w=x.split(' ');x=w[0].length>=4?w[0]:w.slice(0,2).join(' ');}return x;};
    const pkt=t=>{let z=String(t||'');if(hsc&&window.mvOne)[m.home,m.away].forEach(n=>{if(n)z=z.split(n).join(tn(n));});return z;};    
    const mid=hsc?`<b class="sc${lvc?' lv':''}">${L.gh}-${L.ga}</b>`:'<i class="vsx">vs</i>';
    const roll=!!r.closest('.rl2');
@@ -3136,7 +3136,7 @@ try{document.fonts.addEventListener('loadingdone',()=>{document.querySelectorAll
  function x5day(){document.querySelectorAll('.x5split b').forEach(b=>{const m=/^([A-Z][a-z]{2}) (\d\d:\d\d)$/.exec(b.textContent.trim());if(m&&!b.querySelector('.x5d'))b.innerHTML='<span class="x5d">'+m[1]+'</span>'+m[2];});}
  
 
- window.mvPF=function(n){const w=String(n||'').trim().split(/\s+/);if(w.length<2)return n;if(/^beitar$/i.test(w[0]))return w[0];if(/^(hapoel|maccabi|bnei|ironi)$/i.test(w[0]))return w.slice(1).join(' ');return n;};
+ window.mvPF=function(n){const w=String(n||'').trim().split(/\s+/);if(w.length<2)return n;if(/^beitar$/i.test(w[0]))return w[0];if(/^(hapoel|maccabi)$/i.test(w[0])&&/^(tel|haifa|petah)/i.test(w[1]))return n; if(/^(hapoel|maccabi|bnei|ironi)$/i.test(w[0]))return w.slice(1).join(' ');return n;};
  function shx(){document.querySelectorAll('#sheetBox,.modal-box').forEach(b=>{const on=!!b.querySelector('.m8sheet,.bigcard');if(b.classList.contains('mvsh')!==on)b.classList.toggle('mvsh',on);});}
  function fast(){try{shx();}catch(e){}try{x5day();}catch(e){}try{hero();}catch(e){}try{v6();}catch(e){}try{bands();}catch(e){}try{mvTop();}catch(e){}try{lazy();}catch(e){}try{fitB();}catch(e){}}
  document.addEventListener('click',e=>{const l=e.target.closest('.whyl,.mvr');if(!l)return;e.stopPropagation();e.preventDefault();const key=l.dataset.wk;OPEN[key]=!OPEN[key];
@@ -3316,8 +3316,9 @@ const _tk8=premTicketHTML;premTicketHTML=function(td){if(td&&td.picks&&td.picks.
 (function(){
 const NM=['1st','2nd','3rd'];let rkL=0,rkNS=false,gmF='all';
 const DROP=new Set(['fc','sc','ac','afc','cf','kv','kvc','fk','sk','bk','club','real','cd','ud','sv','vfb','vfl','tsg','as','ss','ssc','us','rc','rcd','sd','ca','cs','fsv','bsc']);
-const one=n=>{let t=String(n||'').trim();const w=t.split(/\s+/).filter(x=>!DROP.has(x.toLowerCase().replace(/[^a-z0-9.]/g,'')));t=w.join(' ')||t;if(/^hearts?(?: of midlothian)?$/i.test(t))return 'Hearts';if(t.length>11&&w.length>1&&!/^(sheffield|dundee|bristol|melbourne|crystal|notts|sparta pra|dinamo tir)\b/i.test(t)){const PF=/^(hapoel|maccabi|bnei|ironi|sporting|athletic|racing|deportivo|union|united|utd|city|town|county|rovers|wanderers|albion|\d+)$/i; const K=w.filter(x=>!PF.test(x));const J=K.join(' ');t=/^beitar$/i.test(w[0])?w[0]: (K.length&&K.length<w.length&&J.length<=12?J:(L=>{const W=/^(borussia|eintracht|bayer|olympique|stade|austria|virtus|dinamo|dynamo|fortuna|omonia|inter|red|bull|saint|st|san|santa|new|\d.*)$/i,i=L.findIndex((x,n)=>!W.test(x)&&!(n<L.length-1&&x!=='PSV'&&/^[A-Z]{2,4}$/.test(x)&&!/^(AL|EL|GO)$/.test(x))),k=i<0?0:i,x=L[k];return x.length<4&&x!=='PSV'?L.slice(k,k+2).join(' '):x;})(K.length?K:w));}return t;};window.mvOne=one;
-const pk=(t,m)=>{let s=String(t||'');for(const n of [m.home,m.away].filter(Boolean).sort((a,b)=>b.length-a.length)){const o=one(n);s=s.split(n).join(o);const sn=shortTeam(n);if(sn&&sn!==n)s=s.split(sn).join(o);}return s.replace(/\b(FC|KV|KVC|SC|AFC|CF|FK|SK|BK|AC|SV|CD|UD)\b\s?/g,'').replace(/\s{2,}/g,' ').trim();};
+const one=n=>{let t=String(n||'').trim();const w=t.split(/\s+/).filter(x=>!DROP.has(x.toLowerCase().replace(/[^a-z0-9.]/g,'')));t=w.join(' ')||t;if(/^hearts?(?: of midlothian)?$/i.test(t))return 'Hearts'; const s2=[[/^manchester city/i,'Man City'],[/^manchester u(nite|t)d/i,'Man Utd'],[/^paris (saint|st)\b/i,'PSG'],[/^west brom/i,'West Brom'],[/^queens park r/i,'QPR'],[/^d[iy]namo mosc/i,t]].find(x=>x[0].test(t));if(s2)return s2[1];if(/^paris fc$/i.test(String(n).trim())||/^(hapoel|maccabi) (tel aviv|haifa|petah)/i.test(t))return String(n).trim();if(t.length>11&&w.length>1&&!/^(sheffield|dundee|bristol|melbourne|crystal|notts|sparta pra\w*|dinamo tir\w*)\b/i.test(t)){const PF=/^(hapoel|maccabi|bnei|ironi|sporting|athletic|racing|deportivo|union|united|utd|city|town|county|rovers|wanderers|albion|\d+)$/i; const K=w.filter(x=>!PF.test(x));const J=K.join(' ');t=/^beitar$/i.test(w[0])?w[0]: (K.length&&K.length<w.length&&J.length<=12?J:(L=>{const W=/^(borussia|eintracht|bayer|olympique|stade|austria|virtus|dinamo|dynamo|fortuna|omonia|inter|red|bull|saint|st|san|santa|new|\d.*)$/i,i=L.findIndex((x,n)=>!W.test(x)&&!(n<L.length-1&&x!=='PSV'&&/^[A-Z]{2,4}$/.test(x)&&!/^(AL|EL|GO)$/.test(x))),k=i<0?0:i,x=L[k];return x.length<4&&x!=='PSV'?L.slice(k,k+2).join(' '):x;})(K.length?K:w));}return t;};window.mvOne=one;
+const nm2=m=>{const a=one(m.home),b=one(m.away);return a===b&&m.home!==m.away?[m.home,m.away]:[a,b];};
+const pk=(t,m)=>{let s=String(t||'');for(const n of [m.home,m.away].filter(Boolean).sort((a,b)=>b.length-a.length)){const o=nm2(m)[n===m.home?0:1];s=s.split(n).join(o);const sn=shortTeam(n);if(sn&&sn!==n)s=s.split(sn).join(o);}return s.replace(/\b(Paris )?(FC|KV|KVC|SC|AFC|CF|FK|SK|BK|AC|SV|CD|UD)\b\s?/g,(x,p)=>p?x:'').replace(/\s{2,}/g,' ').trim();};
 window.mvPickDay=()=>pickDay();function pickDay(){try{if(window.mvDay){const x=dayOf(window.mvDay);if(x&&(x.matches||[]).length)return x;}}catch(e){}
   try{const t=todayDay();if(t&&(t.matches||[]).length)return t;}catch(e){}const a=days().filter(x=>(x.matches||[]).length).sort((p,q)=>p.date<q.date?-1:1);return a[a.length-1]||null;}
 const stOf=(m,d)=>{const L=liveOf(m,d);return L&&['LIVE','HT'].includes(L.st)?'live':L&&['PST','CANC'].includes(L.st)?'fin':L&&L.st&&!['NS','NF'].includes(L.st)?'fin':(()=>{const k=koDate(m,d);return k&&Date.now()-k>150*60e3?'fin':'up';})();};    
@@ -3400,7 +3401,7 @@ renderHistory=function(){const el=$('p-history');if(!feed){el.innerHTML=M8L;retu
   if(rkNS)rows=rows.filter(r=>stOf(r.m,d)==='up');
   const _rs=rows.map(r=>pickState(r.p,rkL,r.m,d,liveOf(r.m,d))),_rw=_rs.filter(s=>s==='w'||s==='v').length;    
   const body=rows.map(r=>{const m=r.m,L=liveOf(m,d);const s=pickState(r.p,rkL,m,d,L);const cv=Math.round((r.p.chance||0)*100);const k=cv>=80?'cg':cv>=70?'cl':cv>=60?'cy':'cr';const lv=L&&['LIVE','HT'].includes(L.st);const fin=stOf(m,d)==='fin';
-    return `<div class="bkr one rk${k}" data-rk="${m.n}" data-rf="1"><span class="pcr">${crestHTML(m.hc,m.home)}${crestHTML(m.ac,m.away)}</span><span class="t"><b><span class="pkn">${esc(pk(r.p.text,m))}</span></b><small class="rowl"><span class="tmn">${esc(one(m.home))}</span>${L&&L.gh!=null&&(lv||fin)?`<b class="sc ${lv?'lv':''}">${L.gh}-${L.ga}</b>`:'<i class="vsx">vs</i>'}<span class="tmn">${esc(one(m.away))}</span></small></span>
+    return `<div class="bkr one rk${k}" data-rk="${m.n}" data-rf="1"><span class="pcr">${crestHTML(m.hc,m.home)}${crestHTML(m.ac,m.away)}</span><span class="t"><b><span class="pkn">${esc(pk(r.p.text,m))}</span></b><small class="rowl"><span class="tmn">${esc(nm2(m)[0])}</span>${L&&L.gh!=null&&(lv||fin)?`<b class="sc ${lv?'lv':''}">${L.gh}-${L.ga}</b>`:'<i class="vsx">vs</i>'}<span class="tmn">${esc(nm2(m)[1])}</span></small></span>
       <span class="rfc"><span class="cpill ${k}">${cv}%</span>${statePill(L,m,s)}</span><span class="o">${Number(r.p.odds||0).toFixed(2)}</span>${legMark(s)}</div>`;}).join('');
   el.innerHTML=`<div class="sechd" style="margin:0 0 10px"><span class="sect" style="margin:0;color:#DFFB51"><span class="rki"><svg viewBox="0 0 24 24"><path d="M4 20h16" stroke="#DFFB51" stroke-width="2.4" stroke-linecap="round"/><rect x="5.5" y="11" width="3" height="7" rx="1" fill="#DFFB51"/><rect x="10.5" y="5" width="3" height="13" rx="1" fill="#DFFB51"/><rect x="15.5" y="8.5" width="3" height="9.5" rx="1" fill="#DFFB51"/></svg></span>RANK BY PICK</span></div>
    <div class="m8seg">${[0,1,2].map(i=>`<button data-rl="${i}" class="${i===rkL?'on':''}">${NM[i]} Picks</button>`).join('')}</div>
@@ -3424,12 +3425,12 @@ document.addEventListener('click',e=>{const pg=e.target.closest('#p-home,#p-vide
 
 (function(){
 const DROP=new Set(['fc','sc','ac','afc','cf','kv','kvc','fk','sk','bk','club','real','cd','ud','sv','vfb','vfl','tsg','as','ss','ssc','us','rc','rcd','sd','ca','cs','fsv','bsc']);
-const one=n=>{let t=String(n||'').trim();const w=t.split(/\s+/).filter(x=>!DROP.has(x.toLowerCase().replace(/[^a-z0-9.]/g,'')));t=w.join(' ')||t;if(/^hearts?(?: of midlothian)?$/i.test(t))return 'Hearts';if(t.length>11&&w.length>1&&!/^(sheffield|dundee|bristol|melbourne|crystal|notts|sparta pra|dinamo tir)\b/i.test(t)){const PF=/^(hapoel|maccabi|bnei|ironi|sporting|athletic|racing|deportivo|union|united|utd|city|town|county|rovers|wanderers|albion|\d+)$/i; const K=w.filter(x=>!PF.test(x));const J=K.join(' ');t=/^beitar$/i.test(w[0])?w[0]: (K.length&&K.length<w.length&&J.length<=12?J:(L=>{const W=/^(borussia|eintracht|bayer|olympique|stade|austria|virtus|dinamo|dynamo|fortuna|omonia|inter|red|bull|saint|st|san|santa|new|\d.*)$/i,i=L.findIndex((x,n)=>!W.test(x)&&!(n<L.length-1&&x!=='PSV'&&/^[A-Z]{2,4}$/.test(x)&&!/^(AL|EL|GO)$/.test(x))),k=i<0?0:i,x=L[k];return x.length<4&&x!=='PSV'?L.slice(k,k+2).join(' '):x;})(K.length?K:w));}return t;};
+const one=n=>{let t=String(n||'').trim();const w=t.split(/\s+/).filter(x=>!DROP.has(x.toLowerCase().replace(/[^a-z0-9.]/g,'')));t=w.join(' ')||t;if(/^hearts?(?: of midlothian)?$/i.test(t))return 'Hearts'; const s2=[[/^manchester city/i,'Man City'],[/^manchester u(nite|t)d/i,'Man Utd'],[/^paris (saint|st)\b/i,'PSG'],[/^west brom/i,'West Brom'],[/^queens park r/i,'QPR'],[/^d[iy]namo mosc/i,t]].find(x=>x[0].test(t));if(s2)return s2[1];if(/^paris fc$/i.test(String(n).trim())||/^(hapoel|maccabi) (tel aviv|haifa|petah)/i.test(t))return String(n).trim();if(t.length>11&&w.length>1&&!/^(sheffield|dundee|bristol|melbourne|crystal|notts|sparta pra\w*|dinamo tir\w*)\b/i.test(t)){const PF=/^(hapoel|maccabi|bnei|ironi|sporting|athletic|racing|deportivo|union|united|utd|city|town|county|rovers|wanderers|albion|\d+)$/i; const K=w.filter(x=>!PF.test(x));const J=K.join(' ');t=/^beitar$/i.test(w[0])?w[0]: (K.length&&K.length<w.length&&J.length<=12?J:(L=>{const W=/^(borussia|eintracht|bayer|olympique|stade|austria|virtus|dinamo|dynamo|fortuna|omonia|inter|red|bull|saint|st|san|santa|new|\d.*)$/i,i=L.findIndex((x,n)=>!W.test(x)&&!(n<L.length-1&&x!=='PSV'&&/^[A-Z]{2,4}$/.test(x)&&!/^(AL|EL|GO)$/.test(x))),k=i<0?0:i,x=L[k];return x.length<4&&x!=='PSV'?L.slice(k,k+2).join(' '):x;})(K.length?K:w));}return t;};
 function fix(r){if(r.dataset.rf)return;r.dataset.rf='1';
   const b=r.querySelector('.t b'),cp=b&&b.querySelector('.cpill'),sm=r.querySelector('.t small'),st=sm&&sm.querySelector('.pill');
   const tm=[...r.querySelectorAll('.t small .tmn')];const names=tm.map(x=>x.textContent);
-  tm.forEach(x=>{x.textContent=one(x.textContent);});
-  const pk=b&&b.querySelector('.pkn');if(pk){let s=pk.textContent;names.forEach(n=>{if(n)s=s.split(n).join(one(n));});s=s.replace(/\b(FC|KV|KVC|SC|AFC|CF|FK|SK|BK|AC|SV|CD|UD)\b\s?/g,'').replace(/\s{2,}/g,' ').trim();pk.textContent=s;}
+  const o2=names.map(one);if(o2.length===2&&o2[0]===o2[1]&&names[0]!==names[1]){o2[0]=names[0];o2[1]=names[1];}tm.forEach((x,i)=>{x.textContent=o2[i];});
+  const pk=b&&b.querySelector('.pkn');if(pk){let s=pk.textContent;names.forEach((n,i)=>{if(n)s=s.split(n).join(o2[i]);});s=s.replace(/\b(Paris )?(FC|KV|KVC|SC|AFC|CF|FK|SK|BK|AC|SV|CD|UD)\b\s?/g,(x,p)=>p?x:'').replace(/\s{2,}/g,' ').trim();pk.textContent=s;}
   const ca=document.createElement('span');ca.className='rfc';
   if(cp){const v=parseInt(cp.textContent,10);cp.classList.add(v>=80?'cg':v>=70?'cl':v>=60?'cy':'cr');ca.appendChild(cp);}else{const e=document.createElement('span');e.className='cpill rfe';ca.appendChild(e);}
   if(st)ca.appendChild(st);
