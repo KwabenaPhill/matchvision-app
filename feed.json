@@ -1,6 +1,6 @@
 {
  "app": "Match Vision",
- "updated": "2026-12-27T15:53:08",
+ "updated": "2026-12-27T15:55:28",
  "builder": {
   "busy": false,
   "step": "Finished: 2026-12-27 Sunday",
@@ -320,7 +320,7 @@
      "hc": "media/crests/genk.png",
      "ac": "media/crests/lommel-united.png",
      "live": {
-      "st": "LIVE",
+      "st": "HT",
       "min": 45,
       "gh": 0,
       "ga": 0,
@@ -328,7 +328,7 @@
       "ha": 0,
       "espn": "1558718",
       "src": "API-Football",
-      "at": "2026-12-27T15:48:59"
+      "at": "2026-12-27T15:53:41"
      },
      "picks": [
       {
@@ -527,14 +527,14 @@
      "ac": "media/crests/estrela.png",
      "live": {
       "st": "LIVE",
-      "min": 17,
+      "min": 19,
       "gh": 0,
       "ga": 0,
       "hh": 0,
       "ha": 0,
       "espn": "1575588",
       "src": "API-Football",
-      "at": "2026-12-27T15:51:19"
+      "at": "2026-12-27T15:53:41"
      },
      "picks": [
       {
@@ -754,14 +754,14 @@
      "ac": "media/crests/empoli.png",
      "live": {
       "st": "LIVE",
-      "min": 89,
+      "min": 90,
       "gh": 0,
       "ga": 0,
       "hh": 0,
       "ha": 0,
       "espn": "1601675",
       "src": "API-Football",
-      "at": "2026-12-27T15:51:19"
+      "at": "2026-12-27T15:53:41"
      },
      "picks": [
       {
@@ -1052,15 +1052,19 @@
      "hc": "media/crests/sudtirol.png",
      "ac": "media/crests/carrarese.png",
      "live": {
-      "st": "LIVE",
-      "min": 90,
+      "st": "FT",
+      "min": null,
       "gh": 0,
       "ga": 3,
       "hh": 0,
       "ha": 2,
       "espn": "1601682",
       "src": "API-Football",
-      "at": "2026-12-27T15:48:59"
+      "at": "2026-12-27T15:53:41",
+      "corners": 5,
+      "cards": 6,
+      "dtries": 1,
+      "done_details": true
      },
      "picks": [
       {
@@ -1072,7 +1076,7 @@
         "o": "u",
         "v": 3.5
        },
-       "live": null,
+       "live": true,
        "mine": false,
        "why": "All nine Sudtirol home matches and seven of eight Carrarese away trips finished under four total goals."
       },
@@ -1084,7 +1088,7 @@
         "t": "dc",
         "s": "a"
        },
-       "live": null,
+       "live": true,
        "mine": false,
        "why": "Unbeaten in seven matches and fourth in expected points, Carrarese avoided defeat in four straight meetings."
       },
@@ -1097,7 +1101,7 @@
         "k": 2,
         "d": "l1w5l2w4l3w3l4w2l5w1l6w144l1w5l2w4l3w3l4w2l5w1l7w5l2w4l3w3l4w2l5w1l6w108l1w5l2w4l3w3l4w2l5w1l7w5l2w4l3w3l4w2l5w1l7w5l2w4l3w3l4w2l5w1l6w72l1w5l2w4l3w3l4w2l5w1l7w5l2w4l3w3l4w2l5w1l7w5l2w4l3w3l4w2l5w1l7w5l2w4l3w3l4w2l5w1l6w36l1w5l2w4l3w3l4w2l5w1l7w5l2w4l3w3l4w2l5w1l7w5l2w4l3w3l4w2l5w1l7w5l2w4l3w3l4w2l5w1l7w5l2w4l3w3l4w2l5w1l6"
        },
-       "live": null,
+       "live": true,
        "mine": false,
        "why": "Sudtirol rank fourteenth in expected points and lost both recent league matches against top-six opposition."
       }
@@ -29329,5 +29333,5 @@
    "n": "Top10 On"
   }
  ],
- "priv_h": "1ea61bed2924"
+ "priv_h": "30bbbe0d9712"
 }
