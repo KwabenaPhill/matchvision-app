@@ -1,6 +1,6 @@
 {
  "app": "Match Vision",
- "updated": "2026-12-27T17:59:53",
+ "updated": "2026-12-27T18:01:58",
  "builder": {
   "busy": false,
   "step": "Finished: 2026-12-27 Sunday",
@@ -37,14 +37,14 @@
      "ac": "media/crests/nottingham-forest.png",
      "live": {
       "st": "LIVE",
-      "min": 70,
+      "min": 72,
       "gh": 2,
       "ga": 0,
       "hh": 0,
       "ha": 0,
       "espn": "1557534",
       "src": "API-Football",
-      "at": "2026-12-27T17:58:12"
+      "at": "2026-12-27T18:00:18"
      },
      "picks": [
       {
@@ -417,14 +417,14 @@
      "ac": "media/crests/antwerp.png",
      "live": {
       "st": "LIVE",
-      "min": 26,
+      "min": 27,
       "gh": 1,
       "ga": 0,
       "hh": 1,
       "ha": 0,
       "espn": "1558719",
       "src": "API-Football",
-      "at": "2026-12-27T17:58:12"
+      "at": "2026-12-27T18:00:18"
      },
      "picks": [
       {
@@ -490,7 +490,17 @@
      "win": null,
      "hc": "media/crests/kv-mechelen.png",
      "ac": "media/crests/zulte-waregem.png",
-     "live": null,
+     "live": {
+      "st": "NS",
+      "min": null,
+      "gh": null,
+      "ga": null,
+      "hh": null,
+      "ha": null,
+      "espn": "1558721",
+      "src": "API-Football",
+      "at": "2026-12-27T18:00:18"
+     },
      "picks": [
       {
        "text": "Zulte Waregem to score",
@@ -640,15 +650,19 @@
      "hc": "media/crests/al-nassr.png",
      "ac": "media/crests/al-wasl-fc.png",
      "live": {
-      "st": "LIVE",
-      "min": 90,
+      "st": "FT",
+      "min": null,
       "gh": 1,
       "ga": 2,
       "hh": 0,
       "ha": 1,
       "espn": "1629946",
       "src": "API-Football",
-      "at": "2026-12-27T17:55:59"
+      "at": "2026-12-27T18:00:18",
+      "corners": 10,
+      "cards": 3,
+      "dtries": 1,
+      "done_details": true
      },
      "picks": [
       {
@@ -660,7 +674,7 @@
         "o": "o",
         "v": 1.5
        },
-       "live": null,
+       "live": true,
        "mine": false,
        "why": "All six Al-Wasl FC trips and six of eight Al-Nassr home games saw 2 or more total goals."
       },
@@ -672,7 +686,7 @@
         "t": "btts",
         "y": 1
        },
-       "live": null,
+       "live": true,
        "mine": false,
        "why": "Full-strength Al-Wasl FC scored in every away game and test a rotated home defense before facing Al-Hilal."
       },
@@ -685,7 +699,7 @@
         "k": 1,
         "d": "w10v1w9l1v1w8l2v1w7l3v1w6l4v1w5l5v1w4l6v1w3l7v1w2l8v1w1"
        },
-       "live": null,
+       "live": true,
        "mine": false,
        "why": "Unbeaten in eight matches, Al-Wasl FC catch Al-Nassr missing Ronaldo and rotating regulars before facing Al-Hilal."
       }
@@ -1196,14 +1210,14 @@
      "ac": "media/crests/pisa.png",
      "live": {
       "st": "LIVE",
-      "min": 85,
+      "min": 86,
       "gh": 2,
       "ga": 0,
       "hh": 1,
       "ha": 0,
       "espn": "1601676",
       "src": "API-Football",
-      "at": "2026-12-27T17:58:12"
+      "at": "2026-12-27T18:00:18"
      },
      "picks": [
       {
@@ -29417,5 +29431,5 @@
    "n": "Top10 On"
   }
  ],
- "priv_h": "56f4895d5f09"
+ "priv_h": "f83cd18fafb4"
 }
