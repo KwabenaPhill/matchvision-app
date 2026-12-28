@@ -1,12 +1,1539 @@
 {
  "app": "Match Vision",
- "updated": "2026-12-28T03:02:51",
+ "updated": "2026-12-28T03:47:24",
  "builder": {
   "busy": false,
-  "step": "Finished: 2026-12-27 Sunday",
+  "step": "Finished: 2026-12-28 Monday",
   "done": 1.0
  },
  "days": [
+  {
+   "date": "2026-12-28",
+   "where": "Ready to Upload",
+   "title": "MONDAY'S FOOTBALL PREDICTIONS TODAY | 28 DECEMBER | 20 MATCHES PREDICTED",
+   "matches": [
+    {
+     "n": 1,
+     "league": "Primeira Liga",
+     "kickoff": "20:45",
+     "home": "Porto",
+     "away": "Nacional",
+     "score": "3-0",
+     "date": "2026-12-28",
+     "odds": [
+      1.13,
+      10.0,
+      21.0
+     ],
+     "labels": [
+      "SAFEST PICK",
+      "SECOND PICK",
+      "THIRD PICK"
+     ],
+     "so": 6.05,
+     "postponed": null,
+     "win": null,
+     "hc": "media/crests/porto.png",
+     "ac": "media/crests/nacional.png",
+     "live": null,
+     "picks": [
+      {
+       "text": "FC Porto over 1.5 goals",
+       "odds": 1.2,
+       "chance": 0.8,
+       "rule": {
+        "t": "ts",
+        "s": "h",
+        "v": 1.5
+       },
+       "live": null,
+       "mine": false,
+       "why": "FC Porto scored at least twice in all 7 home league games, with 18 goals in total."
+      },
+      {
+       "text": "FC Porto -1.5",
+       "odds": 1.42,
+       "chance": 0.68,
+       "rule": {
+        "t": "hc",
+        "s": "h",
+        "v": -1.5
+       },
+       "live": null,
+       "mine": false,
+       "why": "FC Porto won all 7 home league games, while Nacional lost 4 of 7 away."
+      },
+      {
+       "text": "FC Porto to win 1st half",
+       "odds": 1.44,
+       "chance": 0.64,
+       "rule": {
+        "t": "x",
+        "k": 2,
+        "d": "l180w36l144w72l108w108l72w144l36"
+       },
+       "live": null,
+       "mine": false,
+       "why": "FC Porto won 3 of 4 tracked home first halves, firing 11.8 shots while conceding 0.2 goals."
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "league": "Primeira Liga",
+     "kickoff": "18:00",
+     "home": "Maritimo",
+     "away": "SC Braga",
+     "score": "1-2",
+     "date": "2026-12-28",
+     "odds": [
+      5.2,
+      3.95,
+      1.75
+     ],
+     "labels": [
+      "SAFEST PICK",
+      "SECOND PICK",
+      "THIRD PICK"
+     ],
+     "so": 7.95,
+     "postponed": null,
+     "win": null,
+     "hc": "media/crests/maritimo.png",
+     "ac": "media/crests/sc-braga.png",
+     "live": null,
+     "picks": [
+      {
+       "text": "SC Braga or draw",
+       "odds": 1.2,
+       "chance": 0.81,
+       "rule": {
+        "t": "dc",
+        "s": "a"
+       },
+       "live": null,
+       "mine": false,
+       "why": "Maritimo lost 5 straight home league games, while SC Braga lost only 2 of their last 10 overall."
+      },
+      {
+       "text": "Over 1.5 goals",
+       "odds": 1.3,
+       "chance": 0.75,
+       "rule": {
+        "t": "g",
+        "o": "o",
+        "v": 1.5
+       },
+       "live": null,
+       "mine": false,
+       "why": "Six straight Maritimo home league games and 5 of Braga's last 6 saw 2 or more total goals."
+      },
+      {
+       "text": "BTTS - Yes",
+       "odds": 1.91,
+       "chance": 0.56,
+       "rule": {
+        "t": "btts",
+        "y": 1
+       },
+       "live": null,
+       "mine": false,
+       "why": "Maritimo scored in 5 of 7 home league games while SC Braga conceded in 6 straight matches."
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "league": "Primeira Liga",
+     "kickoff": "18:45",
+     "home": "GIL Vicente",
+     "away": "Arouca",
+     "score": "1-0",
+     "date": "2026-12-28",
+     "odds": [
+      2.13,
+      3.44,
+      3.73
+     ],
+     "labels": [
+      "SAFEST PICK",
+      "SECOND PICK",
+      "THIRD PICK"
+     ],
+     "so": 6.5,
+     "postponed": null,
+     "win": null,
+     "hc": "media/crests/gil-vicente.png",
+     "ac": "media/crests/arouca.png",
+     "live": null,
+     "picks": [
+      {
+       "text": "GIL Vicente or draw",
+       "odds": 1.31,
+       "chance": 0.74,
+       "rule": {
+        "t": "dc",
+        "s": "h"
+       },
+       "live": null,
+       "mine": false,
+       "why": "GIL Vicente average 14.4 shots per home game against an Arouca defense conceding 16.9 shots per away trip."
+      },
+      {
+       "text": "Under 2.5 goals",
+       "odds": 1.75,
+       "chance": 0.6,
+       "rule": {
+        "t": "g",
+        "o": "u",
+        "v": 2.5
+       },
+       "live": null,
+       "mine": false,
+       "why": "Both sides saw 2 or fewer goals in 6 of 8 league venue matches this season."
+      },
+      {
+       "text": "Draw 1st half",
+       "odds": 2.17,
+       "chance": 0.48,
+       "rule": {
+        "t": "x",
+        "k": 2,
+        "d": "w36l180w36l180w36l180w36l180w36"
+       },
+       "live": null,
+       "mine": false,
+       "why": "Four of their last 5 meetings were goalless at half-time, and both teams average under 0.6 first-half goals."
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "league": "Egypt Premier League",
+     "kickoff": "15:00",
+     "home": "El Gouna FC",
+     "away": "Ghazl El Mehalla",
+     "score": "0-1",
+     "date": "2026-12-28",
+     "odds": [
+      3.19,
+      2.77,
+      2.7
+     ],
+     "labels": [
+      "SAFEST PICK",
+      "SECOND PICK",
+      "THIRD PICK"
+     ],
+     "so": 5.7,
+     "postponed": null,
+     "win": null,
+     "hc": "media/crests/el-gouna-fc.png",
+     "ac": "media/crests/ghazl-el-mehalla.png",
+     "live": null,
+     "picks": [
+      {
+       "text": "Ghazl El Mehalla to score",
+       "odds": 1.43,
+       "chance": 0.69,
+       "rule": {
+        "t": "ts",
+        "s": "a",
+        "v": 0.5
+       },
+       "live": null,
+       "mine": false,
+       "why": "El Gouna FC conceded in all 6 home league games and 9 times in their last 3 overall."
+      },
+      {
+       "text": "Ghazl El Mehalla draw no bet",
+       "odds": 1.8,
+       "chance": 0.58,
+       "rule": {
+        "t": "x",
+        "k": 1,
+        "d": "v1w9l1v1w8l2v1w7l3v1w6l4v1w5l5v1w4l6v1w3l7v1w2l8v1w1l9v1"
+       },
+       "live": null,
+       "mine": false,
+       "why": "El Gouna FC are winless in 6 home games while Ghazl El Mehalla beat both bottom opponents."
+      },
+      {
+       "text": "Ghazl El Mehalla to win either half",
+       "odds": 1.91,
+       "chance": 0.55,
+       "rule": {
+        "t": "x",
+        "k": 2,
+        "d": "l1w5l2w4l3w3l4w2l5w1l6w144l1w5l2w4l3w3l4w2l5w1l7w5l2w4l3w3l4w2l5w1l6w108l1w5l2w4l3w3l4w2l5w1l7w5l2w4l3w3l4w2l5w1l7w5l2w4l3w3l4w2l5w1l6w72l1w5l2w4l3w3l4w2l5w1l7w5l2w4l3w3l4w2l5w1l7w5l2w4l3w3l4w2l5w1l7w5l2w4l3w3l4w2l5w1l6w36l1w5l2w4l3w3l4w2l5w1l7w5l2w4l3w3l4w2l5w1l7w5l2w4l3w3l4w2l5w1l7w5l2w4l3w3l4w2l5w1l7w5l2w4l3w3l4w2l5w1l6"
+       },
+       "live": null,
+       "mine": false,
+       "why": "The visiting side won at least one half in 5 of El Gouna FC's 6 home league games."
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "league": "Egypt Premier League",
+     "kickoff": "15:00",
+     "home": "El Mokawloon",
+     "away": "Abu Qair Semad",
+     "score": "1-1",
+     "date": "2026-12-28",
+     "odds": [
+      2.23,
+      2.75,
+      4.36
+     ],
+     "labels": [
+      "SAFEST PICK",
+      "SECOND PICK",
+      "THIRD PICK"
+     ],
+     "so": 5.5,
+     "postponed": null,
+     "win": null,
+     "hc": "media/crests/el-mokawloon.png",
+     "ac": "media/crests/abu-qair-semad.png",
+     "live": null,
+     "picks": [
+      {
+       "text": "Abu Qair Semad +1",
+       "odds": 1.32,
+       "chance": 0.74,
+       "rule": {
+        "t": "x",
+        "k": 1,
+        "d": "w10v1w9l1v1w8l2v1w7l3v1w6l4v1w5l5v1w4l6v1w3l7v1w2l8v1w1"
+       },
+       "live": null,
+       "mine": false,
+       "why": "El Mokawloon won once in 5 home games, while Abu Qair Semad went unbeaten in 5 straight matches."
+      },
+      {
+       "text": "Over 0.5 goals 2nd half",
+       "odds": 1.4,
+       "chance": 0.7,
+       "rule": {
+        "t": "x",
+        "k": 2,
+        "d": "l1w35l1w35l1w35l1w35l1w35l1w35l1w35l1w35l1w35l1w35l1w35l1w35l1w35l1w35l1w35l1w35l1w35l1w35l1w35l1w35l1w35l1w35l1w35l1w35l1w35"
+       },
+       "live": null,
+       "mine": false,
+       "why": "All 5 El Mokawloon home league games produced second-half goals, with 11 goals arriving after the break."
+      },
+      {
+       "text": "Multigoals 2-3",
+       "odds": 2.0,
+       "chance": 0.52,
+       "rule": {
+        "t": "x",
+        "k": 1,
+        "d": "l2w2l7w2l7w2l8w1l69"
+       },
+       "live": null,
+       "mine": false,
+       "why": "Five of 6 Abu Qair Semad away trips and 3 of 5 home games finished with 2-3 goals."
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "league": "Egypt Premier League",
+     "kickoff": "18:00",
+     "home": "Olympic El Qanah",
+     "away": "Petrojet",
+     "score": "1-1",
+     "date": "2026-12-28",
+     "odds": [
+      2.63,
+      3.05,
+      2.94
+     ],
+     "labels": [
+      "SAFEST PICK",
+      "SECOND PICK",
+      "THIRD PICK"
+     ],
+     "so": 5.5,
+     "postponed": null,
+     "win": null,
+     "hc": "media/crests/olympic-el-qanah.png",
+     "ac": "media/crests/petrojet.png",
+     "live": null,
+     "picks": [
+      {
+       "text": "Olympic El Qanah to score",
+       "odds": 1.31,
+       "chance": 0.76,
+       "rule": {
+        "t": "ts",
+        "s": "h",
+        "v": 0.5
+       },
+       "live": null,
+       "mine": false,
+       "why": "Petrojet conceded in all 6 away league games and have lost their last 5 matches overall."
+      },
+      {
+       "text": "Olympic El Qanah or draw",
+       "odds": 1.44,
+       "chance": 0.69,
+       "rule": {
+        "t": "dc",
+        "s": "h"
+       },
+       "live": null,
+       "mine": false,
+       "why": "Petrojet have won just 1 of 6 away matches and lost 5 straight across all competitions."
+      },
+      {
+       "text": "Multigoals 2-3",
+       "odds": 1.95,
+       "chance": 0.55,
+       "rule": {
+        "t": "x",
+        "k": 1,
+        "d": "l2w2l7w2l7w2l8w1l69"
+       },
+       "live": null,
+       "mine": false,
+       "why": "Four of 5 home games here and 5 of 6 Petrojet away trips finished with 2-3 goals."
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "league": "Egypt Premier League",
+     "kickoff": "18:00",
+     "home": "Al Ahly",
+     "away": "Al Ittihad",
+     "score": "2-1",
+     "date": "2026-12-28",
+     "odds": [
+      1.42,
+      4.5,
+      8.65
+     ],
+     "labels": [
+      "SAFEST PICK",
+      "SECOND PICK",
+      "THIRD PICK"
+     ],
+     "so": 8.5,
+     "postponed": null,
+     "win": null,
+     "hc": "media/crests/al-ahly.png",
+     "ac": "media/crests/al-ittihad.png",
+     "live": null,
+     "picks": [
+      {
+       "text": "Al Ahly to win either half",
+       "odds": 1.25,
+       "chance": 0.8,
+       "rule": {
+        "t": "x",
+        "k": 2,
+        "d": "l6w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l1w36l6w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l1w72l6w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l1w108l6w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l1w144l6w1l5w2l4w3l3w4l2w5l1"
+       },
+       "live": null,
+       "mine": false,
+       "why": "Al Ahly won a half in 5 of 6 home league games and 4 of 5 meetings."
+      },
+      {
+       "text": "Al Ahly to win",
+       "odds": 1.42,
+       "chance": 0.68,
+       "rule": {
+        "t": "win",
+        "s": "h"
+       },
+       "live": null,
+       "mine": false,
+       "why": "Al Ahly won 4 of 6 home league games, while Al Ittihad miss suspended top scorer Hossam Hassan."
+      },
+      {
+       "text": "Al Ahly to win & Over 1.5 goals",
+       "odds": 1.7,
+       "chance": 0.6,
+       "rule": {
+        "t": "x",
+        "k": 1,
+        "d": "l20w2l8w3l7w4l6w5l5w6l4w7l3w8l2w9l1"
+       },
+       "live": null,
+       "mine": false,
+       "why": "Al Ahly won 4 of the last 5 meetings and scored 2+ in their last 6 games."
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "league": "Nigeria NPFL",
+     "kickoff": "15:00",
+     "home": "Doma United",
+     "away": "Shooting Stars",
+     "score": "1-0",
+     "date": "2026-12-28",
+     "odds": [
+      1.5,
+      3.65,
+      7.6
+     ],
+     "labels": [
+      "SAFEST PICK",
+      "SECOND PICK",
+      "THIRD PICK"
+     ],
+     "so": 3.5,
+     "postponed": null,
+     "win": null,
+     "hc": "media/crests/doma-united.png",
+     "ac": "media/crests/shooting-stars.png",
+     "live": null,
+     "picks": [
+      {
+       "text": "Doma United draw no bet",
+       "odds": 1.17,
+       "chance": 0.84,
+       "rule": {
+        "t": "x",
+        "k": 1,
+        "d": "v1l9w1v1l8w2v1l7w3v1l6w4v1l5w5v1l4w6v1l3w7v1l2w8v1l1w9v1"
+       },
+       "live": null,
+       "mine": false,
+       "why": "Doma United are unbeaten in 9 home league games, while Shooting Stars are winless across 9 away trips."
+      },
+      {
+       "text": "Under 2.5 goals",
+       "odds": 1.57,
+       "chance": 0.69,
+       "rule": {
+        "t": "g",
+        "o": "u",
+        "v": 2.5
+       },
+       "live": null,
+       "mine": false,
+       "why": "Seven of 9 Doma home games and 6 of 9 Shooting Stars trips finished under 3 goals."
+      },
+      {
+       "text": "Draw 1st half",
+       "odds": 2.1,
+       "chance": 0.48,
+       "rule": {
+        "t": "x",
+        "k": 2,
+        "d": "w36l180w36l180w36l180w36l180w36"
+       },
+       "live": null,
+       "mine": false,
+       "why": "Five of Doma United's last 6 home games and Shooting Stars' last 2 trips were tied at half-time."
+      }
+     ]
+    },
+    {
+     "n": 9,
+     "league": "Nigeria NPFL",
+     "kickoff": "15:00",
+     "home": "Enyimba",
+     "away": "Kwara United",
+     "score": "0-0",
+     "date": "2026-12-28",
+     "odds": [
+      1.73,
+      3.6,
+      5.3
+     ],
+     "labels": [
+      "SAFEST PICK",
+      "SECOND PICK",
+      "THIRD PICK"
+     ],
+     "so": 6.0,
+     "postponed": null,
+     "win": null,
+     "hc": "media/crests/enyimba.png",
+     "ac": "media/crests/kwara-united.png",
+     "live": null,
+     "picks": [
+      {
+       "text": "Under 2.5 goals",
+       "odds": 1.52,
+       "chance": 0.73,
+       "rule": {
+        "t": "g",
+        "o": "u",
+        "v": 2.5
+       },
+       "live": null,
+       "mine": false,
+       "why": "All 9 Kwara United away games and Enyimba's last 6 home matches finished with under 3 goals."
+      },
+      {
+       "text": "BTTS - No",
+       "odds": 1.56,
+       "chance": 0.65,
+       "rule": {
+        "t": "btts",
+        "y": 0
+       },
+       "live": null,
+       "mine": false,
+       "why": "Enyimba failed to score in 5 of 6 games, while Kwara United blanked in 5 of 9 away."
+      },
+      {
+       "text": "Kwara United or draw",
+       "odds": 2.1,
+       "chance": 0.55,
+       "rule": {
+        "t": "dc",
+        "s": "a"
+       },
+       "live": null,
+       "mine": false,
+       "why": "Enyimba scored just 1 goal across 6 games, while Kwara United went unbeaten in 6 straight."
+      }
+     ]
+    },
+    {
+     "n": 10,
+     "league": "Nigeria NPFL",
+     "kickoff": "15:00",
+     "home": "Inter Lagos",
+     "away": "Niger Tornadoes",
+     "score": "0-1",
+     "date": "2026-12-28",
+     "odds": [
+      2.12,
+      3.1,
+      3.7
+     ],
+     "labels": [
+      "SAFEST PICK",
+      "SECOND PICK",
+      "THIRD PICK"
+     ],
+     "so": 8.5,
+     "postponed": null,
+     "win": null,
+     "hc": "media/crests/inter-lagos.png",
+     "ac": "media/crests/niger-tornadoes.png",
+     "live": null,
+     "picks": [
+      {
+       "text": "Niger Tornadoes +1",
+       "odds": 1.3,
+       "chance": 0.76,
+       "rule": {
+        "t": "x",
+        "k": 1,
+        "d": "w10v1w9l1v1w8l2v1w7l3v1w6l4v1w5l5v1w4l6v1w3l7v1w2l8v1w1"
+       },
+       "live": null,
+       "mine": false,
+       "why": "Inter Lagos won once in 9 home games without a 2-goal win and lost 5 straight overall."
+      },
+      {
+       "text": "Under 2.5 goals",
+       "odds": 1.67,
+       "chance": 0.6,
+       "rule": {
+        "t": "g",
+        "o": "u",
+        "v": 2.5
+       },
+       "live": null,
+       "mine": false,
+       "why": "Six of 9 Niger Tornadoes away games stayed under 3 goals, and they scored just 5 times there."
+      },
+      {
+       "text": "BTTS - No",
+       "odds": 1.91,
+       "chance": 0.52,
+       "rule": {
+        "t": "btts",
+        "y": 0
+       },
+       "live": null,
+       "mine": false,
+       "why": "Niger Tornadoes failed to score in 5 of 9 away games and kept 3 clean sheets there."
+      }
+     ]
+    },
+    {
+     "n": 11,
+     "league": "Nigeria NPFL",
+     "kickoff": "15:00",
+     "home": "Kun Khalifat FC",
+     "away": "Ikorodu City",
+     "score": "2-1",
+     "date": "2026-12-28",
+     "odds": [
+      1.96,
+      3.45,
+      3.6
+     ],
+     "labels": [
+      "SAFEST PICK",
+      "SECOND PICK",
+      "THIRD PICK"
+     ],
+     "so": 6.0,
+     "postponed": null,
+     "win": null,
+     "hc": "media/crests/kun-khalifat-fc.png",
+     "ac": "media/crests/ikorodu-city.png",
+     "live": null,
+     "picks": [
+      {
+       "text": "Over 1.5 goals",
+       "odds": 1.22,
+       "chance": 0.76,
+       "rule": {
+        "t": "g",
+        "o": "o",
+        "v": 1.5
+       },
+       "live": null,
+       "mine": false,
+       "why": "Seven of 9 Ikorodu City away games and both meetings saw 2 or more total goals."
+      },
+      {
+       "text": "Kun Khalifat FC draw no bet",
+       "odds": 1.44,
+       "chance": 0.62,
+       "rule": {
+        "t": "x",
+        "k": 1,
+        "d": "v1l9w1v1l8w2v1l7w3v1l6w4v1l5w5v1l4w6v1l3w7v1l2w8v1l1w9v1"
+       },
+       "live": null,
+       "mine": false,
+       "why": "Kun Khalifat FC won 3 of their last 5, while Ikorodu City won just 2 of 9 away."
+      },
+      {
+       "text": "Kun Khalifat FC to win 2nd half",
+       "odds": 2.29,
+       "chance": 0.45,
+       "rule": {
+        "t": "x",
+        "k": 2,
+        "d": "l6w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l1"
+       },
+       "live": null,
+       "mine": false,
+       "why": "Kun Khalifat FC won 5 of 8 home second halves, while Ikorodu City average 1.0 conceded after half-time."
+      }
+     ]
+    },
+    {
+     "n": 12,
+     "league": "Nigeria NPFL",
+     "kickoff": "15:00",
+     "home": "Nasarawa United",
+     "away": "Abia Warriors",
+     "score": "3-1",
+     "date": "2026-12-28",
+     "odds": [
+      1.48,
+      3.95,
+      7.85
+     ],
+     "labels": [
+      "SAFEST PICK",
+      "SECOND PICK",
+      "THIRD PICK"
+     ],
+     "so": 17.0,
+     "postponed": null,
+     "win": null,
+     "hc": "media/crests/nasarawa-united.png",
+     "ac": "media/crests/abia-warriors.png",
+     "live": null,
+     "picks": [
+      {
+       "text": "Nasarawa United draw no bet",
+       "odds": 1.17,
+       "chance": 0.86,
+       "rule": {
+        "t": "x",
+        "k": 1,
+        "d": "v1l9w1v1l8w2v1l7w3v1l6w4v1l5w5v1l4w6v1l3w7v1l2w8v1l1w9v1"
+       },
+       "live": null,
+       "mine": false,
+       "why": "Nasarawa United are unbeaten in 9 home games, while Abia Warriors lost 6 of 9 away."
+      },
+      {
+       "text": "Nasarawa United over 1.5 goals",
+       "odds": 1.79,
+       "chance": 0.6,
+       "rule": {
+        "t": "ts",
+        "s": "h",
+        "v": 1.5
+       },
+       "live": null,
+       "mine": false,
+       "why": "Nasarawa scored 2+ in 5 of their last 6 home games, while Abia conceded 18 in 9 away."
+      },
+      {
+       "text": "Nasarawa United to win 1st half",
+       "odds": 2.05,
+       "chance": 0.52,
+       "rule": {
+        "t": "x",
+        "k": 2,
+        "d": "l180w36l144w72l108w108l72w144l36"
+       },
+       "live": null,
+       "mine": false,
+       "why": "Nasarawa won 5 of 8 home first halves, while Abia Warriors have no first-half goal in 8 away."
+      }
+     ]
+    },
+    {
+     "n": 13,
+     "league": "Nigeria NPFL",
+     "kickoff": "15:00",
+     "home": "Plateau United",
+     "away": "Enugu Rangers",
+     "score": "0-1",
+     "date": "2026-12-28",
+     "odds": [
+      1.74,
+      3.35,
+      4.9
+     ],
+     "labels": [
+      "SAFEST PICK",
+      "SECOND PICK",
+      "THIRD PICK"
+     ],
+     "so": 10.0,
+     "postponed": null,
+     "win": null,
+     "hc": "media/crests/plateau-united.png",
+     "ac": "media/crests/enugu-rangers.png",
+     "live": null,
+     "picks": [
+      {
+       "text": "Under 3.5 goals",
+       "odds": 1.17,
+       "chance": 0.79,
+       "rule": {
+        "t": "g",
+        "o": "u",
+        "v": 3.5
+       },
+       "live": null,
+       "mine": false,
+       "why": "All 5 recent meetings and 7 of 9 Enugu Rangers away games finished with under 4 goals."
+      },
+      {
+       "text": "Enugu Rangers +1",
+       "odds": 1.48,
+       "chance": 0.72,
+       "rule": {
+        "t": "x",
+        "k": 1,
+        "d": "w10v1w9l1v1w8l2v1w7l3v1w6l4v1w5l5v1w4l6v1w3l7v1w2l8v1w1"
+       },
+       "live": null,
+       "mine": false,
+       "why": "Enugu Rangers lost just twice in 9 away games, while Plateau United are winless in 5 straight."
+      },
+      {
+       "text": "BTTS - No",
+       "odds": 1.63,
+       "chance": 0.55,
+       "rule": {
+        "t": "btts",
+        "y": 0
+       },
+       "live": null,
+       "mine": false,
+       "why": "Four of the last 5 meetings saw a blank, and Enugu Rangers allowed 1 goal across 3 games."
+      }
+     ]
+    },
+    {
+     "n": 14,
+     "league": "Nigeria NPFL",
+     "kickoff": "15:00",
+     "home": "Ranchers Bees",
+     "away": "Sporting Lagos",
+     "score": "2-1",
+     "date": "2026-12-28",
+     "odds": [
+      1.5,
+      3.5,
+      8.55
+     ],
+     "labels": [
+      "SAFEST PICK",
+      "SECOND PICK",
+      "THIRD PICK"
+     ],
+     "so": 10.0,
+     "postponed": null,
+     "win": null,
+     "hc": "media/crests/ranchers-bees.png",
+     "ac": "media/crests/sporting-lagos.png",
+     "live": null,
+     "picks": [
+      {
+       "text": "Ranchers Bees draw no bet",
+       "odds": 1.13,
+       "chance": 0.85,
+       "rule": {
+        "t": "x",
+        "k": 1,
+        "d": "v1l9w1v1l8w2v1l7w3v1l6w4v1l5w5v1l4w6v1l3w7v1l2w8v1l1w9v1"
+       },
+       "live": null,
+       "mine": false,
+       "why": "Ranchers Bees are unbeaten across 9 home league games, while Sporting Lagos went winless in 9 straight."
+      },
+      {
+       "text": "Over 1.5 goals",
+       "odds": 1.41,
+       "chance": 0.76,
+       "rule": {
+        "t": "g",
+        "o": "o",
+        "v": 1.5
+       },
+       "live": null,
+       "mine": false,
+       "why": "All 9 Sporting Lagos away games and 4 straight home matches here saw 2 or more total goals."
+      },
+      {
+       "text": "BTTS - Yes",
+       "odds": 2.5,
+       "chance": 0.56,
+       "rule": {
+        "t": "btts",
+        "y": 1
+       },
+       "live": null,
+       "mine": false,
+       "why": "Sporting Lagos scored in 8 straight away games, and both teams scored in 4 straight home matches here."
+      }
+     ]
+    },
+    {
+     "n": 15,
+     "league": "Indonesia Liga 1",
+     "kickoff": "12:00",
+     "home": "Pusamania Borneo",
+     "away": "Persepam Madura Utd",
+     "score": "2-0",
+     "date": "2026-12-28",
+     "odds": [
+      1.62,
+      4.0,
+      5.46
+     ],
+     "labels": [
+      "SAFEST PICK",
+      "SECOND PICK",
+      "THIRD PICK"
+     ],
+     "so": 7.5,
+     "postponed": null,
+     "win": null,
+     "hc": "media/crests/pusamania-borneo.png",
+     "ac": "media/crests/persepam-madura-utd.png",
+     "live": null,
+     "picks": [
+      {
+       "text": "Pusamania Borneo draw no bet",
+       "odds": 1.25,
+       "chance": 0.8,
+       "rule": {
+        "t": "x",
+        "k": 1,
+        "d": "v1l9w1v1l8w2v1l7w3v1l6w4v1l5w5v1l4w6v1l3w7v1l2w8v1l1w9v1"
+       },
+       "live": null,
+       "mine": false,
+       "why": "Pusamania Borneo won 4 straight meetings and 4 of 8 home league games, while Madura lost 4 of 7 away."
+      },
+      {
+       "text": "Under 1.5 goals 1st half",
+       "odds": 1.57,
+       "chance": 0.7,
+       "rule": {
+        "t": "g1",
+        "o": "u",
+        "v": 1.5
+       },
+       "live": null,
+       "mine": false,
+       "why": "Ten of the last 12 combined venue games stayed under 2 goals before half-time."
+      },
+      {
+       "text": "Highest scoring half: 2nd half",
+       "odds": 2.05,
+       "chance": 0.58,
+       "rule": {
+        "t": "x",
+        "k": 2,
+        "d": "l1w35l2w4l1w29l3w3l2w4l1w23l4w2l3w3l2w4l1w17l5w1l4w2l3w3l2w4l1w11l2w4l1w29l3w3l2w4l1w23l4w2l3w3l2w4l1w17l5w1l4w2l3w3l2w4l1w11l11w1l4w2l3w3l2w4l1w5l3w3l2w4l1w23l4w2l3w3l2w4l1w17l5w1l4w2l3w3l2w4l1w11l11w1l4w2l3w3l2w4l1w5l17w1l4w2l3w3l2w4l4w2l3w3l2w4l1w17l5w1l4w2l3w3l2w4l1w11l11w1l4w2l3w3l2w4l1w5l17w1l4w2l3w3l2w4l23w1l4w2l3w3l5w1l4w2l3w3l2w4l1w11l11w1l4w2l3w3l2w4l1w5l17w1l4w2l3w3l2w4l23w1l4w2l3w3l29w1l4w2"
+       },
+       "live": null,
+       "mine": false,
+       "why": "Eleven of 14 combined venue games produced more goals after half-time, where Borneo average 1.6 home goals."
+      }
+     ]
+    },
+    {
+     "n": 16,
+     "league": "Saudi Arabia Division 1",
+     "kickoff": "12:30",
+     "home": "Al Jandal",
+     "away": "Al Ula",
+     "score": "1-3",
+     "date": "2026-12-28",
+     "odds": [
+      10.25,
+      5.94,
+      1.28
+     ],
+     "labels": [
+      "SAFEST PICK",
+      "SECOND PICK",
+      "THIRD PICK"
+     ],
+     "so": 9.8,
+     "postponed": null,
+     "win": null,
+     "hc": "media/crests/al-jandal.png",
+     "ac": "media/crests/al-ula.png",
+     "live": null,
+     "picks": [
+      {
+       "text": "Al Ula to win",
+       "odds": 1.28,
+       "chance": 0.83,
+       "rule": {
+        "t": "win",
+        "s": "a"
+       },
+       "live": null,
+       "mine": false,
+       "why": "Leaders Al Ula won 9 straight matches and 7 of 8 away, beating Al Jandal in both meetings."
+      },
+      {
+       "text": "Over 2.5 goals",
+       "odds": 1.57,
+       "chance": 0.62,
+       "rule": {
+        "t": "g",
+        "o": "o",
+        "v": 2.5
+       },
+       "live": null,
+       "mine": false,
+       "why": "Al Ula scored 3 or more in 4 straight games, and both recent meetings produced 3+ goals."
+      },
+      {
+       "text": "HT/FT Al Ula/Al Ula",
+       "odds": 1.78,
+       "chance": 0.53,
+       "rule": {
+        "t": "x",
+        "k": 2,
+        "d": "l36w6l1w5l2w4l3w3l4w2l5w13l1w5l2w4l3w3l4w20l1w5l2w4l3w27l1w5l2w4l72w6l1w5l2w4l3w3l4w2l5w13l1w5l2w4l3w3l4w20l1w5l2w4l3w3l108w6l1w5l2w4l3w3l4w2l5w13l1w5l2w4l3w3l4w2l144w6l1w5l2w4l3w3l4w2l5w1l180"
+       },
+       "live": null,
+       "mine": false,
+       "why": "Al Ula led at half-time and won in 6 straight league games, conceding zero away first-half goals."
+      }
+     ]
+    },
+    {
+     "n": 17,
+     "league": "Saudi Arabia Division 1",
+     "kickoff": "12:30",
+     "home": "Al Taee",
+     "away": "Al Jeel",
+     "score": "2-1",
+     "date": "2026-12-28",
+     "odds": [
+      2.34,
+      3.41,
+      2.97
+     ],
+     "labels": [
+      "SAFEST PICK",
+      "SECOND PICK",
+      "THIRD PICK"
+     ],
+     "so": 8.1,
+     "postponed": null,
+     "win": null,
+     "hc": "media/crests/al-taee.png",
+     "ac": "media/crests/al-jeel.png",
+     "live": null,
+     "picks": [
+      {
+       "text": "Over 1.5 goals",
+       "odds": 1.26,
+       "chance": 0.78,
+       "rule": {
+        "t": "g",
+        "o": "o",
+        "v": 1.5
+       },
+       "live": null,
+       "mine": false,
+       "why": "Seven of 8 Al Taee home games and Al Jeel's last 6 saw 2 or more total goals."
+      },
+      {
+       "text": "Al Taee or draw",
+       "odds": 1.36,
+       "chance": 0.68,
+       "rule": {
+        "t": "dc",
+        "s": "h"
+       },
+       "live": null,
+       "mine": false,
+       "why": "Al Taee won 4 of 8 home games, while Al Jeel lost 5 of 8 away trips."
+      },
+      {
+       "text": "Al Taee to win 2nd half",
+       "odds": 2.62,
+       "chance": 0.45,
+       "rule": {
+        "t": "x",
+        "k": 2,
+        "d": "l6w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l1"
+       },
+       "live": null,
+       "mine": false,
+       "why": "Al Jeel lost 6 of 8 away second halves, with 5 late goals conceded in their last 10."
+      }
+     ]
+    },
+    {
+     "n": 18,
+     "league": "England National League",
+     "kickoff": "15:00",
+     "home": "AFC Fylde",
+     "away": "Gateshead",
+     "score": "3-1",
+     "date": "2026-12-28",
+     "odds": [
+      1.36,
+      5.57,
+      7.33
+     ],
+     "labels": [
+      "SAFEST PICK",
+      "SECOND PICK",
+      "THIRD PICK"
+     ],
+     "so": 9.5,
+     "postponed": null,
+     "win": null,
+     "hc": "media/crests/afc-fylde.png",
+     "ac": "media/crests/gateshead.png",
+     "live": null,
+     "picks": [
+      {
+       "text": "Over 1.5 goals",
+       "odds": 1.12,
+       "chance": 0.88,
+       "rule": {
+        "t": "g",
+        "o": "o",
+        "v": 1.5
+       },
+       "live": null,
+       "mine": false,
+       "why": "Ten of 11 AFC Fylde home games and all 4 recent meetings saw 2 or more total goals."
+      },
+      {
+       "text": "AFC Fylde to win 2nd half",
+       "odds": 1.67,
+       "chance": 0.63,
+       "rule": {
+        "t": "x",
+        "k": 2,
+        "d": "l6w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l1"
+       },
+       "live": null,
+       "mine": false,
+       "why": "Gateshead lost 5 of 7 away second halves averaging 1.7 conceded against a rested Fylde side."
+      },
+      {
+       "text": "AFC Fylde -1.5",
+       "odds": 2.0,
+       "chance": 0.54,
+       "rule": {
+        "t": "hc",
+        "s": "h",
+        "v": -1.5
+       },
+       "live": null,
+       "mine": false,
+       "why": "Gateshead lost 11 of 12 away league games and lost 3 of 4 meetings by 2+ goals."
+      }
+     ]
+    },
+    {
+     "n": 19,
+     "league": "England National League",
+     "kickoff": "15:00",
+     "home": "Carlisle",
+     "away": "Hartlepool",
+     "score": "3-1",
+     "date": "2026-12-28",
+     "odds": [
+      1.44,
+      5.0,
+      7.0
+     ],
+     "labels": [
+      "SAFEST PICK",
+      "SECOND PICK",
+      "THIRD PICK"
+     ],
+     "so": 10.0,
+     "postponed": null,
+     "win": null,
+     "hc": "media/crests/carlisle.png",
+     "ac": "media/crests/hartlepool.png",
+     "live": null,
+     "picks": [
+      {
+       "text": "Over 1.5 goals",
+       "odds": 1.18,
+       "chance": 0.87,
+       "rule": {
+        "t": "g",
+        "o": "o",
+        "v": 1.5
+       },
+       "live": null,
+       "mine": false,
+       "why": "Eleven of 12 Carlisle home games and 7 straight Hartlepool away games saw 2 or more total goals."
+      },
+      {
+       "text": "BTTS - Yes",
+       "odds": 1.8,
+       "chance": 0.64,
+       "rule": {
+        "t": "btts",
+        "y": 1
+       },
+       "live": null,
+       "mine": false,
+       "why": "Hartlepool scored in 7 straight away league games, while Carlisle conceded in 5 straight matches overall."
+      },
+      {
+       "text": "Highest scoring half: 2nd half",
+       "odds": 2.0,
+       "chance": 0.57,
+       "rule": {
+        "t": "x",
+        "k": 2,
+        "d": "l1w35l2w4l1w29l3w3l2w4l1w23l4w2l3w3l2w4l1w17l5w1l4w2l3w3l2w4l1w11l2w4l1w29l3w3l2w4l1w23l4w2l3w3l2w4l1w17l5w1l4w2l3w3l2w4l1w11l11w1l4w2l3w3l2w4l1w5l3w3l2w4l1w23l4w2l3w3l2w4l1w17l5w1l4w2l3w3l2w4l1w11l11w1l4w2l3w3l2w4l1w5l17w1l4w2l3w3l2w4l4w2l3w3l2w4l1w17l5w1l4w2l3w3l2w4l1w11l11w1l4w2l3w3l2w4l1w5l17w1l4w2l3w3l2w4l23w1l4w2l3w3l5w1l4w2l3w3l2w4l1w11l11w1l4w2l3w3l2w4l1w5l17w1l4w2l3w3l2w4l23w1l4w2l3w3l29w1l4w2"
+       },
+       "live": null,
+       "mine": false,
+       "why": "Five of 8 Carlisle home games and 5 of 7 Hartlepool away trips had more second-half goals."
+      }
+     ]
+    },
+    {
+     "n": 20,
+     "league": "England National League",
+     "kickoff": "15:00",
+     "home": "FC Halifax Town",
+     "away": "Scunthorpe",
+     "score": "3-0",
+     "date": "2026-12-28",
+     "odds": [
+      1.62,
+      4.43,
+      4.85
+     ],
+     "labels": [
+      "SAFEST PICK",
+      "SECOND PICK",
+      "THIRD PICK"
+     ],
+     "so": 13.0,
+     "postponed": null,
+     "win": null,
+     "hc": "media/crests/fc-halifax-town.png",
+     "ac": "media/crests/scunthorpe.png",
+     "live": null,
+     "picks": [
+      {
+       "text": "Over 1.5 goals",
+       "odds": 1.14,
+       "chance": 0.85,
+       "rule": {
+        "t": "g",
+        "o": "o",
+        "v": 1.5
+       },
+       "live": null,
+       "mine": false,
+       "why": "Halifax's last 7 home games and 9 of 11 Scunthorpe trips saw 2 or more total goals."
+      },
+      {
+       "text": "FC Halifax Town to win either half",
+       "odds": 1.33,
+       "chance": 0.74,
+       "rule": {
+        "t": "x",
+        "k": 2,
+        "d": "l6w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l1w36l6w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l1w72l6w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l1w108l6w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l1w144l6w1l5w2l4w3l3w4l2w5l1"
+       },
+       "live": null,
+       "mine": false,
+       "why": "Halifax won 5 of 7 home second halves, while Scunthorpe lost 6 of their last 7 away trips."
+      },
+      {
+       "text": "FC Halifax Town -1",
+       "odds": 2.0,
+       "chance": 0.62,
+       "rule": {
+        "t": "x",
+        "k": 1,
+        "d": "l10v1l9w1v1l8w2v1l7w3v1l6w4v1l5w5v1l4w6v1l3w7v1l2w8v1l1"
+       },
+       "live": null,
+       "mine": false,
+       "why": "Halifax won 7 of 11 home league games, while Scunthorpe lost 9 of 11 away."
+      }
+     ]
+    }
+   ],
+   "banker": {
+    "total": 1.82,
+    "games": [
+     {
+      "n": 1,
+      "pick": {
+       "market": "RESULT",
+       "text": "FC Porto -1.5",
+       "odds": 1.42,
+       "p": 0.68
+      },
+      "odds": 1.42
+     },
+     {
+      "n": 16,
+      "pick": {
+       "market": "RESULT",
+       "text": "Al Ula to win",
+       "odds": 1.28,
+       "p": 0.83
+      },
+      "odds": 1.28
+     }
+    ]
+   },
+   "bonus": {
+    "picks": [
+     {
+      "home": "Al Taee",
+      "away": "Al Jeel",
+      "text": "Over 1.5 goals",
+      "odds": 1.26,
+      "p": 78,
+      "won": null,
+      "void": false
+     },
+     {
+      "home": "Ranchers Bees",
+      "away": "Sporting Lagos",
+      "text": "Over 1.5 goals",
+      "odds": 1.41,
+      "p": 76,
+      "won": null,
+      "void": false
+     }
+    ],
+    "total": 1.78,
+    "won": false
+   },
+   "one_single": true,
+   "top_picks": [
+    {
+     "n": 12,
+     "text": "Nasarawa United over 1.5 goals",
+     "odds": 1.79,
+     "p": 0.6
+    }
+   ],
+   "checklist": {
+    "YouTube": false,
+    "TikTok": false,
+    "Instagram": false,
+    "X": false,
+    "Threads": false,
+    "Telegram": true,
+    "WhatsApp": false,
+    "Community": false
+   },
+   "results": {},
+   "video_link": "",
+   "posts": [
+    {
+     "id": "games",
+     "group": "morning",
+     "title": "Today's games",
+     "when": "01:00",
+     "images": [
+      "media/2026-12-28/Games-2026-12-28.jpg"
+     ],
+     "texts": {
+      "tg": "⚽ 20 Picks Today | Monday 28 December\nMatch Vision\n\n✔️ Correct Score + Safest Pick For Every Game\n✔️ Single Of The Day + Banker Of The Day\n\n👇 Watch All Predictions:\nhttps://www.youtube.com/@MatchVision707",
+      "wa": "⚽ 20 Picks Today | Monday 28 December\nMatch Vision\n\n✔️ Correct Score + Safest Pick For Every Game\n✔️ Single Of The Day + Banker Of The Day\n\n👇 *Watch All Predictions*:\nhttps://t.me/matchvision707",
+      "x": "⚽ 20 Picks Today | Monday 28 December\nMatch Vision\n\n✔️ Correct Score + Safest Pick For Every Game\n✔️ Single Of The Day + Banker Of The Day\n\n📲 All picks: link in bio\n\n#MatchVision #PrimeiraLiga #egyptpremierleague #FootballPredictions"
+     },
+     "auto": {
+      "tg": true
+     },
+     "note": "",
+     "ready": true,
+     "at": "2026-12-28T01:00"
+    },
+    {
+     "id": "video",
+     "group": "video",
+     "title": "Video post",
+     "when": "05:00",
+     "images": [
+      "media/2026-12-28/Thumbnail-1-style-361-.jpg"
+     ],
+     "texts": {
+      "tg": "Monday Predictions | 28 December\nMatch Vision\n\n20 Matches Predicted Today. Correct Scores, Single Of The Day And Our Banker Of The Day.\n\n👇 Watch Now:\n{VIDEO_LINK}",
+      "wa": "Monday Predictions | 28 December\nMatch Vision\n\n20 Matches Predicted Today. Correct Scores, Single Of The Day And Our Banker Of The Day.\n\n👇 *Watch Now*:\n{VIDEO_LINK}",
+      "x": "Monday Predictions | 28 December\n\n20 Matches Predicted Today. Correct Scores, Single Of The Day And Our Banker Of The Day.\n\n📲 All picks: link in bio\n\n#MatchVision #PrimeiraLiga #egyptpremierleague #FootballPredictions"
+     },
+     "auto": {
+      "tg": false
+     },
+     "note": "Share the YouTube video to the bot first: the link goes in by itself.",
+     "ready": false,
+     "thumb": "media/2026-12-28/thumb-light.webp",
+     "at": "2026-12-28T05:00"
+    },
+    {
+     "id": "x_big5",
+     "group": "swipe",
+     "title": "5 Big Games (X)",
+     "when": "",
+     "images": [
+      "media/2026-12-28/x-big5.jpg"
+     ],
+     "texts": {
+      "x": "𝟱 𝗕𝗶𝗴 𝗚𝗮𝗺𝗲𝘀 ⚽ Mon 28 Dec\n\n✔️ Porto v Nacional 👉 FC Porto over 1.5\n✔️ Maritimo v Braga 👉 Braga or draw\n✔️ GIL Vicente v Arouca 👉 GIL Vicente or draw\n✔️ Gouna v Mehalla 👉 Mehalla to score\n✔️ El Mokawloon v Abu Qair Semad 👉 Abu Qair Semad +1\n\n📲 All picks: link in bio"
+     },
+     "apps": [
+      "x"
+     ],
+     "auto": {},
+     "note": "Share the YouTube video to the bot first: the link goes in by itself.",
+     "ready": false
+    },
+    {
+     "id": "short1",
+     "group": "shorts",
+     "title": "Short 1",
+     "when": "Day before 21:00",
+     "acct": {
+      "tt": "A",
+      "ig": "A",
+      "fb": "A",
+      "yt": "A"
+     },
+     "images": [
+      "media/2026-12-28/short-1.jpg"
+     ],
+     "video": "media/2026-12-28/short-1-2215090.mp4",
+     "file": "Ready to Upload\\2026-12-28 Monday\\Shorts\\Short 1 - 5 matches (Porto vs Nacional and more).mp4",
+     "texts": {
+      "tt": "MONDAY FOOTBALL PREDICTIONS | 28 DECEMBER\n\nFull List On YouTube: Match Vision\n\n#footballpredictions #football #matchvision #correctscore",
+      "ig": "MONDAY FOOTBALL PREDICTIONS | 28 DECEMBER\n\nFull List On YouTube: Match Vision\n\n#footballpredictions #football #matchvision #correctscore",
+      "x": "MONDAY FOOTBALL PREDICTIONS | 28 DECEMBER\n\nWho wins tonight? 🤔\n📲 All picks: link in bio"
+     },
+     "auto": {},
+     "note": "",
+     "ready": true,
+     "at": "2026-12-27T21:00"
+    },
+    {
+     "id": "short2",
+     "group": "shorts",
+     "title": "Short 2",
+     "when": "09:00",
+     "acct": {
+      "tt": "A",
+      "ig": "A",
+      "fb": "A",
+      "yt": "A"
+     },
+     "images": [
+      "media/2026-12-28/short-2.jpg"
+     ],
+     "video": "media/2026-12-28/short-2-1922324.mp4",
+     "file": "Ready to Upload\\2026-12-28 Monday\\Shorts\\Short 2 - 5 matches (Olympic El Qanah vs Petrojet and more).mp4",
+     "texts": {
+      "tt": "MONDAY FOOTBALL PREDICTIONS | 28 DECEMBER\n\nFull List On YouTube: Match Vision\n\n#footballpredictions #football #matchvision #correctscore",
+      "ig": "MONDAY FOOTBALL PREDICTIONS | 28 DECEMBER\n\nFull List On YouTube: Match Vision\n\n#footballpredictions #football #matchvision #correctscore",
+      "x": "MONDAY FOOTBALL PREDICTIONS | 28 DECEMBER\n\nWho wins tonight? 🤔\n📲 All picks: link in bio"
+     },
+     "auto": {},
+     "note": "",
+     "ready": true,
+     "at": "2026-12-28T09:00"
+    },
+    {
+     "id": "cs",
+     "group": "swipe",
+     "title": "Correct scores post",
+     "when": "Day before 21:00",
+     "images": [
+      "media/2026-12-28/cs-1.jpg",
+      "media/2026-12-28/cs-2.jpg"
+     ],
+     "images_x": null,
+     "texts": {
+      "tt": "My Exact Score Predictions For Today's Biggest Games🔥🏆-Monday-28-12\n💬 What's your exact score prediction?\n\n#footballcontentcreator #footballmatches #footballtiktok #footballpredictions",
+      "ig": "My Exact Score Predictions For Today's Biggest Games🔥🏆-Monday-28-12\n💬 What's your exact score prediction?\n\n#footballcontentcreator #footballmatches #footballtiktok #footballpredictions",
+      "yt": "My Exact Score Predictions For Today's Biggest Games🔥🏆-Monday-28-12\n💬 What's your exact score prediction?\n\n#footballcontentcreator #footballmatches #footballtiktok #footballpredictions",
+      "tg": "🎯 My Exact Score Predictions For Today's Biggest Games🔥🏆-Monday-28-12\n💬 What's your exact score prediction?",
+      "wa": "🎯 My Exact Score Predictions For Today's Biggest Games🔥🏆-Monday-28-12\n💬 What's your exact score prediction?",
+      "x": "My Exact Score Predictions For Today's Biggest Games🔥🏆-Monday-28-12\n💬 What's your exact score prediction?\n📲 All picks: link in bio\n\n#football #correctscore",
+      "th": "My Exact Score Predictions For Today's Biggest Games🔥🏆-Monday-28-12\n💬 What's your exact score prediction?\n\n#footballcontentcreator #footballmatches #footballtiktok #footballpredictions"
+     },
+     "auto": {},
+     "note": "",
+     "acct": {
+      "tt": "B",
+      "ig": "B",
+      "th": "B",
+      "fb": "B"
+     },
+     "ready": true,
+     "at": "2026-12-27T21:00"
+    }
+   ]
+  },
   {
    "date": "2026-12-27",
    "where": "Uploaded",
@@ -29998,5 +31525,5 @@
    "n": "Top10 On"
   }
  ],
- "priv_h": "77e465ef940a"
+ "priv_h": "e3fa442106c3"
 }
