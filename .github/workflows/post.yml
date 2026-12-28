@@ -37,4 +37,5 @@ jobs:
           TG_CHAT: ${{ secrets.TG_CHAT }}
           GH_TOKEN: ${{ github.token }}
           DOWN_MINUTES: '30'
+          AF_KEY: ${{ secrets.AF_KEY }}   # S14.438: live scores with the laptop off (locked secret; empty = nothing is asked)
         run: python3 .github/cloud_post.py --wait 345
