@@ -963,7 +963,7 @@ def banker(day, now, root, tg, log=print):
     dd = datetime.date.fromisoformat(day['date'])
     pic = None
     try:
-        if str(c.get('won_style', '')).strip().startswith('4'):   # 27 Dec: his new winning card, the laptop's own drawing
+        if str(c.get('won_style', '')).strip()[:1] in ('4', '5'):   # 28 Dec: 5 = his card with the new rows (one_card.py); 27 Dec: his new winning card, the laptop's own drawing
             try:
                 pic = draw_won_new(out, _tot, root, os.path.join(root, 'cloud', 'wins', f'{day["date"]}-banker.jpg'), c,
                                    str(c.get('banker_title') or 'BANKER WON'), in_a_row(bk, root),
@@ -972,7 +972,7 @@ def banker(day, now, root, tg, log=print):
                 log(f'New WON card not drawn, the 9 Dec card instead ({ex}).')
         if pic:
             pass
-        elif str(c.get('won_style', '')).strip()[:1] in ('3', '4'):   # 4.84.2 (Philip 9 Dec): HIS approved BANKER WON card
+        elif str(c.get('won_style', '')).strip()[:1] in ('3', '4', '5'):   # 4.84.2 (Philip 9 Dec): HIS approved BANKER WON card
             pic = draw_banker_won9(out, _tot, root, os.path.join(root, 'cloud', 'wins', f'{day["date"]}-banker.jpg'),
                                    c, title=str(c.get('banker_title') or 'BANKER WON'), streak=in_a_row(bk, root),
                                    date_label=f'{DAYS[dd.weekday()]} · {dd.day} {MONTHS[dd.month - 1]}'.upper())
@@ -1631,7 +1631,12 @@ def draw_won_new(legs, total, root, out, c, title, streak, date_label, fonts=Non
         o = g.get('odds')
         rows.append((str(g.get('home') or ''), str(g.get('away') or ''), _short_pick(g.get('text', ''), c).upper(),
                      f'{float(o):.2f}' if o else '', 'void' if g.get('void') else True, s))
-    im = won_new.card(rows, title, total, pics.get, fonts or FONTS, streak=int(streak or 0), date=date_label)
+    if str((c or {}).get('won_style', '')).strip().startswith('5'):   # 28 Dec: no scores, his card with the new rows
+        import one_card
+        im = one_card.won([r[:5] for r in rows], title, total, pics.get, fonts or FONTS, streak=int(streak or 0), date=date_label,
+                          mark=one_card.mark_of(os.path.join(HERE, 'mv_mark.png'), os.path.join(HERE, '..', 'Assets', 'MV mark.png')))
+    else:
+        im = won_new.card(rows, title, total, pics.get, fonts or FONTS, streak=int(streak or 0), date=date_label)
     os.makedirs(os.path.dirname(out), exist_ok=True)
     im.save(out, quality=94)
     return out
