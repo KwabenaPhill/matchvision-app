@@ -19,7 +19,7 @@ window.setInterval=function(fn,ms,...a){if(typeof fn!=='function'||!(ms>=500))re
 <link rel="manifest" href="manifest-members.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<title>Match Vision VIP 4.98</title>
+<title>Match Vision VIP 4.99</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -1230,7 +1230,7 @@ html body .mg5 .cpill.cf-g,html body .cpill.cf-g{color:#22C55E!important;border-
 html body .mg5 .cpill.cf-l,html body .cpill.cf-l{color:#DFFB51!important;border-color:rgba(223,251,81,.55)!important;background:rgba(223,251,81,.12)!important}
 html body .mg5 .cpill.cf-y,html body .cpill.cf-y{color:#FACC15!important;border-color:rgba(250,204,21,.5)!important;background:rgba(250,204,21,.12)!important}
 html body .mg5 .cpill.cf-r,html body .cpill.cf-r{color:#F97316!important;border-color:rgba(249,115,22,.55)!important;background:rgba(249,115,22,.12)!important}</style>
-<script>window.MV_VER="4.98";try{document.documentElement.classList.toggle("crd",localStorage.getItem("mvCardLook")!=="Original");}catch(e){document.documentElement.classList.add("crd");}</script>
+<script>window.MV_VER="4.99";try{document.documentElement.classList.toggle("crd",localStorage.getItem("mvCardLook")!=="Original");}catch(e){document.documentElement.classList.add("crd");}</script>
 <script> 
 (function(){var R={};try{R=JSON.parse(localStorage.getItem('mvPicR')||'{}')||{};}catch(e){}var key=function(s){return String(s||'').split('?')[0].slice(-160);};
 function put(im){try{var r=R[key(im.getAttribute('src'))];if(r&&!im.style.aspectRatio)im.style.aspectRatio=r;}catch(e){}}var sv=0;
@@ -1432,7 +1432,7 @@ try{if(!localStorage.getItem('mv_mem_moved')){for(const k of Object.keys(localSt
 
 
 
-const VERSION='4.98';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.98' (the laptop reads this line for its "APP UPDATED" message)
+const VERSION='4.99';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.99' (the laptop reads this line for its "APP UPDATED" message)
 try{document.getElementById('tver').textContent='v'+VERSION;}catch(e){}
 
 function tpOn(){try{const x=((typeof feed!=='undefined'&&feed&&feed.settings)||[]).find(s=>s.k==='TOPPICKS_ALL_ON');return !x||x.v!==false;}catch(e){return true;}}
@@ -3525,12 +3525,20 @@ const MVS_BTN='<button class="mvlb-s" type="button">'+MVS_IC+'Search</button>';
    html='<div class="mvlb g"><span class="mvlb-l"><span class="mvlb-d"></span>'+(off?'No internet'+(since?' \u00b7 Updated '+since:''):since?'Not updated since '+since:'Not updated yet')+'</span><b class="mvlb-r">'+(el.dataset.busy?'UPDATING…':'REFRESH')+'</b></div>';}
   if(html!==last){el.innerHTML=html;last=html;}}catch(e){}}
  window.__mvLB=draw;setInterval(()=>draw(),3000);['offline','online'].forEach(k=>window.addEventListener(k,()=>draw()));})();
+ 
+function homeVipCard(d){if(SET.homeVip===true)return '';
+ const td=prem&&(prem.days||[]).find(x=>x.date===d.date),n=td?(td.picks||[]).length:0,L=(td&&td.vip_slips||[]).map(x=>x.name).filter(Boolean),h=new Date().getUTCHours(),
+  s1=n?`${n} pick${n===1?'':'s'} today`:!prem||h<12?'Today\'s picks':'No picks today',s2=L.length?L.join(' and '):!prem||h<6?'SAFE 3 and SOLID 5':'No slips today',
+  cr='<svg viewBox="0 0 30 26"><path d="M1 6l7 7 7-12 7 12 7-7-3 18H4z"/></svg>',sl='<svg viewBox="0 0 24 24"><path d="M6 2.5h12v19l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6" stroke="#0b0b0d" stroke-width="2" stroke-linecap="round"/></svg>',
+  row=(k,i,b,t)=>`<button class="hvr" data-hv="${k}"><span class="hvi">${i}</span><span class="hvx"><b>${b}</b><small>${esc(t)}</small></span><span class="hvo">Open<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="#101112" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>`;
+ return `<div class="hvc"><div class="hvh"><span class="hvt">${cr}YOUR VIP GAMES</span><em>VIP tab</em></div>${row('singles',cr,'VIP SINGLES',s1)}${row('slips',sl,'VIP SLIPS',s2)}</div>`;}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-hv]');if(!b)return;vipView=b.dataset.hv;const n=document.querySelector('.nav-btn[data-tab="elite"]');if(n)n.click();vipView=b.dataset.hv;renderElite();window.scrollTo(0,0);});
 renderHome=function(){const el=$('p-home');if(!feed){el.innerHTML=M8L;return;}const d=pickDay();if(!d){el.innerHTML=M8L;return;}
   const vp=(d.posts||[]).find(x=>x.group==='video');const im=vp&&(vp.thumb||(vp.images||[])[0]);    const lk=typeof d.video_link==='string'?d.video_link.trim():'';const id=ytId(lk);
   const th=im?media(im):id?`https://img.youtube.com/vi/${id}/hqdefault.jpg`:'';const td=SET.homeVip===true?premDay(d):null;    
   let h=th?(lk?`<a class="mvcard" href="${esc(lk)}" target="_blank" rel="noopener"><img src="${esc(th)}" alt=""></a>`:`<div class="mvcard"><img src="${esc(th)}" alt=""></div>`):'';
   try{if(td)h+=rollHTML(td)||'';}catch(e){}try{if(d.banker&&d.banker.games)h+=bankerBlock(d,bankerState(d));}catch(e){}try{h+=bonusBlock(d)||'';}catch(e){}try{h+=topPin(d,false)||'';}catch(e){}try{if(td)h+=premTicketHTML(td)||'';}catch(e){}try{if(td)h+=top10Block(td,false)||'';}catch(e){}
-  el.innerHTML=h||'<div class="card"><p class="empty">The picks come here soon.</p></div>';};
+  el.innerHTML=(h||'<div class="card"><p class="empty">The picks come here soon.</p></div>')+homeVipCard(d);};
  
 renderVideo=function(){const el=$('p-video');if(!feed){el.innerHTML=M8L;return;}const d=pickDay();if(!d){el.innerHTML=M8L;return;}
   const n=d.matches.length,ord={live:0,up:1,fin:2};const fr=m=>{if(stOf(m,d)!=='fin')return 0;try{const L=liveOf(m,d);if(m.score&&L&&L.gh!=null&&m.score===`${L.gh}-${L.ga}`)return 0;const st=(m.picks||[]).slice(0,3).map((p,i)=>pickState(p,i,m,d,L));const w=st.filter(x=>x==='w'||x==='v').length,l=st.filter(x=>x==='l').length;return !l&&w?1:w?2:3;}catch(e){return 2;}};    
@@ -3870,6 +3878,15 @@ html.crd body:not(#zz):not(#zy) .na.na.na .bkr.bkr.bkr .o.o,html.crd body:not(#z
 <style id="lost492">
 html.crd body:not(#zz) :not(.na)>.tp4.tp4.tp4.tp4.tp4.tp4.tpl.tpl{--k:var(--c-ac)}
 html.crd body:not(#zz) .bkr.g1.pklost .pvpk.pvpk{color:#8C8C94!important}
+</style>
+<style id="hv499">
+.hvc{box-sizing:border-box;background:#0b0b0d;border:1px solid #26262b;border-radius:18px;overflow:hidden;margin:0 0 14px;font-family:Inter,sans-serif;color:#fff;text-align:left}.hvc *{box-sizing:border-box}
+.hvc .hvh{height:52px;display:flex;align-items:center;justify-content:space-between;background:#111214;border-bottom:2px solid #E9C46E;padding-right:18px}.hvc .hvt{align-self:stretch;display:flex;align-items:center;gap:10px;background:#E9C46E;color:#101112;padding:0 38px 0 22px;clip-path:polygon(0 0,100% 0,calc(100% - 20px) 100%,0 100%);font:900 18px/1 'MVX Black',Inter,sans-serif;letter-spacing:-.2px;white-space:nowrap}.hvc .hvt svg{width:23px;height:20px;fill:#101112;flex:none}.hvc .hvh em{font:700 13px Inter,sans-serif;color:#9A9AA0;font-style:normal;white-space:nowrap}
+.hvc .hvr{appearance:none;-webkit-appearance:none;width:100%;height:66px;margin:0;border:0;border-radius:0;background:none;color:#fff;display:flex;align-items:center;gap:13px;padding:0 14px;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}.hvc .hvr:active{background:#17171a}.hvc .hvr+.hvr{box-shadow:inset 0 1px 0 #1f1f22}
+.hvc .hvi{width:38px;height:38px;border-radius:11px;background:#2a2312;display:flex;align-items:center;justify-content:center;flex:none}.hvc .hvi svg{width:22px;height:20px;fill:#E9C46E;display:block}
+.hvc .hvx{flex:1;min-width:0;display:block}.hvc .hvx b{display:block;font:900 16.5px/20px 'MVX Black',Inter,sans-serif;letter-spacing:-.2px;color:#fff;white-space:nowrap}.hvc .hvx small{display:block;font:600 13px/18px Inter,sans-serif;color:#A5A5AB;margin-top:1px;white-space:nowrap}
+.hvc .hvo{flex:none;height:32px;padding:0 8px 0 14px;border-radius:99px;background:#E9C46E;color:#101112;font:800 13px/32px Inter,sans-serif;display:flex;align-items:center;gap:2px}.hvc .hvo svg{width:16px;height:16px;display:block}
+@media(max-width:345px){.hvc .hvt{font-size:15.5px;padding:0 32px 0 16px;gap:8px}.hvc .hvh{padding-right:13px}.hvc .hvr{gap:10px;padding:0 11px}.hvc .hvx small{font-size:12px}.hvc .hvo{padding:0 6px 0 11px}}
 </style>
 <style id="nc496">
 .nc{--k:#DFFF4F;--kb:#20260b;--n:#DFFF4F;--w:#22C55E;--wt:#06130a;--wb:#1DA851;--wg:#14532D;box-sizing:border-box;background:#0b0b0d;border:1px solid #26262b;border-radius:18px;overflow:hidden;margin:0 0 14px;color:#fff;font-family:Inter,-apple-system,system-ui,'Segoe UI',Roboto,sans-serif;letter-spacing:-.1px;text-align:left}
