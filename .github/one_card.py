@@ -3,9 +3,9 @@
 
 Every post is 1080 x 1080 with the same row: number or tick on the left, the two badges on top of each other, the pick on ONE
 line, 'Home vs Away' under it (never a score), the odds on the right.
-  before()   before the games, and a lost card: the slanted name, the day, the rows, the total odds in the card's own colour
-             (Banker and Single lime, Telegram Bonus blue, VIP gold, lost ash)
-  vip_won()  a VIP win: black top, gold crown and name, green line, white WON box, full green box at the bottom
+  before()   before the games: the slanted name, the day, the rows, the total odds in the card's own colour (Banker and Single
+             lime, Telegram Bonus blue, VIP gold)
+  vip_won()  every VIP result, won, a part won or lost (28 Dec: 'use our old style', no ash card): black top, gold crown and name, green line, white WON box, full green box at the bottom
   won()      Banker / Single / Telegram Bonus WON = his old card: coloured bar, big WON, total odds, N IN A ROW, the games in
              their boxes with the coloured edge
 Pillow only and nothing of the bot (the drawing pen is won_new.Pen), so the laptop and the cloud draw the very same card.
@@ -23,6 +23,9 @@ G1, ASH, FAINT, TOPB = (22, 163, 74), (142, 142, 147), (100, 100, 106), (12, 12,
 YEL, GRY = (250, 204, 21), (150, 150, 158)
 BLK, SEMI, ITA = N.BLK, N.SEMI, N.ITA
 BADGE = 0.9                                           # Philip 28 Dec 21:2x: 'the sizes of the crest is big. Reduce it by 10%'
+PICK, PICK1, POST1, TEAM, TEAM1 = 30, 32, 35, 20, 23              # 28 Dec 22:2x, his word: every text has a limit. The biggest pick (2 games and
+# more, one game) and the biggest team names, the same on every card; the longer the words, the smaller they get
+TEAMS = .76                                           # the team names are never bigger than this part of the pick
 SIZE = 540                                            # the card's own units; the picture is 1080 x 1080
 DROP = ('fc', 'united', 'utd', 'warriors', 'rovers', 'wanderers', 'athletic', 'albion', 'rangers', 'town', 'city', 'club', 'sc')
 
@@ -87,10 +90,11 @@ def _row(p, r, i, y, h, own, winc, pick_col, crest, n):
     """One game of the open rows (before the games, VIP win, lost)."""
     home, away, pick, odds, res = r
     cy, one, x, k = y + h / 2, n == 1, 24, min(1.0, h / 84.0)
-    tk = 40 if one else 33 * max(.86, k)
     full = (home, away)
     if one:
         pick, home, away = short(pick, home, away)
+        one = p.tw(pick, BLK, 21, -.5) <= 283         # very long words: the smaller badges of the other cards, so the words stay big
+    tk = 40 if one else 33 * max(.86, k)
     if res is None:
         z = 33 if one else 27 * max(.9, k)
         p.text(x + tk / 2 - p.tw(str(i), BLK, z) / 2, y, h, str(i), BLK, z, own)
@@ -107,7 +111,8 @@ def _row(p, r, i, y, h, own, winc, pick_col, crest, n):
     p.text(516, y, h, odds, BLK, oz, ASH if res in ('lost', 'void') else winc if res else pick_col, -.6, right=True)
     mw = 516 - p.tw(odds, BLK, oz, -.6) - 12 - tx
     vs = f'{home} vs {away}'
-    ps, ss = p.fit(pick, BLK, 33 if one else 27 * max(.84, k), -.5, mw), p.fit(vs, SEMI, 24 if one else 18 * max(.86, k), 0, mw)
+    ps = p.fit(pick, BLK, (PICK1 if res else POST1) if one else PICK * max(.84, k), -.5, mw)      # the post before the game: bigger (his word)
+    ss = min(p.fit(vs, SEMI, TEAM1 if one else TEAM * max(.84, k), 0, mw), ps * TEAMS)
     a, b = ps * 1.25, ss * 1.4
     t = cy - (a + b) / 2
     p.text(tx, t, a, pick, BLK, ps, FAINT if res == 'lost' else WH, -.5)
@@ -263,7 +268,7 @@ def won(rows, title, total, crest, fonts, blue=False, streak=0, date='', mark=No
     g = 10 if n < 4 else 6
     h = 160 if n == 1 else (260 - g * (n - 1)) / n
     y0, one, q = 281 if n == 1 else 234, n == 1, min(1.0, h / 100.0)
-    tk, s, ps0, ss0, os0 = (36, 56 * BADGE, 36, 25, 32) if one else (38 * q, 51 * BADGE * q, 33 * max(.7, q), 21 * max(.7, q), 34 * max(.7, q))
+    tk, s, ps0, ss0, os0 = (36, 56 * BADGE, PICK1, TEAM1, 32) if one else (38 * q, 51 * BADGE * q, PICK * max(.7, q), TEAM * max(.7, q), 34 * max(.7, q))
     for i, (home, away, pick, odds, res) in enumerate(rows):
         yy, hs, as_ = y0 + i * (h + g), home, away
         cy = yy + h / 2
@@ -281,7 +286,7 @@ def won(rows, title, total, crest, fonts, blue=False, streak=0, date='', mark=No
         mw = 500 - p.tw(odds, BLK, os0, -.6) - 12 - x
         vs = f'{hs} vs {as_}'
         ps = p.fit(pick, BLK, ps0, -.5, mw)
-        ss = min(p.fit(vs, SEMI, ss0, 0, mw), ps * (.92 if one else .74))
+        ss = min(p.fit(vs, SEMI, ss0, 0, mw), ps * TEAMS)
         a, b = ps * 1.25, ss * 1.4
         t = cy - (a + b) / 2
         p.text(x, t, a, pick, BLK, ps, WH, -.5)
