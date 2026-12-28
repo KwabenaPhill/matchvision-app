@@ -168,6 +168,12 @@ def post_locked(item, day=None):
         fd, tmp = tempfile.mkstemp(suffix='.jpg')
         with os.fdopen(fd, 'wb') as f:
             f.write(base64.b64decode(sec['img']))
+    tmps = []                                         # 5.25.0 #32: 'imgs' = several cards, ONE album (the VIP SLIPS message)
+    for b in sec.get('imgs') or []:
+        fd, t_ = tempfile.mkstemp(suffix='.jpg')
+        with os.fdopen(fd, 'wb') as f:
+            f.write(base64.b64decode(b))
+        tmps.append(t_)
     try:
         extra = {'parse_mode': 'HTML'} if sec.get('html') else {}
         anim = os.path.join(ROOT, sec['anim']) if sec.get('anim') else ''   # 3.28: the VIP morning animation
@@ -202,15 +208,21 @@ def post_locked(item, day=None):
         if anim and os.path.isfile(anim):
             return tg('sendAnimation', {'chat_id': sec['chat'], 'caption': (sec.get('text') or '')[:1000], **extra},
                       {'animation': anim})
+        if tmps:                                      # the words under the first card, like the laptop's album
+            media = [dict({'type': 'photo', 'media': f'attach://p{i}'},
+                          **({'caption': (sec.get('text') or '')[:1000], **extra} if i == 0 else {})) for i in range(len(tmps))]
+            r = tg('sendMediaGroup', {'chat_id': sec['chat'], 'media': media}, {f'p{i}': t_ for i, t_ in enumerate(tmps)})
+            private_copies(sec, day, r)
+            return r
         if tmp:
             r = tg('sendPhoto', {'chat_id': sec['chat'], 'caption': (sec.get('text') or '')[:1000], **extra}, {'photo': tmp})
             private_copies(sec, day, r)
             return r
         return tg('sendMessage', {'chat_id': sec['chat'], 'text': sec.get('text') or '', **extra})
     finally:
-        if tmp:
+        for t_ in ([tmp] if tmp else []) + tmps:
             try:
-                os.remove(tmp)
+                os.remove(t_)
             except OSError:
                 pass
 
