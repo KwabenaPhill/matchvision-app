@@ -963,7 +963,16 @@ def banker(day, now, root, tg, log=print):
     dd = datetime.date.fromisoformat(day['date'])
     pic = None
     try:
-        if str(c.get('won_style', '')).strip().startswith('3'):   # 4.84.2 (Philip 9 Dec): HIS approved BANKER WON card
+        if str(c.get('won_style', '')).strip().startswith('4'):   # 27 Dec: his new winning card, the laptop's own drawing
+            try:
+                pic = draw_won_new(out, _tot, root, os.path.join(root, 'cloud', 'wins', f'{day["date"]}-banker.jpg'), c,
+                                   str(c.get('banker_title') or 'BANKER WON'), in_a_row(bk, root),
+                                   f'{DAYS[dd.weekday()]} · {dd.day} {MONTHS[dd.month - 1]}'.upper())
+            except Exception as ex:
+                log(f'New WON card not drawn, the 9 Dec card instead ({ex}).')
+        if pic:
+            pass
+        elif str(c.get('won_style', '')).strip()[:1] in ('3', '4'):   # 4.84.2 (Philip 9 Dec): HIS approved BANKER WON card
             pic = draw_banker_won9(out, _tot, root, os.path.join(root, 'cloud', 'wins', f'{day["date"]}-banker.jpg'),
                                    c, title=str(c.get('banker_title') or 'BANKER WON'), streak=in_a_row(bk, root),
                                    date_label=f'{DAYS[dd.weekday()]} · {dd.day} {MONTHS[dd.month - 1]}'.upper())
@@ -1607,6 +1616,27 @@ def draw_banker_wide6(legs, total, root, out, c=None, fonts=FONTS):
 
 
 # ---- 4.84.2 (Philip 9 Dec 2026, his approved WON card, laptop mv_won9.tg / job743): the BANKER WON when the laptop is off
+def draw_won_new(legs, total, root, out, c, title, streak, date_label, fonts=None):
+    """27 Dec: the new winning card (won_new.py, the same file as on the laptop), with the final score of every game."""
+    from PIL import Image
+    import won_new
+    pics = {}
+    for g in legs:
+        for t, p in ((g.get('home'), g.get('hc')), (g.get('away'), g.get('ac'))):
+            p = os.path.join(root, p) if p else ''
+            pics[str(t or '')] = Image.open(p).convert('RGBA') if p and os.path.isfile(p) else None
+    rows = []
+    for g in legs:
+        s = '' if g.get('void') or g.get('gh') is None or g.get('ga') is None else f"{g['gh']}-{g['ga']}"
+        o = g.get('odds')
+        rows.append((str(g.get('home') or ''), str(g.get('away') or ''), _short_pick(g.get('text', ''), c).upper(),
+                     f'{float(o):.2f}' if o else '', 'void' if g.get('void') else True, s))
+    im = won_new.card(rows, title, total, pics.get, fonts or FONTS, streak=int(streak or 0), date=date_label)
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    im.save(out, quality=94)
+    return out
+
+
 def draw_banker_won9(legs, total, root, out, c=None, fonts=FONTS, title='BANKER WON', streak=0, date_label=''):
     """His Telegram card exactly: green bar with the title and WON in a white pill, big green WON, '<total> TOTAL ODDS'
     in yellow, a dark row per game ('Home vs Away' grey over the pick, yellow odds, green tick, green bar on the left),
