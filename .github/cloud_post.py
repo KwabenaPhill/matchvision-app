@@ -475,7 +475,7 @@ def _git(*args):
 def _code():
     """S14.434 (28 Dec 05:00: the VIP SLIPS went out as words only): what the poster's own files look like on the disk."""
     out = {}
-    for n in ('cloud_post.py', 'cloud_wins.py', 'cloud_alive.py', 'won_new.py', 'mv_settle.py'):
+    for n in ('cloud_post.py', 'cloud_wins.py', 'cloud_alive.py', 'won_new.py', 'one_card.py', 'mv_settle.py'):
         try:
             with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), n), 'rb') as f:
                 out[n] = f.read()
