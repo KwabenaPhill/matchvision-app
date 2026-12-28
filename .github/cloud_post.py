@@ -472,11 +472,44 @@ def _git(*args):
     return subprocess.run(['git'] + list(args), cwd=ROOT, capture_output=True, text=True)
 
 
+def _code():
+    """S14.434 (28 Dec 05:00: the VIP SLIPS went out as words only): what the poster's own files look like on the disk."""
+    out = {}
+    for n in ('cloud_post.py', 'cloud_wins.py', 'cloud_alive.py', 'won_new.py', 'mv_settle.py'):
+        try:
+            with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), n), 'rb') as f:
+                out[n] = f.read()
+        except OSError:
+            out[n] = b''
+    return out
+
+
+def _new_code(was, end):
+    """S14.434: this job stays awake for almost 6 hours, so a new version of its files was used hours late. When they
+    changed (and are whole), the job starts again with them, after the posts of this minute, for the time it has left."""
+    now = _code()
+    left = (end - time.time()) / 60
+    if now == was or left < 1:
+        return
+    try:
+        for n, b in now.items():
+            compile(b, n, 'exec')
+        if not now['cloud_post.py'].strip():
+            return
+    except (SyntaxError, ValueError) as ex:
+        print(f'New poster files are not whole ({type(ex).__name__}): the old ones go on.')
+        return
+    print('New poster files: this job goes on with them now.')
+    sys.stdout.flush()
+    os.execv(sys.executable, [sys.executable, os.path.abspath(__file__), '--wait', f'{left:.2f}'])
+
+
 def wait_loop(minutes):
     """3.21 (Philip: "it posted at 8:40, it should be 7:00"): GitHub starts timed jobs late (often 30 to 60 minutes), so
     ONE job now stays awake for hours and looks every minute: every post goes out on its minute. The next job starts
     as soon as this one ends (one at a time, never two posting together)."""
     end = time.time() + minutes * 60
+    was = _code()                                     # S14.434
     _git('config', 'user.name', 'cloud-poster')
     _git('config', 'user.email', 'cloud-poster@users.noreply.github.com')
     loops = 0
@@ -510,6 +543,7 @@ def wait_loop(minutes):
         loops += 1
         if time.time() > end:
             break
+        _new_code(was, end)                           # S14.434: never hours on an old version again
 
 
 if __name__ == '__main__':
