@@ -154,6 +154,9 @@ def said(n, streak):
     return (str(int(streak)), 'IN A ROW') if int(streak or 0) >= 2 else (f'{n}/{n}', 'WON')
 
 
+STACK = True                                          # 5.25.1 (his Style 1): the two badges on top of each other; mv_won10 sets it from CARD CRESTS
+
+
 def _row(p, r, y, z, L, line):
     """One game. z = the sizes of this card."""
     home, away, pick, odds, mark, score = (list(r) + [''])[:6]
@@ -163,9 +166,16 @@ def _row(p, r, y, z, L, line):
         p.d.rectangle((z.get('lx', 0) * p.K, y * p.K, (W - z.get('lx', 0)) * p.K, (y + 1) * p.K - 1), fill=LINE)
     p.tick(x, cy, z['tick'], ASHT if void else L['c'])
     cx = x + z['tick'] + z['gap'] + z['cl']
-    p.crest(z['crest'](home), home, cx, cy, z['cs'])
-    p.crest(z['crest'](away), away, cx + z['cs'] + z['gap'], cy, z['cs'])
-    tx, right = cx + 2 * z['cs'] + 2 * z['gap'] + z['tl'], W - x
+    if STACK:
+        g = z['h'] * 0.05
+        s = (z['h'] * 0.86 - g) / 2
+        p.crest(z['crest'](home), home, cx, cy - (s + g) / 2, s)
+        p.crest(z['crest'](away), away, cx, cy + (s + g) / 2, s)
+        tx, right = cx + s + z['gap'] * 1.4 + z['tl'], W - x
+    else:
+        p.crest(z['crest'](home), home, cx, cy, z['cs'])
+        p.crest(z['crest'](away), away, cx + z['cs'] + z['gap'], cy, z['cs'])
+        tx, right = cx + 2 * z['cs'] + 2 * z['gap'] + z['tl'], W - x
     if z['os'] and odds:
         p.text(right, cy - z['os'], z['os'] * 2, odds, BLK, z['os'], GREY if void else L['c'], z['ols'], right=True)
         right -= p.tw(odds, BLK, z['os'], z['ols']) + z['gap']
@@ -197,6 +207,8 @@ def card(rows, title, total, crest, fonts, blue=False, streak=0, date='', square
         z.update(h=108, tick=34, cs=48, ps=27, pl=35, ss=19, sl=26, os=31, ols=-.6, pls=-.6)
     else:
         z.update(h=86, tick=34, cs=40, ps=25, pl=31, ss=17.5, sl=24, os=28.5, ols=-.6, pls=-.6)
+        if STACK and not square:                      # the rows breathe, the words bigger
+            z.update(h=98, ps=28.5, pl=35, ss=19.5, sl=27, os=30)
     if square:
         bar, dt, db, ds, bt, bh, bb, ls = (80, 22, 10, 20, 0, 0, 12, 0) if n == 1 else (80, 20, 14, 20, 14, 82, 15, 27)
         if n > 2:                                     # 3 or more games: lower rows, never off the card
@@ -259,6 +271,8 @@ def scene(rows, title, total, crest, fonts, blue=False, streak=0, date=''):
     if not one and n * z['h'] > room:                 # 3 or more games: lower rows, the same card
         k = room / (n * z['h'])
         z.update({q: z[q] * max(.5, k * 1.12 if k < .9 else 1) for q in ('tick', 'cs', 'ps', 'ss', 'os')}, h=room / n)
+    if STACK:                                         # the words get the room of the second badge
+        z.update(ps=z['ps'] * 1.1, ss=z['ss'] * 1.1)
     z.update(pl=z['ps'] * 1.2, sl=z['ss'] * 1.3)
     top = (H - 92 - dh - 6 - z['h'] - 10) / 2 if one else 0
     ry = top + 92 + dh + (6 if one else max(0, room - n * z['h']) / 2)
