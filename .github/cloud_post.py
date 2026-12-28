@@ -475,7 +475,7 @@ def _git(*args):
 def _code():
     """S14.434 (28 Dec 05:00: the VIP SLIPS went out as words only): what the poster's own files look like on the disk."""
     out = {}
-    for n in ('cloud_post.py', 'cloud_wins.py', 'cloud_alive.py', 'won_new.py', 'one_card.py', 'mv_settle.py'):
+    for n in ('cloud_post.py', 'cloud_wins.py', 'cloud_alive.py', 'won_new.py', 'one_card.py', 'cloud_live.py', 'mv_settle.py'):
         try:
             with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), n), 'rb') as f:
                 out[n] = f.read()
@@ -512,6 +512,11 @@ def wait_loop(minutes):
     was = _code()                                     # S14.434
     _git('config', 'user.name', 'cloud-poster')
     _git('config', 'user.email', 'cloud-poster@users.noreply.github.com')
+    try:                                              # S14.438: live scores while the laptop is silent, next to the posts
+        import cloud_live
+        cloud_live.start(ROOT, lambda t: tg('sendMessage', {'chat_id': os.environ.get('TG_CHAT', ''), 'text': t}))
+    except Exception as ex:
+        print(f'Live scores not started: {type(ex).__name__}')
     loops = 0
     while True:
         # 3.32 (Philip: "05:00 exactly, not even 1 second more"): get the newest file a few seconds BEFORE the minute,
