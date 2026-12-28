@@ -19,7 +19,7 @@ window.setInterval=function(fn,ms,...a){if(typeof fn!=='function'||!(ms>=500))re
 <link rel="manifest" href="manifest-members.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<title>Match Vision VIP 4.97</title>
+<title>Match Vision VIP 4.98</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -1230,7 +1230,7 @@ html body .mg5 .cpill.cf-g,html body .cpill.cf-g{color:#22C55E!important;border-
 html body .mg5 .cpill.cf-l,html body .cpill.cf-l{color:#DFFB51!important;border-color:rgba(223,251,81,.55)!important;background:rgba(223,251,81,.12)!important}
 html body .mg5 .cpill.cf-y,html body .cpill.cf-y{color:#FACC15!important;border-color:rgba(250,204,21,.5)!important;background:rgba(250,204,21,.12)!important}
 html body .mg5 .cpill.cf-r,html body .cpill.cf-r{color:#F97316!important;border-color:rgba(249,115,22,.55)!important;background:rgba(249,115,22,.12)!important}</style>
-<script>window.MV_VER="4.97";try{document.documentElement.classList.toggle("crd",localStorage.getItem("mvCardLook")!=="Original");}catch(e){document.documentElement.classList.add("crd");}</script>
+<script>window.MV_VER="4.98";try{document.documentElement.classList.toggle("crd",localStorage.getItem("mvCardLook")!=="Original");}catch(e){document.documentElement.classList.add("crd");}</script>
 <script> 
 (function(){var R={};try{R=JSON.parse(localStorage.getItem('mvPicR')||'{}')||{};}catch(e){}var key=function(s){return String(s||'').split('?')[0].slice(-160);};
 function put(im){try{var r=R[key(im.getAttribute('src'))];if(r&&!im.style.aspectRatio)im.style.aspectRatio=r;}catch(e){}}var sv=0;
@@ -1432,7 +1432,7 @@ try{if(!localStorage.getItem('mv_mem_moved')){for(const k of Object.keys(localSt
 
 
 
-const VERSION='4.97';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.97' (the laptop reads this line for its "APP UPDATED" message)
+const VERSION='4.98';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '4.98' (the laptop reads this line for its "APP UPDATED" message)
 try{document.getElementById('tver').textContent='v'+VERSION;}catch(e){}
 
 function tpOn(){try{const x=((typeof feed!=='undefined'&&feed&&feed.settings)||[]).find(s=>s.k==='TOPPICKS_ALL_ON');return !x||x.v!==false;}catch(e){return true;}}
@@ -2345,17 +2345,18 @@ function vipSlipCard(td,s){const d=dayOf(td.date);const G=s.games||[];let no=0,w
  const pill=lost?'<span class="pill lost vst">✖ LOST</span>':won?'<span class="pill won vst">WON</span>':`<span class="pill wait vst">${w?w+'/'+n+' WON':'WAITING'}</span>`;
  return `<div class="vt2 vsl${lost?' lost':won?' won':''}" data-vsl="${esc(td.date)}|${esc(s.key||'')}"><div class="vh${won?' tpw':lost?' tpl':''}"><span class="vc">${crown}VIP ${esc(s.name||'')}</span><b>${tot.toFixed(2)} ODDS</b></div>
   <div class="vb"><div class="vsub"><span>${sub}</span>${pill}</div>${rows}<div class="vft"><b>${done?'RESULT':'TOTAL ODDS'}</b><span>${n} GAME${n===1?'':'S'}${done?' · ODDS '+tot.toFixed(2):''}${s.posted===false?' · NOT POSTED YET':''}</span><em>${won?'WON '+tot.toFixed(2):lost?w+'/'+n+' WON':tot.toFixed(2)}</em></div><div class="vmv">MV.</div></div></div>`;}
-function vipSlipCards(x){try{const sl=(x&&x.vip_slips||[]);return sl.length?sl.map(s=>vipSlipCard(x,s)).join(''):'<div class="card"><p class="empty">No VIP slips for this day</p></div>';}catch(e){return '<div class="card"><p class="empty">No VIP slips for this day</p></div>';}}
+const vsNone=k=>{const n=new Date();return k===n.toISOString().slice(0,10)&&n.getUTCHours()<6?'<div class="card"><p class="empty">Today\'s SAFE 3 and SOLID 5 come here soon</p></div>':'<div class="card"><p class="empty">No VIP slips for this day</p></div>';};    
+function vipSlipCards(x){try{const sl=(x&&x.vip_slips||[]);return sl.length?sl.map(s=>vipSlipCard(x,s)).join(''):vsNone(x&&x.date);}catch(e){return '<div class="card"><p class="empty">No VIP slips for this day</p></div>';}}
 function vipSlipDayRow(x){const d=dayOf(x.date);const sl=(x.vip_slips||[]);const part=(k,nm)=>{const s=sl.find(y=>y.key===k);if(!s||s.posted===false)return `<span class="vsn">${nm} –</span>`;const G=s.games||[];let w=0,l=0;for(const g of G){const r=d?premState(g,d):(g.void?'v':g.won===true?'w':g.won===false?'l':null);if(r==='w'||r==='v')w++;else if(r==='l')l++;}const lost=l>0||s.won===false,won=!lost&&(s.won===true||(G.length>0&&w===G.length));return lost?`<span class="vsl0">${nm} ✗</span>`:won?`<span class="vsw0">${nm} ✓</span>`:`<span class="vsn">${nm} waiting</span>`;};
  return `<button class="vsd" data-vsd="${esc(x.date)}"><span>${esc(longDate(x.date))}</span><b>${part('safe3','SAFE 3')} · ${part('solid5','SOLID 5')}</b></button>`;}
-function vipSlipsHTML(ds,td,t){try{const sl=td?(td.vip_slips||[]):[];if(ncOn())return sl.length?sl.map(s=>vipSlipCard(td,s)).join(''):'<div class="card"><p class="empty">No VIP slips for this day</p></div>';let h=`<div class="sect">${td&&td.date===t?'Today · ':''}${td?esc(longDate(td.date)):'Today'}</div>`;
+function vipSlipsHTML(ds,td,t){try{const sl=td?(td.vip_slips||[]):[];if(ncOn())return sl.length?sl.map(s=>vipSlipCard(td,s)).join(''):vsNone(t);let h=`<div class="sect">${td&&td.date===t?'Today · ':''}${td?esc(longDate(td.date)):'Today'}</div>`;
  h+=sl.length?sl.map(s=>vipSlipCard(td,s)).join(''):'<div class="card"><p class="empty">No VIP slips for this day</p></div>';
  const past=ds.filter(x=>(!td||x.date<td.date)&&x.vip_slips).slice(0,7);    
  if(past.length)h+=`<div class="sect" style="margin-top:14px">Last 7 days</div><div class="card" style="padding:4px 16px">${past.map(x=>vipSlipDayRow(x)).join('')}</div>`;
  return h;}catch(e){return '<div class="card"><p class="empty">No VIP slips for this day</p></div>';}}
 function renderElite(){const el=$('p-elite');const head=`<div class="sechd" style="margin:0 0 10px"><span class="sect goldc" style="margin:0;display:flex;align-items:center;gap:8px"><span class="eliteimg crown">👑</span>Vision Premium</span>${prem?'<button class="link" data-act="lock" style="color:var(--gold)!important;padding:0">Lock</button>':''}</div>`;
   if(!feed||(!feed.premium_lock&&!prem)){el.innerHTML=M8L;return;}
-  if(!prem){el.innerHTML=M8L;return;el.innerHTML=head+`<div class="card goldb"><div class="ct goldc">Locked</div><div class="cs"><input type="text" id="pin" autocomplete="off" autocapitalize="characters" spellcheck="false" style="-webkit-text-security:disc" placeholder="Your PIN"><div class="btn-row"><button class="btn-save gold" data-act="unlock">Unlock</button></div>${premErr?`<p class="muted" style="color:var(--acc);margin-top:8px">${esc(premErr)}</p>`:''}</div>`;return;}
+  if(!prem){el.innerHTML=M8L+(premErr==='wait'?'<div class="card"><p class="empty">Your VIP picks are loading. We try again by itself.</p></div>':'');return;el.innerHTML=head+`<div class="card goldb"><div class="ct goldc">Locked</div><div class="cs"><input type="text" id="pin" autocomplete="off" autocapitalize="characters" spellcheck="false" style="-webkit-text-security:disc" placeholder="Your PIN"><div class="btn-row"><button class="btn-save gold" data-act="unlock">Unlock</button></div>${premErr?`<p class="muted" style="color:var(--acc);margin-top:8px">${esc(premErr)}</p>`:''}</div>`;return;}
   const t=todayKey(),price=Number(prem.price_usd)||parseFloat(String(prem.price||'').replace(/[^0-9.]/g,''))||0,FXR=Number(prem.usd_ghs)||0;   
   if(FXR>1&&!Object.keys(FXD).length){FXD[t]=FXR;}   
   const M$=a=>`GH₵ ${(Math.round(a*100)/100).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}`;   
@@ -2456,6 +2457,7 @@ function folderRows(f){const appsOn=APPS.filter(p=>SET.apps[p]);const upd=feed&&
     srow('bankerwinstyle','Banker win picture',{gold:'1 Gold',lime:'2 Lime',emerald:'3 Emerald',diamond:'4 Diamond',royal:'5 Royal'}[SET.bankerWinStyle||'gold'],'',gi('ticket'))+
     srow('tapShare','Tap a finished match = share','Live or upcoming: Won / Lost buttons',SET.tapShare!==false,gi('phone'))+
     srow('premstyle','Premium slip style',{gold:'1 Gold',lime:'2 Lime',dark:'3 Dark',blue:'4 Blue',red:'5 Red'}[SET.premStyle||'gold'],'',gi('crown'))+
+    srow('homeVip','VIP games on Home','Off = the VIP games are only in the VIP tab',SET.homeVip===true,gi('flag'))+
     srow('premPin','Pin the Premium slip','Top of Matches until done, then top of Results',SET.premPin!==false,gi('flag'))+
     srow('homeView','Home opens on',{posts:'Posts',matches:'Matches',results:'Results'}[SET.homeView]||'Posts','',gi('house'));
   if(f==='video')return srow('vidCards','Match cards in the Video tab','Off: they are in Home > Matches',SET.vidCards,icoApp('yt'))+
@@ -2488,6 +2490,7 @@ async function settingsClick(e){const b=e.target.closest('button');if(!b)return;
   const tk=s==='boldUni'?'uniBold':s;if(TOGGLES.includes(tk)){SET[tk]=!SET[tk];saveSet();renderSettings();if(tk==='live'&&SET.live)liveTick(true);return;}
   if(s==='tgbold'){const o=['letters','stars','none'];SET.tgBold=o[(o.indexOf(SET.tgBold)+1)%3];saveSet();renderSettings();toast('Telegram bold: '+(SET.tgBold==='stars'?'**stars**':SET.tgBold==='none'?'no bold':'bold letters'));return;}
   if(s==='winInResults'){SET.winInResults=SET.winInResults===false;saveSet();renderSettings();return;}
+  if(s==='homeVip'){SET.homeVip=SET.homeVip!==true;saveSet();renderSettings();return;}
   if(s==='premPin'){SET.premPin=SET.premPin===false;saveSet();renderSettings();return;}
   if(s==='winstyle'){choose('Win ticket style',[['lime','1 Lime'],['gold','2 Gold'],['green','3 Green'],['blue','4 Blue'],['white','5 White']],SET.winStyle||'lime',v=>{SET.winStyle=v;choose('Win ticket shape',[['portrait','My old card (default)'],['wide','Wide (picks left, 3/3 WON right)']],SET.winShape||'portrait',v2=>{SET.winShape=v2;saveSet();renderSettings();});});return;}
   if(s==='recapLink'){SET.recapLink=SET.recapLink===false;saveSet();renderSettings();return;}
@@ -3353,15 +3356,15 @@ const ncU=u=>(u>0.0001?'+':u<-0.0001?'\u2212':'')+Math.abs(u).toFixed(2)+' U';
  
 function ncG(g,d,m,s,x){x=x||{};const L=m&&d?liveOf(m,d):null,st=L&&L.st,lv=st==='LIVE'||st==='HT',sc=L&&L.gh!=null&&!['NS','NF','PST','CANC'].includes(st)?L.gh+'-'+L.ga:'';
  const H=g.home||(m&&m.home)||'',A=g.away||(m&&m.away)||'',f=n=>{let y=shortTeam(n);if(window.mvPF)y=mvPF(y);return window.mvOne?mvOne(y):y;};let h=f(H),a=f(A);if(h===a&&H!==A){h=H;a=A;}
- let pk=String(x.text||g.text||'');[[H,h],[A,a],[shortTeam(H),h],[shortTeam(A),a]].forEach(([n,y])=>{if(n&&n!==y)pk=pk.split(n).join(y);});
+ let pk=String(x.text||g.text||'');[[(pk.match(/heart of midlothian/i)||[''])[0],h==='Hearts'||a==='Hearts'?'Hearts':''],[H,h],[A,a],[shortTeam(H),h],[shortTeam(A),a]].forEach(([n,y])=>{if(n&&y&&n!==y)pk=pk.split(n).join(y);});
  let why=g.why||g.reason||g.fact||'',ch=g.p!=null?g.p:null;if(m){const i=window.mvPickOf?mvPickOf(m,x.text||g.text||''):-1,p=(m.picks||[])[i];if(p){why=why||p.why||'';if(ch==null)ch=p.chance;}}
  const ko=g.kickoff||(m&&m.kickoff)||'',dk=g.date||(m&&m.date)||(d&&d.date)||x.date||'';let t=koT(ko,dk);const kd=ko&&dk?koDate({kickoff:ko,date:dk},{date:dk}):null;
  if(st==='PST')t='Postponed';else if(st==='CANC')t='Cancelled';else if(!s&&!lv&&!sc&&kd&&Date.now()-kd>150*60e3)t='Result soon';
  return {m,d,s:s==='w'||s==='v'||s==='l'?s:null,up:lv&&s==='up',lv,sc,min:st==='HT'?'HT':L&&L.min?L.min+"'":'LIVE',h,a,H,A,pk:pk.toUpperCase(),why,ch:cPct(ch),od:Number(g.odds)||0,t,dk,ko,fin:st==='FT',hc:(m&&m.hc)||g.hc||'',ac:(m&&m.ac)||g.ac||'',qm:x.qm||'',raw:x.text||g.text||''};}
-function ncRow(r,i,all){const e=r.s&&!r.lv,key=r.dk+'|'+r.H+'|'+r.raw,tg=!e&&!r.fin&&r.why,op=tg&&NCO[key];
+function ncRow(r,i,all){const e=r.s&&!r.lv,key=r.dk+'|'+r.H+'|'+r.raw,tg=((!e&&!r.fin)||r.wy)&&r.why,op=tg&&NCO[key];
  const n=r.s==='w'?ncI.tk('var(--w)'):r.s==='v'?ncI.tk('#B4B4BA'):r.s==='l'?ncI.xx:r.lv?r.min:i+1;
  const mid=r.sc?`<b class="${r.lv?'r':''}">${esc(r.sc)}</b>`:'vs',tl=r.sc?(r.lv&&r.s?` · <i>${esc(r.min)}</i>`:''):e&&!/^[PC]/.test(r.t)?'':' · '+esc(r.t);
- return `<div class="ncr ${r.s||''}${r.lv?' lv':''}${op?' op':''}"${tg?` data-nk="${esc(key)}"`:''}${r.m?` data-n="${r.m.n}"`+(tg?'':` data-pin="${r.m.n}" data-dk="${r.d.date}"`):''}><span class="ncn${!r.s&&r.lv?' r':''}">${n}</span><span class="ncq">${crestHTML(r.hc,r.H)}${crestHTML(r.ac,r.A)}</span><div class="nce"><div class="ncp fit">${esc(r.pk)}</div><div class="nco fit">${esc(r.h)} ${mid} ${esc(r.a)}${tl}</div></div>${r.up?ncI.up:''}${r.qm||`<span class="ncd">${r.od?r.od.toFixed(2):''}</span>`}${all?'':`<span class="nca">${tg?ncI.ar:''}</span>`}</div>`+(tg?`<div class="ncy"${op?'':' style="display:none"'}><div><span>Why this pick</span>${r.ch&&SET.showChance!==false?`<span>${r.ch}% chance</span>`:''}</div><p>${esc(r.why)}</p></div>`:'');}
+ return `<div class="ncr ${r.s||''}${r.lv?' lv':''}${op?' op':''}"${tg?` data-nk="${esc(key)}"`:''}${r.m?` data-n="${r.m.n}"`+(tg?'':` data-pin="${r.m.n}" data-dk="${r.d.date}"`):''}><span class="ncn${!r.s&&r.lv?' r':''}">${n}</span><span class="ncq">${crestHTML(r.hc,r.H)}${crestHTML(r.ac,r.A)}</span><div class="nce"><div class="ncp fit">${esc(r.pk)}</div><div class="nco fit">${esc(r.h)} ${mid} ${esc(r.a)}${tl}</div></div>${r.up?ncI.up:''}${r.qm||`<span class="ncd">${r.od?r.od.toFixed(2):''}${r.pc&&!r.s&&!r.fin?`<small class="${ncPc(r.pc)}">${r.pc}%</small>`:''}</span>`}${all?'':`<span class="nca">${tg?ncI.ar:''}</span>`}</div>`+(tg?`<div class="ncy"${op?'':' style="display:none"'}><div><span>Why this pick</span>${r.ch&&!r.s&&!r.fin&&SET.showChance!==false?`<span>${r.ch}% chance</span>`:''}</div><p>${esc(r.why)}</p></div>`:'');}
  
 function ncSt(G,f){const N=G.length,w=G.filter(r=>r.s==='w'||r.s==='v').length,l=G.filter(r=>r.s==='l').length,all=N>0&&G.every(r=>r.s&&!r.lv);
  const lost=f?f==='l':l>0,won=f?f==='w':N>0&&w===N;return {N,w,l,all,lost,won:won&&!lost,done:all||won,live:G.some(r=>r.lv||r.s||r.fin)};}
@@ -3424,6 +3427,12 @@ window.ncRecord=function(){const D=((prem&&prem.days)||[]).slice().sort((a,b)=>a
   const col=(k,nm)=>{const I=W.filter(t=>t.k===k);if(!I.length)return '';if(k==='vip'){const u=I.reduce((s,t)=>s+t.u,0);return `<div class="c"><small>${nm}</small><b>${I.reduce((s,t)=>s+t.q.w,0)}/${I.reduce((s,t)=>s+t.q.N,0)}</b><i class="${u<-0.0001?'a':''}">${ncU(u)}</i></div>`;}const w=I.filter(t=>t.ok).length;return `<div class="c"><small>${nm}</small><b>${w}/${I.length}</b><i class="${w?'':'a'}">won</i></div>`;};
   const M=MONTHS,s=dateOf(a),rg=s.getMonth()===e.getMonth()?`${s.getDate()} to ${e.getDate()} ${M[e.getMonth()]}`:`${s.getDate()} ${M[s.getMonth()].slice(0,3)} to ${e.getDate()} ${M[e.getMonth()].slice(0,3)}`;
   return `<div class="nrw"><div><span class="t">${ncI.cr('#E9C46E')}${a===tw?'THIS WEEK':'LAST WEEK'}</span><span class="d">${rg}</span></div><div>${col('vip','Singles')}${col('safe3','SAFE 3')}${col('solid5','SOLID 5')}${col('ro','Rollover')}</div></div>`+D.map(q=>{const x=dateOf(q.x.date);return `<div class="nrd"><h4>${DAYS[x.getDay()].toUpperCase()} <span>${x.getDate()} ${M[x.getMonth()].slice(0,3).toUpperCase()}</span></h4><div class="${q.L.length>3?'q4':''}">${q.L.map(t=>`<button data-nr="${esc(q.x.date)}|${esc(t.k)}">${thumb(t)}<b>${esc(t.nm)}</b><i class="${t.ok?'':'a'}">${esc(t.v)}</i></button>`).join('')}</div></div>`;}).join('');};}
+ 
+function ncPc(c){return c>=80?'pcA':c>=70?'pcB':c>=60?'pcC':'pcD';}
+ncI.rk='<svg viewBox="0 0 24 24"><path fill="#111" d="M4 11h4v9H4zM10 4h4v16h-4zM16 8h4v12h-4z"/></svg>';
+window.ncRank=function(d,rows,i,dn,pct){if(!ncOn()||!rows.length)return '';
+ const G=rows.map(x=>{const g=ncG({home:x.m.home,away:x.m.away,odds:x.p.odds,p:x.p.chance,why:x.p.why,text:x.p.text},d,x.m,pickState(x.p,i,x.m,d,liveOf(x.m,d)),{text:x.p.text});g.pc=SET.showChance===false?0:g.ch;g.wy=1;return g;}),q=ncSt(G),nm=['ALL SAFEST PICKS','ALL PICK 2','ALL PICK 3'][i],fn=['Safest Picks','Second Picks','Third Picks'][i];
+ return ncCard({cls:'rk',ic:ncI.rk,nm,sub:ncDate(d.date),all:false,top:q.all?[`${q.w}/${q.N}`,'won',q.w?'g':'a']:[String(q.N),q.N===1?'game':'games'],pill:`${dn>1?`LAST ${dn} DAYS`:'WIN RATE'} ${pct}%`,rows:G.map((r,k)=>ncRow(r,k,false)).join(''),box:q.all?ncBox('PICKS WON',`${q.w}/${q.N}`,q.w?'w':'l'):'',fn,ft:'Every game, best first',mark:'RANKED'});};
  
 document.addEventListener('click',e=>{const T=e.target;if(!T.closest||T.closest('.qmk'))return;const stop=()=>{e.stopPropagation();e.stopImmediatePropagation();e.preventDefault();};
  const r=T.closest('.ncr[data-nk]');if(r){stop();const k=r.dataset.nk,on=NCO[k]=!NCO[k];document.querySelectorAll('.ncr[data-nk]').forEach(x=>{if(x.dataset.nk!==k)return;x.classList.toggle('op',on);const y=x.nextElementSibling;if(y&&y.classList.contains('ncy'))y.style.display=on?'':'none';});return;}
@@ -3518,9 +3527,9 @@ const MVS_BTN='<button class="mvlb-s" type="button">'+MVS_IC+'Search</button>';
  window.__mvLB=draw;setInterval(()=>draw(),3000);['offline','online'].forEach(k=>window.addEventListener(k,()=>draw()));})();
 renderHome=function(){const el=$('p-home');if(!feed){el.innerHTML=M8L;return;}const d=pickDay();if(!d){el.innerHTML=M8L;return;}
   const vp=(d.posts||[]).find(x=>x.group==='video');const im=vp&&(vp.thumb||(vp.images||[])[0]);    const lk=typeof d.video_link==='string'?d.video_link.trim():'';const id=ytId(lk);
-  const th=im?media(im):id?`https://img.youtube.com/vi/${id}/hqdefault.jpg`:'';const td=premDay(d);
+  const th=im?media(im):id?`https://img.youtube.com/vi/${id}/hqdefault.jpg`:'';const td=SET.homeVip===true?premDay(d):null;    
   let h=th?(lk?`<a class="mvcard" href="${esc(lk)}" target="_blank" rel="noopener"><img src="${esc(th)}" alt=""></a>`:`<div class="mvcard"><img src="${esc(th)}" alt=""></div>`):'';
-  try{if(td)h+=rollHTML(td)||'';}catch(e){}try{if(d.banker&&d.banker.games)h+=bankerBlock(d,bankerState(d));}catch(e){}try{h+=bonusBlock(d)||'';}catch(e){}try{h+=topPin(d,false)||'';}catch(e){}if(!prem&&premErr==='wait')h+='<div class="card"><p class="empty">Your VIP picks are loading. We try again by itself.</p></div>';try{if(td)h+=premTicketHTML(td)||'';}catch(e){}try{if(td)h+=top10Block(td,false)||'';}catch(e){}
+  try{if(td)h+=rollHTML(td)||'';}catch(e){}try{if(d.banker&&d.banker.games)h+=bankerBlock(d,bankerState(d));}catch(e){}try{h+=bonusBlock(d)||'';}catch(e){}try{h+=topPin(d,false)||'';}catch(e){}try{if(td)h+=premTicketHTML(td)||'';}catch(e){}try{if(td)h+=top10Block(td,false)||'';}catch(e){}
   el.innerHTML=h||'<div class="card"><p class="empty">The picks come here soon.</p></div>';};
  
 renderVideo=function(){const el=$('p-video');if(!feed){el.innerHTML=M8L;return;}const d=pickDay();if(!d){el.innerHTML=M8L;return;}
@@ -3542,7 +3551,7 @@ renderHistory=function(){const el=$('p-history');if(!feed){el.innerHTML=M8L;retu
   el.innerHTML=`<div class="sechd" style="margin:0 0 10px"><span class="sect" style="margin:0;color:#DFFB51"><span class="rki"><svg viewBox="0 0 24 24"><path d="M4 20h16" stroke="#DFFB51" stroke-width="2.4" stroke-linecap="round"/><rect x="5.5" y="11" width="3" height="7" rx="1" fill="#DFFB51"/><rect x="10.5" y="5" width="3" height="13" rx="1" fill="#DFFB51"/><rect x="15.5" y="8.5" width="3" height="9.5" rx="1" fill="#DFFB51"/></svg></span>RANK BY PICK</span></div>
    <div class="m8seg">${[0,1,2].map(i=>`<button data-rl="${i}" class="${i===rkL?'on':''}">${NM[i]} Picks</button>`).join('')}</div>
    <button class="m8tg" data-ns="1"><span>Not started only</span><span class="m8sw ${rkNS?'on':''}"></span></button>
-   <div class="bkcard rkb rkx"><div class="rkbd"><span class="t"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#111" d="M4 11h4v9H4zM10 4h4v16h-4zM16 8h4v12h-4z"/></svg>${['ALL SAFEST PICKS','ALL PICK 2','ALL PICK 3'][rkL]||('ALL '+NM[rkL].toUpperCase()+' PICKS')}</span><b>${rows.length} GAME${rows.length===1?'':'S'}</b></div><div class="rksb"><span>Every game, best first</span><span class="rkwr2">${_dn>1?`LAST ${_dn} DAYS`:'WIN RATE'} ${pct}%</span></div>${body||'<p class="empty">No picks here.</p>'}${rows.length&&_rs.every(s=>s==='w'||s==='v'||s==='l')?`<div class="rktot"><b style="margin:0 auto">${_rw} OF ${rows.length} WON</b></div>`:''}</div>`;
+   ${(window.ncRank&&ncRank(d,rows,rkL,_dn,pct))||`<div class="bkcard rkb rkx"><div class="rkbd"><span class="t"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#111" d="M4 11h4v9H4zM10 4h4v16h-4zM16 8h4v12h-4z"/></svg>${['ALL SAFEST PICKS','ALL PICK 2','ALL PICK 3'][rkL]||('ALL '+NM[rkL].toUpperCase()+' PICKS')}</span><b>${rows.length} GAME${rows.length===1?'':'S'}</b></div><div class="rksb"><span>Every game, best first</span><span class="rkwr2">${_dn>1?`LAST ${_dn} DAYS`:'WIN RATE'} ${pct}%</span></div>${body||'<p class="empty">No picks here.</p>'}${rows.length&&_rs.every(s=>s==='w'||s==='v'||s==='l')?`<div class="rktot"><b style="margin:0 auto">${_rw} OF ${rows.length} WON</b></div>`:''}</div>`}`;
   if(window.mvRowFix)mvRowFix(el);};
  
 document.addEventListener('click',e=>{const pg=e.target.closest('#p-home,#p-video,#p-history,#p-elite');if(!pg)return;
@@ -3893,6 +3902,9 @@ html.crd body:not(#zz) .bkr.g1.pklost .pvpk.pvpk{color:#8C8C94!important}
 .nc .ncl em{margin-left:auto;display:flex;align-items:center;gap:4px;font:800 12px Inter,sans-serif;color:#DFFF4F;white-space:nowrap;cursor:pointer}.nc .ncl em svg{width:14px;height:14px}.nc.lost:not(.shut) .ncl em svg{transform:rotate(180deg)}
 .nc.lost{--k:#4a4a4f}.nc.lost .nct{color:#e5e5ea}.nc.lost .nch>b{color:#b5b5ba;font-size:14px}.nc.shut :is(.ncr,.ncy,.ncw,.ncb,.ncm,.ncg){display:none}
 .nc .qmk{flex:none}
+.nc .ncd small{display:block;font:800 12.5px/15px Inter,sans-serif;margin-top:2px;letter-spacing:0}.nc :is(.ncd small,.nco b).pcA{color:#22C55E}.nc :is(.ncd small,.nco b).pcB{color:#DFFF4F}.nc :is(.ncd small,.nco b).pcC{color:#FACC15}.nc :is(.ncd small,.nco b).pcD{color:#FF7A1A}
+.nc :is(.ncd small,.nco b):is(.pcA,.pcB,.pcC,.pcD){background:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important;animation:none!important}.nc.rk .ncu{margin:0 0 0 7px}
+.nc.rk .ncs>i{background:rgba(223,255,79,.12);color:#DFFF4F;border:1.5px solid #DFFF4F}
 html body #p-elite .vip-tabs.vip-tabs{display:flex;gap:8px;background:none;border:0;border-radius:0;padding:0;margin:2px 0 14px}html body #p-elite .vip-tabs.vip-tabs button{flex:none;width:auto;font:700 14px Inter,sans-serif;padding:9px 16px;border-radius:99px;background:#1c1c1f!important;color:#b5b5ba!important;border:1px solid #2c2c30!important;overflow:visible}html body #p-elite .vip-tabs.vip-tabs button.on{background:#E9C46E!important;color:#111!important;border-color:#E9C46E!important}
 .nrw,.nrd{background:#101012;border:1px solid #29292c;border-radius:16px;overflow:hidden;margin:0 0 14px;color:#fff;font-family:Inter,sans-serif}.nrd{margin-bottom:10px;padding:12px 13px 13px}
 .nrw>div:first-child{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px 10px}.nrw .t{display:flex;align-items:center;gap:8px;font:900 17px 'MVX Black',Inter,sans-serif;color:#E9C46E;white-space:nowrap}.nrw .t svg{width:24px;height:21px}.nrw .d{font-size:12.5px;color:#9a9aa0;font-weight:600;white-space:nowrap}
