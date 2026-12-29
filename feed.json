@@ -1,6 +1,6 @@
 {
  "app": "Match Vision",
- "updated": "2026-12-29T22:09:12",
+ "updated": "2026-12-29T22:11:24",
  "builder": {
   "busy": false,
   "step": "Finished: 2026-12-29 Tuesday",
@@ -36,15 +36,19 @@
      "hc": "media/crests/everton.png",
      "ac": "media/crests/manchester-city.png",
      "live": {
-      "st": "LIVE",
-      "min": 90,
+      "st": "FT",
+      "min": null,
       "gh": 0,
       "ga": 0,
       "hh": 0,
       "ha": 0,
       "espn": "1557540",
       "src": "API-Football",
-      "at": "2026-12-29T22:05:29"
+      "at": "2026-12-29T22:10:40",
+      "corners": 8,
+      "cards": 2,
+      "dtries": 1,
+      "done_details": true
      },
      "picks": [
       {
@@ -56,7 +60,7 @@
         "o": "o",
         "v": 1.5
        },
-       "live": null,
+       "live": false,
        "mine": false,
        "why": "Everton at home and City away saw 2 or more total goals in seven of eight league games."
       },
@@ -68,7 +72,7 @@
         "t": "btts",
         "y": 1
        },
-       "live": null,
+       "live": false,
        "mine": false,
        "why": "Manchester City scored in all six and conceded in five of six recent away league games."
       },
@@ -80,7 +84,7 @@
         "t": "win",
         "s": "a"
        },
-       "live": null,
+       "live": false,
        "mine": false,
        "why": "Manchester City lead expected points on three straight wins while Everton lost three straight league matches."
       }
@@ -269,14 +273,14 @@
      "ac": "media/crests/sporting-cp.png",
      "live": {
       "st": "LIVE",
-      "min": 58,
+      "min": 61,
       "gh": 2,
       "ga": 1,
       "hh": 2,
       "ha": 1,
       "espn": "1575581",
       "src": "API-Football",
-      "at": "2026-12-29T22:07:36"
+      "at": "2026-12-29T22:10:40"
      },
      "picks": [
       {
@@ -420,15 +424,19 @@
      "hc": "media/crests/southampton.png",
      "ac": "media/crests/west-ham-united.png",
      "live": {
-      "st": "LIVE",
-      "min": 90,
+      "st": "FT",
+      "min": null,
       "gh": 0,
       "ga": 3,
       "hh": 0,
       "ha": 0,
       "espn": "1563366",
       "src": "API-Football",
-      "at": "2026-12-29T22:03:28"
+      "at": "2026-12-29T22:10:40",
+      "corners": 4,
+      "cards": 5,
+      "dtries": 1,
+      "done_details": true
      },
      "picks": [
       {
@@ -440,7 +448,7 @@
         "o": "o",
         "v": 1.5
        },
-       "live": null,
+       "live": true,
        "mine": false,
        "why": "Nine Southampton home and nine West Ham away league games this season saw 2 or more total goals."
       },
@@ -452,7 +460,7 @@
         "t": "dc",
         "s": "h"
        },
-       "live": null,
+       "live": false,
        "mine": false,
        "why": "Southampton are unbeaten in eleven home league games while West Ham miss injured top contributor Jarrod Bowen."
       },
@@ -465,7 +473,7 @@
         "k": 2,
         "d": "l6w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l1w36l6w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l1w72l6w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l1w108l6w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l1w144l6w1l5w2l4w3l3w4l2w5l1"
        },
-       "live": null,
+       "live": false,
        "mine": false,
        "why": "Southampton won five of their last eight home league second halves and are unbeaten there in the league."
       }
@@ -27675,5 +27683,5 @@
    "n": "Top10 On"
   }
  ],
- "priv_h": "9a262ddc1c1b"
+ "priv_h": "0c9e64c41853"
 }
