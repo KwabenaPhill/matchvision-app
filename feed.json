@@ -1,6 +1,6 @@
 {
  "app": "Match Vision",
- "updated": "2026-12-29T21:42:20",
+ "updated": "2026-12-29T21:44:27",
  "builder": {
   "busy": false,
   "step": "Finished: 2026-12-29 Tuesday",
@@ -37,14 +37,14 @@
      "ac": "media/crests/manchester-city.png",
      "live": {
       "st": "LIVE",
-      "min": 66,
+      "min": 68,
       "gh": 0,
       "ga": 0,
       "hh": 0,
       "ha": 0,
       "espn": "1557540",
       "src": "API-Football",
-      "at": "2026-12-29T21:40:38"
+      "at": "2026-12-29T21:42:47"
      },
      "picks": [
       {
@@ -421,14 +421,14 @@
      "ac": "media/crests/west-ham-united.png",
      "live": {
       "st": "LIVE",
-      "min": 68,
+      "min": 70,
       "gh": 0,
       "ga": 1,
       "hh": 0,
       "ha": 0,
       "espn": "1563366",
       "src": "API-Football",
-      "at": "2026-12-29T21:40:38"
+      "at": "2026-12-29T21:42:47"
      },
      "picks": [
       {
@@ -573,15 +573,19 @@
      "hc": "media/crests/burnley.png",
      "ac": "media/crests/lincoln.png",
      "live": {
-      "st": "LIVE",
-      "min": 90,
+      "st": "FT",
+      "min": null,
       "gh": 1,
       "ga": 0,
       "hh": 0,
       "ha": 0,
       "espn": "1563361",
       "src": "API-Football",
-      "at": "2026-12-29T21:34:04"
+      "at": "2026-12-29T21:42:47",
+      "corners": 7,
+      "cards": 3,
+      "dtries": 1,
+      "done_details": true
      },
      "picks": [
       {
@@ -593,7 +597,7 @@
         "o": "o",
         "v": 1.5
        },
-       "live": null,
+       "live": false,
        "mine": false,
        "why": "Ten of Burnley's eleven home league games saw 2 or more total goals this season."
       },
@@ -606,7 +610,7 @@
         "k": 1,
         "d": "w10v1w9l1v1w8l2v1w7l3v1w6l4v1w5l5v1w4l6v1w3l7v1w2l8v1w1"
        },
-       "live": null,
+       "live": true,
        "mine": false,
        "why": "Burnley are without a win in all eleven home league games, and Lincoln are unbeaten in four."
       },
@@ -618,7 +622,7 @@
         "t": "btts",
         "y": 1
        },
-       "live": null,
+       "live": false,
        "mine": false,
        "why": "Burnley at home and Lincoln away each conceded in seven of their last eight league games."
       }
@@ -1113,15 +1117,19 @@
      "hc": "media/crests/swansea.png",
      "ac": "media/crests/qpr.png",
      "live": {
-      "st": "LIVE",
-      "min": 90,
+      "st": "FT",
+      "min": null,
       "gh": 2,
       "ga": 2,
       "hh": 1,
       "ha": 1,
       "espn": "1563367",
       "src": "API-Football",
-      "at": "2026-12-29T21:38:21"
+      "at": "2026-12-29T21:42:47",
+      "corners": 11,
+      "cards": 3,
+      "dtries": 1,
+      "done_details": true
      },
      "picks": [
       {
@@ -1133,7 +1141,7 @@
         "s": "h",
         "v": 0.5
        },
-       "live": null,
+       "live": true,
        "mine": false,
        "why": "Swansea scored in seven of eight recent home league games while QPR conceded in seven of eight away."
       },
@@ -1145,7 +1153,7 @@
         "t": "dc",
         "s": "h"
        },
-       "live": null,
+       "live": true,
        "mine": false,
        "why": "Swansea lost only two of eleven home league games while QPR won just one of eight away."
       },
@@ -1157,7 +1165,7 @@
         "t": "btts",
         "y": 1
        },
-       "live": null,
+       "live": true,
        "mine": false,
        "why": "Both teams scored in five of Swansea's eight recent home and five of QPR's eight away league games."
       }
@@ -1187,15 +1195,19 @@
      "hc": "media/crests/west-brom.png",
      "ac": "media/crests/preston.png",
      "live": {
-      "st": "LIVE",
-      "min": 90,
+      "st": "FT",
+      "min": null,
       "gh": 0,
       "ga": 6,
       "hh": 0,
       "ha": 4,
       "espn": "1563369",
       "src": "API-Football",
-      "at": "2026-12-29T21:34:04"
+      "at": "2026-12-29T21:42:47",
+      "corners": 15,
+      "cards": 4,
+      "dtries": 1,
+      "done_details": true
      },
      "picks": [
       {
@@ -1207,7 +1219,7 @@
         "k": 1,
         "d": "v1l9w1v1l8w2v1l7w3v1l6w4v1l5w5v1l4w6v1l3w7v1l2w8v1l1w9v1"
        },
-       "live": null,
+       "live": false,
        "mine": false,
        "why": "West Brom lost only once in eleven home league games while bottom-placed Preston won once in eleven away."
       },
@@ -1220,7 +1232,7 @@
         "o": "u",
         "v": 3.5
        },
-       "live": null,
+       "live": false,
        "mine": false,
        "why": "Nine of West Brom's eleven home league games and five of Preston's last six stayed under four goals."
       },
@@ -1233,7 +1245,7 @@
         "k": 2,
         "d": "l6w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l1"
        },
-       "live": null,
+       "live": false,
        "mine": false,
        "why": "West Brom won four of eight home league second halves while Preston lost five of eight away."
       }
@@ -1264,14 +1276,14 @@
      "ac": "media/crests/cardiff.png",
      "live": {
       "st": "LIVE",
-      "min": 81,
+      "min": 83,
       "gh": 2,
       "ga": 4,
       "hh": 1,
       "ha": 2,
       "espn": "1563359",
       "src": "API-Football",
-      "at": "2026-12-29T21:40:38"
+      "at": "2026-12-29T21:42:47"
      },
      "picks": [
       {
@@ -2049,15 +2061,19 @@
      "hc": "media/crests/afc-wimbledon.png",
      "ac": "media/crests/luton.png",
      "live": {
-      "st": "LIVE",
-      "min": 90,
+      "st": "FT",
+      "min": null,
       "gh": 1,
       "ga": 3,
       "hh": 0,
       "ha": 2,
       "espn": "1564487",
       "src": "API-Football",
-      "at": "2026-12-29T21:34:04"
+      "at": "2026-12-29T21:42:47",
+      "corners": 7,
+      "cards": 2,
+      "dtries": 1,
+      "done_details": true
      },
      "picks": [
       {
@@ -2069,7 +2085,7 @@
         "k": 1,
         "d": "v1w9l1v1w8l2v1w7l3v1w6l4v1w5l5v1w4l6v1w3l7v1w2l8v1w1l9v1"
        },
-       "live": null,
+       "live": true,
        "mine": false,
        "why": "Luton won four of their last seven away league games, and AFC Wimbledon lost their last three."
       },
@@ -2082,7 +2098,7 @@
         "o": "u",
         "v": 3.5
        },
-       "live": null,
+       "live": false,
        "mine": false,
        "why": "All nine AFC Wimbledon home league games and seven of Luton's ten away stayed under four goals."
       },
@@ -2094,7 +2110,7 @@
         "t": "btts",
         "y": 0
        },
-       "live": null,
+       "live": false,
        "mine": false,
        "why": "Six of AFC Wimbledon's seven recent home league games saw at least one side fail to score."
       }
@@ -27621,5 +27637,5 @@
    "n": "Top10 On"
   }
  ],
- "priv_h": "064af1dc20f7"
+ "priv_h": "b4dde4c1d2b9"
 }
