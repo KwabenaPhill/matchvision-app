@@ -181,16 +181,16 @@ def _row(p, r, y, z, L, line):
         right -= p.tw(odds, BLK, z['os'], z['ols']) + z['gap']
     mw, y0 = right - tx, cy - (z['pl'] + z['sl']) / 2
     ps = p.fit(pick, BLK, z['ps'], z['pls'], mw)
-    p.text(tx, y0, z['pl'], pick, BLK, ps, WH, z['pls'])
+    p.text(tx, y0 + z['sl'], z['pl'], pick, BLK, ps, WH, z['pls'])   # S14.480: under the teams
     a, b = (f'{home} ', f' {away}') if score else (f'{home} vs {away}', '')
     wd = lambda s: p.tw(a, SEMI, s) + p.tw(score, z.get('sf', BOLD), s) + p.tw(b, SEMI, s)
     ss = z['ss']
     while ss > 7 and wd(ss) > mw:
         ss -= 0.2
-    e = p.text(tx, y0 + z['pl'], z['sl'], a, SEMI, ss, SUB)
+    e = p.text(tx, y0, z['sl'], a, SEMI, ss, SUB)
     if score:
-        e = p.text(e, y0 + z['pl'], z['sl'], score, z.get('sf', BOLD), ss, WH, fat=0 if z.get('sf') else 1)
-        p.text(e, y0 + z['pl'], z['sl'], b, SEMI, ss, SUB)
+        e = p.text(e, y0, z['sl'], score, z.get('sf', BOLD), ss, WH, fat=0 if z.get('sf') else 1)
+        p.text(e, y0, z['sl'], b, SEMI, ss, SUB)
 
 
 def card(rows, title, total, crest, fonts, blue=False, streak=0, date='', square=False):
