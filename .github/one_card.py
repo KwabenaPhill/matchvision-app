@@ -115,8 +115,8 @@ def _row(p, r, i, y, h, own, winc, pick_col, crest, n):
     ss = min(p.fit(vs, SEMI, TEAM1 if one else TEAM * max(.84, k), 0, mw), ps * TEAMS)
     a, b = ps * 1.25, ss * 1.4
     t = cy - (a + b) / 2
-    p.text(tx, t, a, pick, BLK, ps, FAINT if res == 'lost' else WH, -.5)
-    p.text(tx, t + a, b, vs, SEMI, ss, (90, 90, 96) if res == 'lost' else N.SUB)
+    p.text(tx, t, b, vs, SEMI, ss, (90, 90, 96) if res == 'lost' else N.SUB)   # S14.480 (Philip 29 Dec): the teams on top, the pick under them
+    p.text(tx, t + b, a, pick, BLK, ps, FAINT if res == 'lost' else WH, -.5)
 
 
 def _rows(p, rows, y0, own, winc, pick_col, crest):
@@ -289,8 +289,8 @@ def won(rows, title, total, crest, fonts, blue=False, streak=0, date='', mark=No
         ss = min(p.fit(vs, SEMI, ss0, 0, mw), ps * TEAMS)
         a, b = ps * 1.25, ss * 1.4
         t = cy - (a + b) / 2
-        p.text(x, t, a, pick, BLK, ps, WH, -.5)
-        p.text(x, t + a, b, vs, SEMI, ss, N.SUB)
+        p.text(x, t, b, vs, SEMI, ss, N.SUB)               # S14.480: the teams on top, the pick under them
+        p.text(x, t + b, a, pick, BLK, ps, WH, -.5)
     return p.out()
 
 
