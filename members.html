@@ -19,7 +19,7 @@ window.setInterval=function(fn,ms,...a){if(typeof fn!=='function'||!(ms>=500))re
 <link rel="manifest" href="manifest-members.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<title>Match Vision VIP 5.01</title>
+<title>Match Vision VIP 5.02</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -1230,7 +1230,7 @@ html body .mg5 .cpill.cf-g,html body .cpill.cf-g{color:#22C55E!important;border-
 html body .mg5 .cpill.cf-l,html body .cpill.cf-l{color:#DFFB51!important;border-color:rgba(223,251,81,.55)!important;background:rgba(223,251,81,.12)!important}
 html body .mg5 .cpill.cf-y,html body .cpill.cf-y{color:#FACC15!important;border-color:rgba(250,204,21,.5)!important;background:rgba(250,204,21,.12)!important}
 html body .mg5 .cpill.cf-r,html body .cpill.cf-r{color:#F97316!important;border-color:rgba(249,115,22,.55)!important;background:rgba(249,115,22,.12)!important}</style>
-<script>window.MV_VER="5.01";try{document.documentElement.classList.toggle("crd",localStorage.getItem("mvCardLook")!=="Original");}catch(e){document.documentElement.classList.add("crd");}</script>
+<script>window.MV_VER="5.02";try{document.documentElement.classList.toggle("crd",localStorage.getItem("mvCardLook")!=="Original");}catch(e){document.documentElement.classList.add("crd");}</script>
 <script> 
 (function(){var R={};try{R=JSON.parse(localStorage.getItem('mvPicR')||'{}')||{};}catch(e){}var key=function(s){return String(s||'').split('?')[0].slice(-160);};
 function put(im){try{var r=R[key(im.getAttribute('src'))];if(r&&!im.style.aspectRatio)im.style.aspectRatio=r;}catch(e){}}var sv=0;
@@ -1432,7 +1432,7 @@ try{if(!localStorage.getItem('mv_mem_moved')){for(const k of Object.keys(localSt
 
 
 
-const VERSION='5.01';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '5.01' (the laptop reads this line for its "APP UPDATED" message)
+const VERSION='5.02';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '5.02' (the laptop reads this line for its "APP UPDATED" message)
 try{document.getElementById('tver').textContent='v'+VERSION;}catch(e){}
 
 function tpOn(){try{const x=((typeof feed!=='undefined'&&feed&&feed.settings)||[]).find(s=>s.k==='TOPPICKS_ALL_ON');return !x||x.v!==false;}catch(e){return true;}}
@@ -2861,8 +2861,8 @@ async function cardCanvas(o){const W=1080,H=o.h||1350,c=document.createElement('
     const cs=Math.min(78,rh-40);[[imgs[i*2],r.h],[imgs[i*2+1],r.a]].forEach(([im,nm],k)=>{const cx=X+112+k*(cs+12);if(im){const s2=Math.min(cs/im.width,cs/im.height);x.drawImage(im,cx+(cs-im.width*s2)/2,cy-im.height*s2/2,im.width*s2,im.height*s2);}
       else{x.beginPath();x.arc(cx+cs/2,cy,cs/2,0,7);x.fillStyle='#262626';x.fill();x.fillStyle='#ddd';x.font=`800 ${cs*.34}px ${fam}`;x.fillText(words(nm).slice(0,2).map(w=>w[0]).join('').toUpperCase(),cx+cs/2,cy+1);}});
     x.textAlign='left';x.textBaseline='alphabetic';const tx=X+112+cs*2+40,oddsW=r.odds?150:20,tw=X+Wd-oddsW-tx-10;
-    x.fillStyle='#fff';x.font=`900 40px ${fam}`;x.fillText(fitT(x,String(r.pick).toUpperCase(),tw,40,900,fam),tx,cy-6);
-    x.fillStyle='#A9A9A9';x.font=`500 27px ${fam}`;x.fillText(fitT(x,`${r.h} vs ${r.a}${r.ko?' · '+r.ko:''}`,tw,27,500,fam),tx,cy+34);
+    x.fillStyle='#fff';x.font=`900 40px ${fam}`;x.fillText(fitT(x,String(r.pick).toUpperCase(),tw,40,900,fam),tx,cy+35);
+    x.fillStyle='#A9A9A9';x.font=`500 27px ${fam}`;x.fillText(fitT(x,`${r.h} vs ${r.a}${r.ko?' · '+r.ko:''}`,tw,27,500,fam),tx,cy-14);
     if(o.ticks&&r.won!=null){const tx2=X+Wd-60;x.beginPath();x.arc(tx2,cy,30,0,7);x.fillStyle=r.rv?'#6B6B72':r.won?'#22C55E':'#3a3a3a';x.fill();x.strokeStyle='#fff';x.lineWidth=7;x.lineCap='round';x.beginPath();if(r.won){x.moveTo(tx2-13,cy+1);x.lineTo(tx2-3,cy+11);x.lineTo(tx2+14,cy-10);}else{x.moveTo(tx2-10,cy-10);x.lineTo(tx2+10,cy+10);x.moveTo(tx2+10,cy-10);x.lineTo(tx2-10,cy+10);}x.stroke();}
     else if(r.odds){x.fillStyle=A;x.font=`900 46px ${fam}`;x.textAlign='right';x.textBaseline='middle';x.fillText(Number(r.odds).toFixed(2),X+Wd-30,cy+2);x.textAlign='left';x.textBaseline='alphabetic';}});
   const fy=H-125;x.fillStyle='#BDBDBD';x.font=`600 34px ${fam}`;x.fillText(`${rows.length} pick${rows.length===1?'':'s'}`,80,fy);
@@ -2907,8 +2907,8 @@ async function winCanvas(o){const W=1280,rows=o.rows.slice(0,3),H=150+rows.lengt
     rr(x,X,y,8,rh,4);x.fillStyle=A;x.fill();x.beginPath();x.arc(X+52,cy,24,0,7);x.fillStyle=A;x.fill();x.fillStyle='#111';x.font=`900 26px ${fam}`;x.textAlign='center';x.textBaseline='middle';x.fillText(String(i+1),X+52,cy+1);
     const cs=58;[[imgs[i*2],r.h],[imgs[i*2+1],r.a]].forEach(([im,nm],k)=>{const cx=X+92+k*(cs+8);if(im){const s2=Math.min(cs/im.width,cs/im.height);x.drawImage(im,cx+(cs-im.width*s2)/2,cy-im.height*s2/2,im.width*s2,im.height*s2);}
       else{x.beginPath();x.arc(cx+cs/2,cy,cs/2,0,7);x.fillStyle='#262626';x.fill();x.fillStyle='#ddd';x.font=`800 ${cs*.34}px ${fam}`;x.fillText(words(nm).slice(0,2).map(w=>w[0]).join('').toUpperCase(),cx+cs/2,cy+1);}});
-    x.textAlign='left';x.textBaseline='alphabetic';const tx=X+92+cs*2+30,tw=X+Wd-tx-90;x.fillStyle='#fff';x.font=`900 34px ${fam}`;x.fillText(fitT(x,String(r.pick).toUpperCase(),tw,34,900,fam),tx,cy-2);
-    x.fillStyle='#A9A9A9';x.font=`500 22px ${fam}`;x.fillText(fitT(x,`${r.h} vs ${r.a}`,tw,22,500,fam),tx,cy+30);
+    x.textAlign='left';x.textBaseline='alphabetic';const tx=X+92+cs*2+30,tw=X+Wd-tx-90;x.fillStyle='#fff';x.font=`900 34px ${fam}`;x.fillText(fitT(x,String(r.pick).toUpperCase(),tw,34,900,fam),tx,cy+30);
+    x.fillStyle='#A9A9A9';x.font=`500 22px ${fam}`;x.fillText(fitT(x,`${r.h} vs ${r.a}`,tw,22,500,fam),tx,cy-11);
     if(r.won!=null){const t2=X+Wd-48;x.beginPath();x.arc(t2,cy,26,0,7);x.fillStyle=r.rv?'#6B6B72':r.won?'#22C55E':'#3a3a3a';x.fill();x.strokeStyle='#fff';x.lineWidth=6;x.lineCap='round';x.beginPath();if(r.won){x.moveTo(t2-11,cy+1);x.lineTo(t2-2,cy+10);x.lineTo(t2+12,cy-9);}else{x.moveTo(t2-9,cy-9);x.lineTo(t2+9,cy+9);x.moveTo(t2+9,cy-9);x.lineTo(t2-9,cy+9);}x.stroke();}});
   
   const RX=LW+(W-LW)/2;x.textAlign='center';x.fillStyle=A;x.font=`900 34px ${fam}`;x.fillText(SET.winBrand??'MATCH VISION',RX,H/2-70);
@@ -3332,7 +3332,7 @@ const _tk8=premTicketHTML;premTicketHTML=function(td){if(td&&td.picks&&td.picks.
   P.forEach((g,i)=>{const s=st[i][0],uu=st[i][1];const _k=P.slice(0,i).filter(x=>x.text===g.text).length; window.__vsgU[td.date+'|'+g.text+(_k?'#'+_k:'')]=done||s==='w'||s==='l'||s==='v'?(s==='v'?'0.00 U':(uu>0?'+':uu<0?'\u2212':'')+Math.abs(uu).toFixed(2)+' U'):'1 UNIT';});
   const crown='<svg viewBox="0 0 30 26"><path fill="'+(done?'#E9C46E':'#111')+'" d="M1 6l7 7 7-12 7 12 7-7-3 18H4z"/></svg>';
   h=h.replace(/<div class="vt2([^"]*)">/,(_,c)=>`<div class="vt2${c} vsg${done?' vsgr'+(u>0.0001?' vplus':''):''}" data-vsg="${esc(td.date)}">`);
-  h=h.replace(/<div class="vh">[\s\S]*?<\/b><\/div>/,`<div class="vh"><span class="vc">${crown}VIP SINGLES</span>${done?`<span class="vsw">${P.every(g=>g.void)?'REFUND':w+'/'+P.length+' WON'}</span>`:`<b>${P.length} ${P.length===1?'PICK':'PICKS'}</b>`}</div>`);
+  h=h.replace(/<div class="vh">[\s\S]*?<\/b><\/div>/,`<div class="vh"><span class="vc">${crown}VIP PICKS</span>${done?`<span class="vsw">${P.every(g=>g.void)?'REFUND':w+'/'+P.length+' WON'}</span>`:`<b>${P.length} ${P.length===1?'PICK':'PICKS'}</b>`}</div>`);
   h=h.replace(/<span class="pill [^"]*vst">[\s\S]*?<\/span>/,done?'':'<span class="pill wait vst vsgp">SINGLES</span>');
   const wr=done&&P.length?Math.round(100*st.filter(x=>x[0]==='w'||x[0]==='v').length/P.length)+'%':'';    
   
@@ -3365,16 +3365,29 @@ function ncG(g,d,m,s,x){x=x||{};const L=m&&d?liveOf(m,d):null,st=L&&L.st,lv=st==
  const ko=g.kickoff||(m&&m.kickoff)||'',dk=g.date||(m&&m.date)||(d&&d.date)||x.date||'';let t=koT(ko,dk);const kd=ko&&dk?koDate({kickoff:ko,date:dk},{date:dk}):null;
  if(st==='PST')t='Postponed';else if(st==='CANC')t='Cancelled';else if(!s&&!lv&&!sc&&kd&&Date.now()-kd>150*60e3)t='Result soon';
  return {m,d,s:s==='w'||s==='v'||s==='l'?s:null,up:lv&&s==='up',lv,sc,min:st==='HT'?'HT':L&&L.min?L.min+"'":'LIVE',h,a,H,A,pk:pk.toUpperCase(),why,ch:cPct(ch),od:Number(g.odds)||0,t,dk,ko,fin:st==='FT',hc:(m&&m.hc)||g.hc||'',ac:(m&&m.ac)||g.ac||'',qm:x.qm||'',raw:x.text||g.text||''};}
-function ncRow(r,i,all){const e=r.s&&!r.lv,key=r.dk+'|'+r.H+'|'+r.raw,tg=((!e&&!r.fin)||r.wy)&&r.why,op=tg&&NCO[key];
+ 
+function ncS1(n){const K={'PSV Eindhoven':'PSV','AEK Athens FC':'AEK Athens','Paris Saint Germain':'PSG','Paris Saint-Germain':'PSG'};if(K[n])return K[n];const w=String(n).split(' ');if(n.length<=11||w.length<2)return n;const r=w.slice(1).join(' ');
+ if(w.length===2&&/^(utd|united|city|town|fc|sc|cf|rovers|athletic|county|wanderers|albion|cp|sad|club|w|b|ii|u\d+)$/i.test(w[1]))return n;
+ if(r.length<=4)return /^\d+$/.test(r)?w[0]:n;
+ if(/^(FC|SC|SV|FK|SK|NK|TSG|VfB|VfL)$/.test(w[0]))return r;
+ return w[0].length<=3||/[-\d.]/.test(w[0])||w[0]===w[0].toUpperCase()?n:w[0][0]+'. '+r;}
+function ncSh(r){let h=r.h,a=r.a,p=r.pk;if((h+a).length>22){const x=ncS1(h),y=ncS1(a);if(x!==y){[[h,x],[a,y]].forEach(([o,n])=>{if(o!==n)p=p.split(o.toUpperCase()).join(n.toUpperCase());});h=x;a=y;}}return [h,a,p];}
+ 
+function ncOpen(r){const d=dayOf(r.dataset.gd),m=d&&(d.matches||[]).find(x=>String(x.n)===r.dataset.n);if(!m)return false;
+ const c=r.closest('.nc'),f=((c&&c.querySelector('.ncf b'))||{}).textContent||'',N={'Safest Picks':'SAFEST PICK','Second Picks':'SECOND PICK','Third Picks':'THIRD PICK','Singles of the Day':'SINGLE OF THE DAY','VIP Picks':'VIP PICK'};
+ const v=!!c&&/\b(vip|ro|wka)\b/.test(c.className),t=N[f]||((v&&!/^VIP|ROLLOVER/i.test(f)?'VIP ':'')+f.toUpperCase());
+ const ic=c&&c.querySelector('.nct svg'),k=c&&/\btg\b/.test(c.className)?' t':v?' v':'';
+ const h=`<div class="ncpk${k}"><span>${ic?ic.outerHTML:''}${esc(t)}</span><b>${esc(r.dataset.gp)}</b></div>`;openSheet(`<div class="m8sheet">${mvCard(m,d,(d.matches||[]).length,true)}</div>${h}<div class="btn-row" style="margin-top:12px"><button class="btn-half w100" data-close="1">Close</button></div>`,e=>{if(e.target.closest('[data-close]'))closeSheet();});{const b=document.querySelector('#sheetBox .ncpk b');if(b){let z=15.5;while(b.scrollWidth>b.clientWidth&&z>10){z-=.5;b.style.fontSize=z+'px';}}}return true;}
+function ncRow(r,i,all){const sh=ncSh(r),e=r.s&&!r.lv,key=r.dk+'|'+r.H+'|'+r.raw,tg=((!e&&!r.fin)||r.wy)&&r.why,op=tg&&NCO[key];
  const n=r.s==='w'?ncI.tk('var(--w)'):r.s==='v'?ncI.tk('#B4B4BA'):r.s==='l'?ncI.xx:r.lv?r.min:i+1;
  const mid=r.sc?`<b class="${r.lv?'r':''}">${esc(r.sc)}</b>`:'vs',tl=r.sc?(r.lv&&r.s?` · <i>${esc(r.min)}</i>`:''):e&&!/^[PC]/.test(r.t)?'':' · '+esc(r.t);
- return `<div class="ncr ${r.s||''}${r.lv?' lv':''}${op?' op':''}"${tg?` data-nk="${esc(key)}"`:''}${r.m?` data-n="${r.m.n}"`+(tg?'':` data-pin="${r.m.n}" data-dk="${r.d.date}"`):''}><span class="ncn${!r.s&&r.lv?' r':''}">${n}</span><span class="ncq">${crestHTML(r.hc,r.H)}${crestHTML(r.ac,r.A)}</span><div class="nce"><div class="ncp fit">${esc(r.pk)}</div><div class="nco fit">${esc(r.h)} ${mid} ${esc(r.a)}${tl}</div></div>${r.up?ncI.up:''}${r.qm||`<span class="ncd">${r.od?r.od.toFixed(2):''}${r.pc&&!r.s&&!r.fin?`<small class="${ncPc(r.pc)}">${r.pc}%</small>`:''}</span>`}${all?'':`<span class="nca">${tg?ncI.ar:''}</span>`}</div>`+(tg?`<div class="ncy"${op?'':' style="display:none"'}><div><span>Why this pick</span>${r.ch&&!r.s&&!r.fin&&SET.showChance!==false?`<span>${r.ch}% chance</span>`:''}</div><p>${esc(r.why)}</p></div>`:'');}
+ return `<div class="ncr ${r.s||''}${r.lv?' lv':''}${op?' op':''}"${tg?` data-nk="${esc(key)}"`:''}${r.m?` data-n="${r.m.n}" data-gd="${r.d?r.d.date:''}" data-gp="${esc(r.raw)}"`+(tg?'':` data-pin="${r.m.n}" data-dk="${r.d.date}"`):''}><span class="ncn${!r.s&&r.lv?' r':''}">${n}</span><span class="ncq">${crestHTML(r.hc,r.H)}${crestHTML(r.ac,r.A)}</span><div class="nce"><div class="ncp fit">${esc(sh[2])}</div><div class="nco fit">${esc(sh[0])} ${mid} ${esc(sh[1])}${/^\D/.test(r.t)&&!r.sc?tl:''}</div></div>${r.up?ncI.up:''}${r.qm||`<span class="ncd">${r.od?r.od.toFixed(2):''}${r.lv?'':!r.s&&!r.sc&&!r.fin&&/^\d/.test(r.t)?`<small class="tmr">${esc(r.t)}</small>`:''}</span>`}${all?'':`<span class="nca">${tg?ncI.ar:''}</span>`}</div>`+(tg?`<div class="ncy"${op?'':' style="display:none"'}><div><span>Why this pick</span>${r.ch&&!r.s&&!r.fin&&SET.showChance!==false?`<span>${r.ch}% chance</span>`:''}</div><p>${esc(r.why)}</p></div>`:'');}
  
 function ncSt(G,f){const N=G.length,w=G.filter(r=>r.s==='w'||r.s==='v').length,l=G.filter(r=>r.s==='l').length,all=N>0&&G.every(r=>r.s&&!r.lv);
  const lost=f?f==='l':l>0,won=f?f==='w':N>0&&w===N;return {N,w,l,all,lost,won:won&&!lost,done:all||won,live:G.some(r=>r.lv)};}    
 const ncBox=(t,v,c)=>`<div class="ncb ${c||''}"><span class="fit">${t}</span><b>${v}</b></div>`;
 function ncCard(o){const p=o.pill,top=o.top;return `<div class="nc ${o.cls}${p==='WON'&&/^(bk|sg)$/.test(o.cls)?' wn':''}${o.all?' end':''}"${o.at||''}><div class="nch"><span class="nct">${o.ic}<span>${esc(o.nm)}</span></span><b class="${top[2]||''}">${esc(top[0])}${top[1]?`<small>${top[1]}</small>`:''}</b></div><div class="ncs"><span>${esc(o.sub)}</span><i class="${p==='LIVE'?'r':p==='WON'?'g':''}">${p}</i></div>${o.x||''}${o.rows}${o.box||'<div class="ncg"></div>'}<div class="ncm">MV.</div><div class="ncf"><div><b>${esc(o.fn)}</b><span>${o.ft}</span></div><i>${o.mark}</i></div></div>`;}
-const ncEnd=n=>n===1?'Game ended':n===2?'Both games ended':`All ${n} games ended`,ncTap='Tap a game: why this pick';
+const ncEnd=n=>n===1?'Game ended':n===2?'Both games ended':`All ${n} games ended`,ncTap='Tap the arrow: why this pick';
 const ncPill=(q,e)=>e&&q.all?'ENDED':!e&&q.lost?'LOST':!e&&q.won?'WON':q.live?'LIVE':'WAITING';
  
 function ncSlip(o){const G=o.G,q=ncSt(G,o.f),tot=Number(o.tot||0).toFixed(2);
@@ -3391,9 +3404,9 @@ topPin=function(d,fin){const o=_tp(d,fin);if(!o||!ncOn())return o;try{const tp=d
    box:q.done||q.lost?'':one?ncBox('PLAY IT ON ITS OWN',od):ncBox('PLAY EACH ONE ON ITS OWN','1 U EACH'),fn:one?'Single of the Day':'Singles of the Day',ft:q.all?ncEnd(q.N):ncTap,mark:one?'SINGLE':'SINGLES'})+ncBtn(o);}catch(e){return o;}};
 premTicketHTML=function(td){const P=(td&&td.picks)||[];if(!ncOn()||!P.length||P.some(g=>g.slip)||td.mode!=='singles')return _vt(td);try{const d=dayOf(td.date);let u=0;const G=resOrd(P,g=>resOf(g,d)).map(g=>{const r=ncG(g,d,d?findM(d,g):null,resOf(g,d),{date:td.date});if(r.s==='w')u+=(r.od||1)-1;else if(r.s==='l')u-=1;return r;}),q=ncSt(G);
   const tk=td.date===todayKey(),dl=tk?'TODAY':DAYS[dateOf(td.date).getDay()].slice(0,3).toUpperCase()+' '+(+td.date.slice(8));
-  return ncCard({cls:'vip',at:` data-vday="${esc(td.date)}"`,ic:ncI.cr('#101112'),nm:'VIP SINGLES',sub:ncDate(td.date),all:q.all,top:q.all?[`${q.w}/${q.N}`,'won',q.w?'g':'a']:[String(q.N),q.N===1?'pick':'picks'],pill:ncPill(q,true),
+  return ncCard({cls:'vip',at:` data-vday="${esc(td.date)}"`,ic:ncI.cr('#101112'),nm:'VIP PICKS',sub:ncDate(td.date),all:q.all,top:q.all?[`${q.w}/${q.N}`,'won',q.w?'g':'a']:[String(q.N),q.N===1?'pick':'picks'],pill:ncPill(q,true),
    x:`<div class="nc2"><div><small>${dl}</small><b class="${u>0.0001?'g':u<-0.0001?'a':''}">${ncU(u)}</b></div><div><small>${tk?"TODAY'S RECORD":'RECORD'}</small><b class="g">${q.w}/${q.N} WON</b></div></div>`,
-   rows:G.map((r,i)=>ncRow(r,i,q.all)).join(''),box:q.all?'':ncBox(q.N===1?'PLAY IT ON ITS OWN':'PLAY EACH ONE ON ITS OWN',q.N===1?'1 U':'1 U EACH'),fn:'VIP Singles',ft:q.all?ncEnd(q.N):ncTap,mark:q.N===1?'SINGLE':'SINGLES'});}catch(e){return _vt(td);}};
+   rows:G.map((r,i)=>ncRow(r,i,q.all)).join(''),box:q.all?'':ncBox(q.N===1?'PLAY IT ON ITS OWN':'PLAY EACH ONE ON ITS OWN',q.N===1?'1 U':'1 U EACH'),fn:'VIP Picks',ft:q.all?ncEnd(q.N):ncTap,mark:q.N===1?'PICK':'PICKS'});}catch(e){return _vt(td);}};
 vipSlipCard=function(td,s){const d=dayOf(td.date),G=resOrd(s.games||[],g=>resOf(g,d)).map(g=>ncG(g,d,d?findM(d,g):null,resOf(g,d),{date:td.date,text:g.text||g.pick}));
   return ncSlip({cls:'vip',ic:ncI.cr('#101112'),nm:'VIP '+(s.name||''),fn:s.name||'',sub:ncDate(td.date),G,tot:Number(s.total)||G.reduce((a,r)=>a*(r.od||1),1),np:s.posted===false,f:s.won===true?'w':s.won===false?'l':null});};
  
@@ -3421,7 +3434,7 @@ const thumb=t=>{const n=t.G.length,ro=t.k==='ro',y0=ro?88:62,y1=ro?200:238,st=(y
   const top=ro?`<path d="M0 0h300v44H0z" fill="#DFFF4F"/>${cw.replace('COL','#111')}<text x="47" y="28" ${K} font-size="17" fill="#111">ROLLOVER</text><text x="286" y="27" text-anchor="end" ${K} font-size="12.5" fill="#111">${esc(t.bd)}</text>`+Array.from({length:t.of},(_,i)=>{const x=150+(i-(t.of-1)/2)*30,k=i+1,d=k<t.day||(k===t.day&&t.ok),z=k===t.day&&!t.ok;return `<circle cx="${x}" cy="72" r="11" fill="${d?'#22C55E':z?'#4a4a4f':'none'}" stroke="#46464c" stroke-width="${d||z?0:1.5}"/>`+(d?`<path d="M${x-5} 72.4l3.4 3.3 6.4-6.8" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`:z?`<path d="M${x-4} 68l8 8M${x+4} 68l-8 8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>`:`<text x="${x}" y="76" text-anchor="middle" ${K} font-size="10" fill="#8a8a92">${k}</text>`);}).join(''):`<path d="M0 42h300" stroke="#22C55E" stroke-width="2"/>${cw.replace('COL','#E9C46E')}<text x="47" y="28" ${K} font-size="17" fill="#E9C46E">${esc(t.tt)}</text><rect x="${286-t.bd.length*8.2-14}" y="11" width="${t.bd.length*8.2+14}" height="20" rx="5" fill="#fff"/><text x="${286-(t.bd.length*8.2+14)/2}" y="25.5" text-anchor="middle" ${K} font-size="12.5" fill="#16A34A">${esc(t.bd)}</text>`;
   const by=ro?212:246;return `<svg viewBox="0 0 300 300" aria-hidden="true"><path d="M0 0h300v300H0z" fill="#0b0b0c"/>${top}<text x="17" y="56" ${K} font-size="8.5" fill="#9a9aa0">${ncDate(t.date)}</text>${R}<rect x="17" y="${by}" width="266" height="28" rx="5" fill="${lo?'#1b1b1e':'#14532D'}" stroke="${lo?'#3a3a3f':'#1DA851'}"/><text x="28" y="${by+19}" ${K} font-size="12.5" fill="#fff">${esc(t.bl)}</text><text x="273" y="${by+20}" text-anchor="end" ${K} font-size="15" fill="#fff">${esc(t.br)}</text><text x="150" y="${by+45}" text-anchor="middle" ${K} font-style="italic" font-size="12.5" fill="#D4FF00">MV.</text></svg>`;};
 const recDay=x=>{const d=dayOf(x.date),L=[],P=(x.picks||[]);
-  if(P.length&&!P.some(g=>g.slip)&&x.posted!==false){let u=0;const G=resOrd(P,g=>resOf(g,d)).map(g=>{const r=ncG(g,d,d?findM(d,g):null,resOf(g,d),{date:x.date});if(r.s==='w')u+=(r.od||1)-1;else if(r.s==='l')u-=1;return r;}),q=ncSt(G);if(q.all)L.push({k:'vip',nm:'VIP Singles',tt:'VIP SINGLES',G,q,u,ok:u>-0.0001,v:ncU(u),bd:q.w===q.N?'WON':`${q.w}/${q.N} WON`,bl:`${q.w} OF ${q.N} WON`,br:ncU(u),date:x.date});}
+  if(P.length&&!P.some(g=>g.slip)&&x.posted!==false){let u=0;const G=resOrd(P,g=>resOf(g,d)).map(g=>{const r=ncG(g,d,d?findM(d,g):null,resOf(g,d),{date:x.date});if(r.s==='w')u+=(r.od||1)-1;else if(r.s==='l')u-=1;return r;}),q=ncSt(G);if(q.all)L.push({k:'vip',nm:'VIP Picks',tt:'VIP PICKS',G,q,u,ok:u>-0.0001,v:ncU(u),bd:q.w===q.N?'WON':`${q.w}/${q.N} WON`,bl:`${q.w} OF ${q.N} WON`,br:ncU(u),date:x.date});}
   for(const s of x.vip_slips||[]){if(s.posted===false)continue;const G=resOrd(s.games||[],g=>resOf(g,d)).map(g=>ncG(g,d,d?findM(d,g):null,resOf(g,d),{date:x.date,text:g.text||g.pick})),q=ncSt(G,s.won===true?'w':s.won===false?'l':null);if(!q.all)continue;const T=Number(s.total||0).toFixed(2);L.push({k:s.key,nm:s.name,tt:'VIP '+s.name,G,q,ok:q.won,v:q.won?T:'LOST',bd:q.won?'WON':`${q.w}/${q.N} WON`,bl:q.won?'TOTAL ODDS':`${q.w} OF ${q.N} WON`,br:q.won?T:'LOST',date:x.date});}
   if(x.rollover&&(x.rollover.picks||[]).length){const G=rows(x),q=ncSt(G),n=x.rollover.day||1,N=x.rollover.of||5;if(q.all)L.push({k:'ro',nm:'Rollover',G,q,ok:q.won,v:q.won?`Day ${n} WON`:'LOST',bd:`DAY ${n}/${N} ${q.won?'WON':'LOST'}`,bl:q.won?'TOTAL ODDS':'PICKS WON',br:q.won?tot(x.rollover):`${q.w} / ${q.N}`,day:n,of:N,date:x.date});}
   return L;};
@@ -3436,9 +3449,10 @@ function ncPc(c){return c>=80?'pcA':c>=70?'pcB':c>=60?'pcC':'pcD';}
 ncI.rk='<svg viewBox="0 0 24 24"><path fill="#111" d="M4 11h4v9H4zM10 4h4v16h-4zM16 8h4v12h-4z"/></svg>';
 window.ncRank=function(d,rows,i,dn,pct){if(!ncOn()||!rows.length)return '';
  const G=rows.map(x=>{const g=ncG({home:x.m.home,away:x.m.away,odds:x.p.odds,p:x.p.chance,why:x.p.why,text:x.p.text},d,x.m,pickState(x.p,i,x.m,d,liveOf(x.m,d)),{text:x.p.text});g.pc=SET.showChance===false?0:g.ch;g.wy=1;return g;}),q=ncSt(G),nm=['ALL SAFEST PICKS','ALL PICK 2','ALL PICK 3'][i],fn=['Safest Picks','Second Picks','Third Picks'][i];
- return ncCard({cls:'rk',ic:ncI.rk,nm,sub:ncDate(d.date),all:false,top:q.all?[`${q.w}/${q.N}`,'won',q.w?'g':'a']:[String(q.N),q.N===1?'game':'games'],pill:`${dn>1?`LAST ${dn} DAYS`:'WIN RATE'} ${pct}%`,rows:G.map((r,k)=>ncRow(r,k,false)).join(''),box:q.all?ncBox('PICKS WON',`${q.w}/${q.N}`,q.w?'w':'l'):'',fn,ft:'Every game, best first',mark:'RANKED'});};
+ return ncCard({cls:'rk',ic:ncI.rk,nm,sub:ncDate(d.date),all:false,top:[String(q.N),q.N===1?'game':'games'],pill:q.w+q.l?`<svg viewBox="0 0 24 24" width="13" height="13" style="margin-right:6px"><path d="M4 13l5.5 5.5L20 7" fill="none" stroke="#22C55E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>${q.w}/${q.w+q.l}</b>&nbsp;won`:'',rows:G.map((r,k)=>ncRow(r,k,false)).join(''),box:q.all?ncBox('PICKS WON',`${q.w}/${q.N}`,q.w?'w':'l'):'',fn,ft:'Every game, best first',mark:'RANKED'});};
  
 document.addEventListener('click',e=>{const T=e.target;if(!T.closest||T.closest('.qmk'))return;const stop=()=>{e.stopPropagation();e.stopImmediatePropagation();e.preventDefault();};
+ const o=T.closest('.ncr[data-gd]');if(o&&!(o.dataset.nk&&T.closest('.nca,.ncd'))&&ncOpen(o)){stop();return;}
  const r=T.closest('.ncr[data-nk]');if(r){stop();const k=r.dataset.nk,on=NCO[k]=!NCO[k];document.querySelectorAll('.ncr[data-nk]').forEach(x=>{if(x.dataset.nk!==k)return;x.classList.toggle('op',on);const y=x.nextElementSibling;if(y&&y.classList.contains('ncy'))y.style.display=on?'':'none';});return;}
  if(T.closest('.ncy')){stop();return;}
  const l=T.closest('.nc [data-nl]');if(l&&l.tagName==='EM'){stop();const c=l.closest('.nc'),sh=c.classList.toggle('shut');NAO[l.dataset.nl]=!sh;l.firstChild.data=sh?'See Games':'Hide Games';ncFit();return;}
@@ -3535,7 +3549,7 @@ function homeVipCard(d){if(SET.homeVip===true)return '';
   s1=n?`${n} pick${n===1?'':'s'} today`:!prem||h<12?'Today\'s picks':'No picks today',s2=L.length?L.join(' and '):!prem||h<6?'SAFE 3 and SOLID 5':'No slips today',
   cr='<svg viewBox="0 0 30 26"><path d="M1 6l7 7 7-12 7 12 7-7-3 18H4z"/></svg>',sl='<svg viewBox="0 0 24 24"><path d="M6 2.5h12v19l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6" stroke="#0b0b0d" stroke-width="2" stroke-linecap="round"/></svg>',
   row=(k,i,b,t)=>`<button class="hvr" data-hv="${k}"><span class="hvi">${i}</span><span class="hvx"><b>${b}</b><small>${esc(t)}</small></span><span class="hvo">Open<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="#101112" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>`;
- return `<div class="hvc"><div class="hvh"><span class="hvt">${cr}YOUR VIP GAMES</span><em>VIP tab</em></div>${row('singles',cr,'VIP SINGLES',s1)}${row('slips',sl,'VIP SLIPS',s2)}</div>`;}
+ return `<div class="hvc"><div class="hvh"><span class="hvt">${cr}YOUR VIP GAMES</span><em>VIP tab</em></div>${row('singles',cr,'VIP PICKS',s1)}${row('slips',sl,'VIP SLIPS',s2)}</div>`;}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-hv]');if(!b)return;vipView=b.dataset.hv;const n=document.querySelector('.nav-btn[data-tab="elite"]');if(n)n.click();vipView=b.dataset.hv;renderElite();window.scrollTo(0,0);});
 renderHome=function(){const el=$('p-home');if(!feed){el.innerHTML=M8L;return;}const d=pickDay();if(!d){el.innerHTML=M8L;return;}
   const vp=(d.posts||[]).find(x=>x.group==='video');const im=vp&&(vp.thumb||(vp.images||[])[0]);    const lk=typeof d.video_link==='string'?d.video_link.trim():'';const id=ytId(lk);
@@ -3563,7 +3577,7 @@ renderHistory=function(){const el=$('p-history');if(!feed){el.innerHTML=M8L;retu
   el.innerHTML=`<div class="sechd" style="margin:0 0 10px"><span class="sect" style="margin:0;color:#DFFB51"><span class="rki"><svg viewBox="0 0 24 24"><path d="M4 20h16" stroke="#DFFB51" stroke-width="2.4" stroke-linecap="round"/><rect x="5.5" y="11" width="3" height="7" rx="1" fill="#DFFB51"/><rect x="10.5" y="5" width="3" height="13" rx="1" fill="#DFFB51"/><rect x="15.5" y="8.5" width="3" height="9.5" rx="1" fill="#DFFB51"/></svg></span>RANK BY PICK</span></div>
    <div class="m8seg">${[0,1,2].map(i=>`<button data-rl="${i}" class="${i===rkL?'on':''}">${NM[i]} Picks</button>`).join('')}</div>
    <button class="m8tg" data-ns="1"><span>Not started only</span><span class="m8sw ${rkNS?'on':''}"></span></button>
-   ${(window.ncRank&&ncRank(d,rows,rkL,_dn,pct))||`<div class="bkcard rkb rkx"><div class="rkbd"><span class="t"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#111" d="M4 11h4v9H4zM10 4h4v16h-4zM16 8h4v12h-4z"/></svg>${['ALL SAFEST PICKS','ALL PICK 2','ALL PICK 3'][rkL]||('ALL '+NM[rkL].toUpperCase()+' PICKS')}</span><b>${rows.length} GAME${rows.length===1?'':'S'}</b></div><div class="rksb"><span>Every game, best first</span><span class="rkwr2">${_dn>1?`LAST ${_dn} DAYS`:'WIN RATE'} ${pct}%</span></div>${body||'<p class="empty">No picks here.</p>'}${rows.length&&_rs.every(s=>s==='w'||s==='v'||s==='l')?`<div class="rktot"><b style="margin:0 auto">${_rw} OF ${rows.length} WON</b></div>`:''}</div>`}`;
+   ${(window.ncRank&&ncRank(d,rows,rkL,_dn,pct))||`<div class="bkcard rkb rkx"><div class="rkbd"><span class="t"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#111" d="M4 11h4v9H4zM10 4h4v16h-4zM16 8h4v12h-4z"/></svg>${['ALL SAFEST PICKS','ALL PICK 2','ALL PICK 3'][rkL]||('ALL '+NM[rkL].toUpperCase()+' PICKS')}</span><b>${rows.length} GAME${rows.length===1?'':'S'}</b></div><div class="rksb"><span>Every game, best first</span><span class="rkwr2">${_rs.some(s=>s==='w'||s==='v'||s==='l')?`${_rw}/${_rw+_rs.filter(s=>s==='l').length} won`:''}</span></div>${body||'<p class="empty">No picks here.</p>'}${rows.length&&_rs.every(s=>s==='w'||s==='v'||s==='l')?`<div class="rktot"><b style="margin:0 auto">${_rw} OF ${rows.length} WON</b></div>`:''}</div>`}`;
   if(window.mvRowFix)mvRowFix(el);};
  
 document.addEventListener('click',e=>{const pg=e.target.closest('#p-home,#p-video,#p-history,#p-elite');if(!pg)return;
@@ -3941,5 +3955,6 @@ html.crd body #p-elite .sechd:has(.eliteimg){display:none!important}
 .nc:is(.vip,.ro,.wka,.rk) .ncb.w:not(#z){border:1px solid var(--wb);background:var(--wg);padding-right:12px}.nc:is(.vip,.ro,.wka,.rk) .ncb.w:not(#z) b{background:none;color:#fff;padding:0;clip-path:none}
 .nc .ncb.l:not(#z) b{background:#3a3a3f;color:#b5b5ba}
 </style>
-</body>
+<style>.nc .nce,.bkr.one .t,.tr .tt,.pr .t,.trw .ttx{display:flex;flex-direction:column-reverse}.nc .nco{margin:0 0 2px}</style>
+<style>.nc .ncd small.tmr{color:#b5b5bb}.nc .ncd small.tmr.on{color:#FF4B4B}</style><style>.nc.rk .ncs>i{background:#26262b;border:0;color:#b5b5bb;font:700 12px Inter,sans-serif;letter-spacing:0;height:25px}.nc.rk .ncs>i:empty{display:none}.nc.rk .ncs>i b{font-weight:900;font-size:13.5px;color:#fff}</style><style>.ncpk{--k:#DFFF4F;margin:10px 0;background:#101012;border:1px solid var(--k);border-radius:12px;overflow:hidden;padding:0 12px 8px}.ncpk.v{--k:#E9C46E}.ncpk.t{--k:#2AABEE;--kt:#fff}.ncpk span{display:inline-flex;align-items:center;gap:5px;height:20px;margin:0 0 6px -12px;padding:0 18px 0 12px;background:var(--k);color:var(--kt,#101112);font:900 10px 'MVX Black',Inter,sans-serif;letter-spacing:.2px;clip-path:polygon(0 0,100% 0,calc(100% - 9px) 100%,0 100%)}.ncpk span svg{width:11px;height:11px;flex:none}.ncpk b{display:block;font:900 15.5px/19px 'MVX Black',Inter,sans-serif;letter-spacing:-.2px;color:#fff;text-transform:uppercase;white-space:nowrap}</style></body>
 </html>
