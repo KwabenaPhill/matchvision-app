@@ -241,9 +241,9 @@ def draw(m, gh, ga, cs_won, root, out, fonts=FONTS, brand='MATCH VISION', style=
         tx = X + 112 + cs * 2 + 40
         tw = X + Wd - 90 - tx
         t = r if is_cs else str(r).upper()
-        d.text((tx, cy - 50), t, font=fit(t, BLK, 40, tw), fill=(236, 196, 98) if is_cs else (255, 255, 255))
+        d.text((tx, cy + 1), t, font=fit(t, BLK, 40, tw), fill=(236, 196, 98) if is_cs else (255, 255, 255))   # S14.480 (Philip 29 Dec): the teams on top, the pick under them
         vs = f'{m["home"]} vs {m["away"]}'
-        d.text((tx, cy + 10), vs, font=fit(vs, MED, 27, tw), fill=(169, 169, 169))
+        d.text((tx, cy - 43), vs, font=fit(vs, MED, 27, tw), fill=(169, 169, 169))
         t2 = X + Wd - 60
         _vd = i < len(m['picks']) and m['picks'][i].get('void')   # S14.12: a refund = the ash tick
         d.ellipse((t2 - 30, cy - 30, t2 + 30, cy + 30), fill=(142, 142, 147) if _vd else (34, 197, 94))
@@ -793,9 +793,9 @@ def draw_banker(legs, total, date_label, root, out, fonts=FONTS, brand='MATCH VI
         tx = X + 112 + cs * 2 + 40
         tw = X + Wd - 200 - tx
         t = str(g['text']).upper()
-        d.text((tx, cy - 50), t, font=fit(t, BLK, 40, tw), fill=(255, 255, 255))
+        d.text((tx, cy + 1), t, font=fit(t, BLK, 40, tw), fill=(255, 255, 255))   # S14.480
         vs = f'{g["home"]} {g["gh"]}-{g["ga"]} {g["away"]}'
-        d.text((tx, cy + 10), vs, font=fit(vs, MED, 27, tw), fill=(169, 169, 169))
+        d.text((tx, cy - 43), vs, font=fit(vs, MED, 27, tw), fill=(169, 169, 169))
         if g.get('odds'):
             o = f'{float(g["odds"]):.2f}'
             fo = F(BLK, 40)
@@ -868,9 +868,9 @@ def draw_banker_ticket(legs, total, date_label, root, out, fonts=FONTS, brand='M
         t = str(g['text']).upper()
         tx = 262
         right = LW - 190
-        d.text((tx * K, (y + 22) * K), t, font=fit(t, BLK, 30, right - tx), fill=WHITE)
+        d.text((tx * K, (y + 59) * K), t, font=fit(t, BLK, 30, right - tx), fill=WHITE)   # S14.480
         vs = f'{g["home"]} {g["gh"]}-{g["ga"]} {g["away"]}'
-        d.text(((tx + 2) * K, (y + 68) * K), vs, font=fit(vs, MED, 21, right - tx), fill=GREY)
+        d.text(((tx + 1) * K, (y + 24) * K), vs, font=fit(vs, MED, 21, right - tx), fill=GREY)
         if g.get('odds'):
             o = f'{float(g["odds"]):.2f}'
             fo = F(BLK, 30)
