@@ -453,6 +453,12 @@ def main():
                 dirty = True
         except Exception as ex:
             print(f'{name}: win tickets problem ({ex}).')
+        try:                                           # S14.443: the VIP slip results (laptop off): the room, a WON one on the channel
+            import cloud_slips
+            if cloud_slips.run(day, now, ROOT, tg, unlock, lost, lambda chat: gap_wait(day, chat, now)):
+                dirty = True
+        except Exception as ex:
+            print(f'{name}: slip results problem ({type(ex).__name__}).')
         if dirty:
             with open(path, 'w', encoding='utf-8') as f:
                 json.dump(day, f, ensure_ascii=False, indent=1, sort_keys=True)
@@ -475,7 +481,7 @@ def _git(*args):
 def _code():
     """S14.434 (28 Dec 05:00: the VIP SLIPS went out as words only): what the poster's own files look like on the disk."""
     out = {}
-    for n in ('cloud_post.py', 'cloud_wins.py', 'cloud_alive.py', 'won_new.py', 'one_card.py', 'cloud_live.py', 'mv_settle.py'):
+    for n in ('cloud_post.py', 'cloud_wins.py', 'cloud_alive.py', 'won_new.py', 'one_card.py', 'cloud_live.py', 'cloud_slips.py', 'mv_settle.py'):
         try:
             with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), n), 'rb') as f:
                 out[n] = f.read()
