@@ -1,6 +1,6 @@
 {
  "app": "Match Vision",
- "updated": "2026-12-30T19:38:36",
+ "updated": "2026-12-30T19:40:51",
  "builder": {
   "busy": false,
   "step": "Finished: 2026-12-30 Wednesday",
@@ -102,14 +102,14 @@
      "ac": "media/crests/arsenal.png",
      "live": {
       "st": "LIVE",
-      "min": 7,
+      "min": 10,
       "gh": 0,
       "ga": 0,
       "hh": 0,
       "ha": 0,
       "espn": "1557541",
       "src": "API-Football",
-      "at": "2026-12-30T19:37:03"
+      "at": "2026-12-30T19:40:08"
      },
      "picks": [
       {
@@ -177,14 +177,14 @@
      "ac": "media/crests/sunderland.png",
      "live": {
       "st": "LIVE",
-      "min": 8,
+      "min": 10,
       "gh": 1,
       "ga": 0,
       "hh": 1,
       "ha": 0,
       "espn": "1557544",
       "src": "API-Football",
-      "at": "2026-12-30T19:37:03"
+      "at": "2026-12-30T19:40:08"
      },
      "picks": [
       {
@@ -252,14 +252,14 @@
      "ac": "media/crests/nottingham-forest.png",
      "live": {
       "st": "LIVE",
-      "min": 7,
+      "min": 10,
       "gh": 0,
       "ga": 0,
       "hh": 0,
       "ha": 0,
       "espn": "1557545",
       "src": "API-Football",
-      "at": "2026-12-30T19:37:03"
+      "at": "2026-12-30T19:40:08"
      },
      "picks": [
       {
@@ -392,14 +392,14 @@
      "ac": "media/crests/bournemouth.png",
      "live": {
       "st": "LIVE",
-      "min": 8,
+      "min": 10,
       "gh": 0,
       "ga": 0,
       "hh": 0,
       "ha": 0,
       "espn": "1557539",
       "src": "API-Football",
-      "at": "2026-12-30T19:37:03"
+      "at": "2026-12-30T19:40:08"
      },
      "picks": [
       {
@@ -466,14 +466,14 @@
      "ac": "media/crests/brentford.png",
      "live": {
       "st": "LIVE",
-      "min": 8,
+      "min": 10,
       "gh": 0,
       "ga": 1,
       "hh": 0,
       "ha": 1,
       "espn": "1557538",
       "src": "API-Football",
-      "at": "2026-12-30T19:37:03"
+      "at": "2026-12-30T19:40:08"
      },
      "picks": [
       {
@@ -1140,14 +1140,14 @@
      "ac": "media/crests/far-rabat.png",
      "live": {
       "st": "LIVE",
-      "min": 75,
+      "min": 77,
       "gh": 1,
       "ga": 0,
       "hh": 1,
       "ha": 0,
       "espn": "1657491",
       "src": "API-Football",
-      "at": "2026-12-30T19:37:03"
+      "at": "2026-12-30T19:40:08"
      },
      "picks": [
       {
@@ -1343,15 +1343,19 @@
      "hc": "media/crests/hapoel-haifa.png",
      "ac": "media/crests/maccabi-netanya.png",
      "live": {
-      "st": "LIVE",
-      "min": 90,
+      "st": "FT",
+      "min": null,
       "gh": 0,
       "ga": 1,
       "hh": 0,
       "ha": 0,
       "espn": "1555585",
       "src": "API-Football",
-      "at": "2026-12-30T19:32:37"
+      "at": "2026-12-30T19:39:05",
+      "corners": 8,
+      "cards": 3,
+      "dtries": 1,
+      "done_details": true
      },
      "picks": [
       {
@@ -1363,7 +1367,7 @@
         "o": "o",
         "v": 1.5
        },
-       "live": null,
+       "live": false,
        "mine": false,
        "why": "Seven of eight Hapoel Haifa home matches and six of seven Maccabi Netanya trips reached two total goals."
       },
@@ -1376,7 +1380,7 @@
         "k": 1,
         "d": "v1w9l1v1w8l2v1w7l3v1w6l4v1w5l5v1w4l6v1w3l7v1w2l8v1w1l9v1"
        },
-       "live": null,
+       "live": true,
        "mine": false,
        "why": "Maccabi Netanya won three of four against mid-table sides; Hapoel Haifa miss injured starters Mendy and Rotman."
       },
@@ -1389,7 +1393,7 @@
         "k": 2,
         "d": "l1w5l2w4l3w3l4w2l5w1l6w144l1w5l2w4l3w3l4w2l5w1l7w5l2w4l3w3l4w2l5w1l6w108l1w5l2w4l3w3l4w2l5w1l7w5l2w4l3w3l4w2l5w1l7w5l2w4l3w3l4w2l5w1l6w72l1w5l2w4l3w3l4w2l5w1l7w5l2w4l3w3l4w2l5w1l7w5l2w4l3w3l4w2l5w1l7w5l2w4l3w3l4w2l5w1l6w36l1w5l2w4l3w3l4w2l5w1l7w5l2w4l3w3l4w2l5w1l7w5l2w4l3w3l4w2l5w1l7w5l2w4l3w3l4w2l5w1l7w5l2w4l3w3l4w2l5w1l6"
        },
-       "live": null,
+       "live": true,
        "mine": false,
        "why": "Maccabi Netanya won a half in four of seven away games, scoring twelve second-half goals on the road."
       }
@@ -1420,14 +1424,14 @@
      "ac": "media/crests/hapoel-tel-aviv.png",
      "live": {
       "st": "LIVE",
-      "min": 74,
+      "min": 76,
       "gh": 0,
       "ga": 0,
       "hh": 0,
       "ha": 0,
       "espn": "1555587",
       "src": "API-Football",
-      "at": "2026-12-30T19:37:03"
+      "at": "2026-12-30T19:40:08"
      },
      "picks": [
       {
@@ -1494,15 +1498,15 @@
      "hc": "media/crests/maccabi-tel-aviv.png",
      "ac": "media/crests/hapoel-beer-sheva.png",
      "live": {
-      "st": "HT",
-      "min": 45,
+      "st": "LIVE",
+      "min": 48,
       "gh": 2,
       "ga": 1,
       "hh": 2,
       "ha": 1,
       "espn": "1555590",
       "src": "API-Football",
-      "at": "2026-12-30T19:23:47"
+      "at": "2026-12-30T19:40:08"
      },
      "picks": [
       {
@@ -1570,14 +1574,14 @@
      "ac": "media/crests/cs-constantine.png",
      "live": {
       "st": "LIVE",
-      "min": 40,
+      "min": 43,
       "gh": 0,
       "ga": 0,
       "hh": 0,
       "ha": 0,
       "espn": "1611461",
       "src": "API-Football",
-      "at": "2026-12-30T19:37:03"
+      "at": "2026-12-30T19:40:08"
      },
      "picks": [
       {
@@ -1645,14 +1649,14 @@
      "ac": "media/crests/sporting-cp-b.png",
      "live": {
       "st": "LIVE",
-      "min": 77,
+      "min": 79,
       "gh": 0,
       "ga": 2,
       "hh": 0,
       "ha": 1,
       "espn": "1576576",
       "src": "API-Football",
-      "at": "2026-12-30T19:37:03"
+      "at": "2026-12-30T19:40:08"
      },
      "picks": [
       {
@@ -1719,14 +1723,14 @@
      "ac": "media/crests/tondela.png",
      "live": {
       "st": "LIVE",
-      "min": 79,
+      "min": 82,
       "gh": 2,
       "ga": 2,
       "hh": 2,
       "ha": 2,
       "espn": "1576578",
       "src": "API-Football",
-      "at": "2026-12-30T19:37:03"
+      "at": "2026-12-30T19:40:08"
      },
      "picks": [
       {
@@ -26469,5 +26473,5 @@
    "n": "Top10 On"
   }
  ],
- "priv_h": "8c9fcec84ee3"
+ "priv_h": "e7c5c5cf3494"
 }
