@@ -19,7 +19,7 @@ window.setInterval=function(fn,ms,...a){if(typeof fn!=='function'||!(ms>=500))re
 <link rel="manifest" href="manifest-members.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<title>Match Vision VIP 5.09</title>
+<title>Match Vision VIP 5.10</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -1230,7 +1230,7 @@ html body .mg5 .cpill.cf-g,html body .cpill.cf-g{color:#22C55E!important;border-
 html body .mg5 .cpill.cf-l,html body .cpill.cf-l{color:#DFFB51!important;border-color:rgba(223,251,81,.55)!important;background:rgba(223,251,81,.12)!important}
 html body .mg5 .cpill.cf-y,html body .cpill.cf-y{color:#FACC15!important;border-color:rgba(250,204,21,.5)!important;background:rgba(250,204,21,.12)!important}
 html body .mg5 .cpill.cf-r,html body .cpill.cf-r{color:#F97316!important;border-color:rgba(249,115,22,.55)!important;background:rgba(249,115,22,.12)!important}</style>
-<script>window.MV_VER="5.09";try{document.documentElement.classList.toggle("crd",localStorage.getItem("mvCardLook")!=="Original");}catch(e){document.documentElement.classList.add("crd");}</script>
+<script>window.MV_VER="5.10";try{document.documentElement.classList.toggle("crd",localStorage.getItem("mvCardLook")!=="Original");}catch(e){document.documentElement.classList.add("crd");}</script>
 <script> 
 (function(){var R={};try{R=JSON.parse(localStorage.getItem('mvPicR')||'{}')||{};}catch(e){}var key=function(s){return String(s||'').split('?')[0].slice(-160);};
 function put(im){try{var r=R[key(im.getAttribute('src'))];if(r&&!im.style.aspectRatio)im.style.aspectRatio=r;}catch(e){}}var sv=0;
@@ -1441,7 +1441,7 @@ try{if(!localStorage.getItem('mv_mem_moved')){for(const k of Object.keys(localSt
 
 
 
-const VERSION='5.09';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '5.09' (the laptop reads this line for its "APP UPDATED" message)
+const VERSION='5.10';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '5.10' (the laptop reads this line for its "APP UPDATED" message)
 try{document.getElementById('tver').textContent='v'+VERSION;}catch(e){}
 
 function tpOn(){try{const x=((typeof feed!=='undefined'&&feed&&feed.settings)||[]).find(s=>s.k==='TOPPICKS_ALL_ON');return !x||x.v!==false;}catch(e){return true;}}
@@ -2768,14 +2768,51 @@ let FAQJ=null,FAQL=null;
 const faqLoad=()=>FAQL||(FAQL=fetchT('site/faq.json',{cache:'no-cache'},15000).then(r=>r.json()).then(j=>{const e=(j&&j.entries)||[];if(e.length>=20&&j.rules&&e.every(k=>k.id&&k.k&&k.a&&k.a.en)){FAQJ=j;return j;}FAQL=null;return null;}).catch(()=>{FAQL=null;return null;}));
 const faqNear=(a,b)=>{if(a===b)return true;if(a.length<5||Math.abs(a.length-b.length)>1)return false;let i=0,j=0,bad=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue;}if(++bad>1)return false;if(a.length>b.length)i++;else if(a.length<b.length)j++;else{i++;j++;}}return bad+(a.length-i)+(b.length-j)<=1;};
 const faqNorm=t=>{const R=FAQJ.rules;t=String(t||'').toLowerCase().replace(/\u2019/g,"'").replace(/[^\p{L}\p{N}_\s%'.-]/gu,' ');return ' '+t.split(/\s+/).filter(Boolean).map(w=>R.slang[w]||w).join(' ')+' ';};
+function seqRatio(a, b) {                         
+  if (!a.length && !b.length) return 1;
+  let m = 0; const q = [[0, a.length, 0, b.length]];
+  while (q.length) {
+    const r = q.pop(), alo = r[0], ahi = r[1], blo = r[2], bhi = r[3];
+    let bi = alo, bj = blo, bk = 0, j2 = {};
+    for (let i = alo; i < ahi; i++) {
+      const n2 = {};
+      for (let j = blo; j < bhi; j++) { if (a[i] !== b[j]) continue; const k = (j2[j - 1] || 0) + 1; n2[j] = k; if (k > bk) { bi = i - k + 1; bj = j - k + 1; bk = k; } }
+      j2 = n2;
+    }
+    if (bk) { m += bk; if (alo < bi && blo < bj) q.push([alo, bi, blo, bj]); if (bi + bk < ahi && bj + bk < bhi) q.push([bi + bk, ahi, bj + bk, bhi]); }
+  }
+  return 2 * m / (a.length + b.length);
+}
+function nearBot(w, k) {                          
+  return k.length >= 5 && Math.abs(w.length - k.length) <= 2 && seqRatio(w, k) >= 0.84;
+}
+function faqFits(text, ws, k, R, near) {   // S14.542: a ready answer only when it covers what the person wrote, the same as in the bot
+  if (!R.fit || !R.plain || k.team) return true;
+  if (new RegExp(R.buy).test(k.id)) return !new RegExp(R.other, 'i').test(text);
+  if (k.id.indexOf('refund') === 0 && /\b(my|me)\b/i.test(text)) return false;
+  const kw = {}; k.k.forEach(function (x) { x.split(' ').forEach(function (w) { kw[w] = 1; }); });
+  const all = Object.keys(kw), ag = R.against || [], ok = [], no = [];
+  ws.forEach(function (x) { const w = x.replace(/^[.,!'-]+|[.,!'-]+$/g, ''); if (w.length < 2) return;
+    const kn = kw[w] || all.some(function (y) { return near(w, y); }), pl = R.plain.indexOf(w) >= 0;
+    if (kn) { if (!pl) ok.push(w); } else if (!pl || ag.indexOf(w) >= 0) no.push(w); });
+  if ((R.small || []).indexOf(k.id) >= 0) return !no.length;
+  if (no.some(function (w) { return ag.indexOf(w) >= 0; })) return false;
+  return !no.length || ok.length >= 2 * no.length || (ok.length >= no.length && no.length === 1);
+}
 function faqPick(text){const R=FAQJ.rules,KB=FAQJ.entries,t=faqNorm(text),ws=t.trim().split(' ');
   if((R.philip||[]).some(rx=>{try{return new RegExp(rx).test(t);}catch(e){return false;}}))return null;
-  const one=w=>{const n=R.df[w]||0;return n<=3?2:n<=8?1.5:1;},nr=(x,y)=>x===y||faqNear(x,y);let sc=[];
+  const one=w=>{const n=R.df[w]||0;return n<=3?2:n<=8?1.5:1;},nr=(x,y)=>x===y||nearBot(x,y);let sc=[];
   KB.forEach(k=>{const got=[];k.k.forEach(kn=>{const p=kn.split(' ');if(p.length>1){if(t.indexOf(' '+kn+' ')>=0)got.push(3+0.1*p.length);else if(p.length<=4&&p.every(y=>ws.some(x=>nr(x,y))))got.push(2);}else if(t.indexOf(' '+kn+' ')>=0)got.push(one(kn));else if(ws.some(x=>faqNear(x,kn)))got.push(Math.min(1,one(kn)));});
     if(got.length){got.sort((a,b)=>b-a);sc.push([got[0]+0.25*((got[1]||0)+(got[2]||0)),k]);}});
   sc.sort((a,b)=>b[0]-a[0]);if(!sc.length)return null;
-  const cv=sc.length>1&&R.covers[[sc[0][1].id,sc[1][1].id].sort().join('|')];if(cv)sc=[[Math.max(sc[0][0],sc[1][0]),cv===sc[0][1].id?sc[0][1]:sc[1][1]]].concat(sc.slice(2));
-  if(sc.filter(x=>x[0]>=2).length>=3&&sc[0][0]<2*sc[2][0])return null;const b=sc[0][0],n=sc.length>1?sc[1][0]:0;if(b<2||(n&&!(b-n>=1.5||b>=1.6*n)))return null;return sc[0][1];}
+  for(let cv;sc.length>1&&(cv=R.covers[[sc[0][1].id,sc[1][1].id].sort().join('|')]);)sc=[[Math.max(sc[0][0],sc[1][0]),cv===sc[0][1].id?sc[0][1]:sc[1][1]]].concat(sc.slice(2));
+  if(sc.filter(x=>x[0]>=2).length>=3&&sc[0][0]<2*sc[2][0])return null;let b=sc[0][0];const k=sc[0][1],n=sc.length>1?sc[1][0]:0,sure=R.sure!==false&&!!R.qw,QW=R.qw||[],FILL=R.fill||[],SMALL=R.small||[];
+  const short=ws.length<=3||(ws.length<=7&&(String(text).replace(/https?:\/\/\S+/g,'').indexOf('?')>=0||QW.indexOf(ws[0])>=0));
+  if(sure&&ws.length>20)return null;if(sure&&sc.length===1&&b>=1.5&&b<2&&(ws.length<=2||short))b=2;
+  if(sure&&ws.length<=2&&b<3){const kw={};k.k.forEach(x=>x.split(' ').forEach(w=>{kw[w]=1;}));
+    if(!ws.every(x=>{const w=x.replace(/^[.'-]+|[.'-]+$/g,'');return !w||FILL.indexOf(w)>=0||kw[w]||Object.keys(kw).some(y=>nearBot(w,y));}))return null;}
+  if(b<2||(n&&!(b-n>=1.5||b>=1.6*n)))return null;if(sure&&b<3&&!short)return null;if(sure&&SMALL.indexOf(k.id)>=0&&b<3&&ws.length>3)return null;
+  return faqFits(String(text),ws,k,R,nearBot)?k:null;}
 const FAQH={"en":["how","what","when","can","the","price","pay","refund","picks","much","do","is","are","my","your","hello","hi","hey","who","which","where","did","lost","won","record","it"],"fr":["combien","comment","je","vous","quand","prix","paiement","pronostic","pronostics","bonjour","merci","cest","payer","carte","sans","hier","gagnants","remboursement","historique"],"es":["cuanto","cuesta","como","puedo","cuando","precio","pago","pagar","gracias","hola","llegan","los","tarjeta","sin","reembolso","historial"],"pt":["quanto","custa","como","posso","quando","preco","pago","pagar","pagamento","obrigado","ola","chegam","os","cartao","sem","reembolso","historico","palpites"],"sw":["bei","naweza","lini","asante","habari","malipo","kiasi","gani","nalipaje","lipa","kulipa","ngapi","rekodi"],"ha":["nawa","yaya","yaushe","nagode","sannu","kudin","biya","yadda","ake","tarihi"],"yo":["elo","bawo","igba","ese","pele","owo","san","mo","ni"],"ig":["ego","ole","kedu","mgbe","daalu","ndewo","ugwo","kwuo"],"pcm":["abeg","wetin","dey","wahala","sabi","na","make","fit","una","wey","e be","i go pay","i no"],"de":["wie","viel","kostet","wann","danke","hallo","bezahlen","bezahle","kann","ich","kommen","tipps"]};
 const faqN2=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim();
 const faqLang=(text,now)=>{if(/[\u0600-\u06FF]/.test(text))return 'ar';if(/[\u0900-\u097F]/.test(text))return 'hi';let best=null,score=0;const t=' '+faqN2(text)+' ';Object.keys(FAQH).forEach(k=>{const n=FAQH[k].filter(w=>t.indexOf(' '+w+' ')>=0).length*(k==='en'?0.5:1);if(n>score||(n&&n===score&&k===now)){score=n;best=k;}});return score>=1?best:null;};    
