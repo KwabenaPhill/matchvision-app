@@ -33,7 +33,7 @@
 
 
 
-const VERSION = '5.03';
+const VERSION = '5.05';
 const CACHE = 'mv-app-' + VERSION;          
 const PICS = 'mv-pics';                      
 const FONTS = 'mv-fonts';                    
@@ -94,8 +94,9 @@ self.addEventListener('fetch', event => {
   if (isPic(url)) {
     const forever = url.pathname.includes('/crests/');
     event.respondWith(caches.open(PICS).then(cache => cache.match(req, {ignoreSearch: forever}).then(hit => {
+      if (hit && forever) return hit;           // 219: a team logo never changes: from the phone, no data used
       const net = fetch(req).then(r => savePic(cache, req, r));
-      if (hit) { if (!forever) event.waitUntil(net.catch(() => {})); return hit; }
+      if (hit) { event.waitUntil(net.catch(() => {})); return hit; }
       return net;
     })));
     return;
