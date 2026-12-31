@@ -47,7 +47,9 @@ def leg_result(leg, games, espn, sec):
             ft = x.get('goals') or {}
         g = {'gh': _int(ft.get('home')), 'ga': _int(ft.get('away')), 'hh': _int(ht.get('home')), 'ha': _int(ht.get('away'))}
     else:
-        g = W.find(espn(leg['ko'][:10]), leg)
+        g = W.find(espn(W.day_key(leg['ko'])), leg)
+        if g and g.get('off'):                         # S14.489 (127)
+            return 'void' if sec.get('void_won', True) else None
         if not g or not g['done']:
             return None
     if g['gh'] is None or g['ga'] is None:
@@ -56,8 +58,7 @@ def leg_result(leg, games, espn, sec):
     if r is None:
         return None
     if r and sec.get('moneyback', True):
-        import mv_settle
-        if mv_settle.settle(leg.get('text') or '', g['gh'], g['ga'], leg['home'], leg['away'], g.get('hh'), g.get('ha')) == 'void':
+        if W.money_back(leg, leg, g):
             return 'void'
     return 'won' if r else 'lost'
 
@@ -151,7 +152,8 @@ def run(day, now, root, tg, unlock, lost=lambda ex: False, wait_channel=lambda c
         try:
             sec = unlock(it['enc'])
             last = max(datetime.datetime.fromisoformat(leg['ko']) for leg in sec['legs'])
-            if not last + datetime.timedelta(minutes=95) <= now <= last + datetime.timedelta(hours=12):
+            end = max(last, datetime.datetime.fromisoformat(sec['last_all'])) if sec.get('last_all') else last
+            if not last + datetime.timedelta(minutes=95) <= now <= end + datetime.timedelta(hours=12):
                 continue
             games = [x for d in list(cloud_live.G['games'].values()) for x in d]
             res = [leg_result(leg, games, espn, sec) for leg in sec['legs']] if not it.get('posted') else ['won'] * len(sec['legs'])
@@ -159,6 +161,12 @@ def run(day, now, root, tg, unlock, lost=lambda ex: False, wait_channel=lambda c
                 continue
             won = len(res) - res.count('lost')
             if not it.get('posted'):
+                if sec.get('last_all'):                # S14.507: a win at once; the rest after the last VIP game of the day, some minutes apart
+                    if won < len(res) and now < end + datetime.timedelta(minutes=150):
+                        continue
+                    if any(x.get('posted') == 'cloud' and x.get('posted_at') and now < datetime.datetime.fromisoformat(x['posted_at']) + datetime.timedelta(minutes=int(sec.get('gap') or 0))
+                           for x in day.get('slip_results') or []):
+                        continue
                 if not it.get('seen'):                 # the laptop goes first: it has 'wait' minutes to take it
                     it['seen'] = now.isoformat(timespec='minutes')
                     changed = True
