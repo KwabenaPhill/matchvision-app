@@ -1,4 +1,6 @@
 name: Laptop bot watchdog (tells Philip when the bot is down)
+# 3.95 (Philip 20 Nov 2026): the laptop bot writes cloud/alive.json every few minutes. This job runs on GitHub,
+# so it still works when the laptop is off, and sends ONE message when the bot stops and ONE when it is back.
 on:
   schedule:
     - cron: '*/10 * * * *'
@@ -13,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4, fixed version (S14.8)
       - name: Is the laptop bot alive
         env:
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
