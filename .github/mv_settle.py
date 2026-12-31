@@ -9,6 +9,7 @@ Rules (Asian handicap, like SportyBet's "Handicap" with a whole number = money b
   Benfica -1: wins by 2 or more = won, wins by exactly 1 = void, draw or loss = lost.  -1.5: wins by 2 = won.
   Draw no bet: draw = void.   Combos ("Roma to win & over 1.5", "win and BTTS"): every part must win.
 """
+import functools
 import re
 import unicodedata
 
@@ -75,6 +76,7 @@ def _clean(text, home, away):
     q = re.sub(r'\b(home|away) team\b', r'\1', q)
     q = re.sub(r'\bto win\b|\bwins?\b|\bvictory\b', ' win ', q)
     q = re.sub(r'\bdraw no bet\b|\bdnb\b', ' dnb ', q)
+    q = re.sub(r'\b(home|away) & (?:(?!(?:' + '|'.join(MARKET) + r'|btts_no)\b)[a-z]+ ?)+', r'\1 ', q)   # S14.489 (126): "Brighton & Hove Albion"
     q = re.sub(r'[|:;,]', ' ', q)
     return re.sub(r'\s+', ' ', q).strip()
 
@@ -240,6 +242,36 @@ def _one(q, gh, ga, hh, ha):
     return None
 
 
+_H = r'(?:(?:1st|2nd|first|second) half|half ?time|ht|1h|2h)'
+_N = r'\d+(?:\.\d+)?'
+_BASE = (r'(?:s win|s|draw|x|1|2|[12] win|1x|x2|12|s or draw|draw or s|s or s|s x|x s|no draw|either s win|s dnb|dnb s|s ?[+-] ?N|[+-] ?N s|s N|'
+         r'(?:s )?(?:over|under) N|btts|btts_no|s (?:to )?score|s (?:not to|no) score|s clean sheet|odd|even|exact(?:ly)? N|\d+ ?- ?\d+)').replace('N', _N)
+_KNOWN = re.compile(r'(?:' + _BASE + '|' + _BASE + ' ' + _H + '|' + _H + ' ' + _BASE + r'|s win to nil|s win (?:either|any) half|s win both halves|'
+                    r's (?:to )?score in both halves|(?:over 0\.5 |score )?in both halves|range \d+ \d+|correct score \d+ ?[-:] ?\d+|'
+                    r'hsh (?:' + _H + r'|1st|2nd|first|second|equal|draw|tie|same|x)|htft ?(?:s|draw|x|1|2) ?/ ?(?:s|draw|x|1|2)|s to qualify)')
+
+
+@functools.lru_cache(4096)
+def known(text, home, away):
+    """S14.489 (131): True = these words are a kind of pick the rules fully know; False = he is asked, never a guess from a part of
+    the words. Any name that is left beside the team (or instead of it) is taken as a team."""
+    q = re.sub(r'\bdouble chance\b', ' ', _clean(text, home, away))
+    if re.search(r'\btotal\b.*\d ?- ?\d', _plain(text)) or ('both halves' in q and re.search(r'\bwin\b.*(?:&|\band\b|\+ |\bwith\b)', q)):
+        return False                                   # "Total goals 2-4"; "to win both halves & ..."
+    if re.search(r'corner|card|booking', q):
+        return True                                    # numbers of the match statistics: judged elsewhere
+    q = re.sub(r'\b[a-z]{1,3}-(home|away)\b', r'\1', q)   # "Al-Nassr"
+    out = []
+    for w in q.split():
+        team = w in ('home', 'away') or (re.fullmatch(r"[a-z][a-z.'-]*", w) and w not in MARKET and w not in ('btts_no', 'range', 'hsh', 'htft', 'x', '&', 'h'))
+        if not team:
+            out.append(re.sub(r'\b(?:home|away)\b', 's', w))
+        elif not out or out[-1] != 's':
+            out.append('s')
+    parts = [p.strip() for p in re.split(r'\s(?:&|and|\+|with)\s', ' ' + ' '.join(out) + ' ') if p.strip()]
+    return bool(parts) and all(_KNOWN.fullmatch(p) for p in parts)
+
+
 def settle(text, gh, ga, home, away, hh=None, ha=None):
     """'won' / 'lost' / 'void' / None for a FINISHED match (gh, ga = full time goals; hh, ha = half time)."""
     try:
@@ -252,7 +284,7 @@ def settle(text, gh, ga, home, away, hh=None, ha=None):
     except (TypeError, ValueError):
         hh = ha = None
     q = _clean(text, home, away)
-    if not q:
+    if not q or not known(text, home, away):           # S14.489 (131): words it does not fully know are never guessed
         return None
     mq = re.match(r'^(home|away) to qualify$', q)    # 4.99.2 (Philip 15 Dec 23:48, Predictor 14.8 "<team> to qualify
     if mq:                                            # (knockouts only)"): a win in the 90 minutes = through; level
