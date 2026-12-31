@@ -72,6 +72,29 @@ def write_state(st, sha):
     gh('PUT', '/repos/%s/contents/%s' % (REPO, STATE), body)
 
 
+LABELS = {'morning': 'Good Morning', 'games': "Today's Games", 'video': 'Video post', 'premium': 'VIP Picks', 'vip_slips': 'SAFE 3 and SOLID 5',
+          'safe3': 'SAFE 3', 'solid5': 'SOLID 5', 'picks': 'Picks', 'banker': 'Banker', 'top10': 'Top 10', 'vip_morning': 'VIP morning post',
+          'vip_app': 'VIP App post', 'vip_app_again': 'VIP App post'}
+
+
+def still(d):
+    """144: the true list of this day: what the cloud still posts, what waits for the laptop."""
+    if d.get('paused'):
+        return '⏸ Posting is paused, so the cloud posts nothing'
+    if not isinstance(d.get('posts'), list):
+        return '⏳ Today is safe: the cloud posts it on time'
+    go = []
+    for x in d.get('posts') or []:
+        n = LABELS.get(x.get('id')) or str(x.get('id') or '').replace('_', ' ').title()
+        if not x.get('posted') and n and n not in go:
+            go.append(n)
+    if d.get('results_on') and d.get('wins') and not d.get('results_posted'):
+        go.append('Results')
+    wait = [str(x) for x in d.get('laptop_only') or []]
+    return '\n'.join((['⏳ The cloud still posts: ' + ', '.join(go)] if go else ['✅ Every cloud post of today is out']) +
+                     (['❌ Waits for the laptop: ' + ', '.join(wait)] if wait else []))
+
+
 def main():
     path = os.path.join(ROOT, 'cloud', 'alive.json')
     try:
@@ -88,11 +111,16 @@ def main():
     print('heartbeat %.1f min old, already told: %s' % (age, down))
     today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()   # Ghana time = UTC
     built = os.path.isfile(os.path.join(ROOT, 'cloud', today + '.json'))
+    try:                                              # 144: what the cloud really posts today and what waits for the laptop
+        with open(os.path.join(ROOT, 'cloud', today + '.json'), encoding='utf-8') as f:
+            dj = json.load(f)
+    except Exception:
+        dj = {}
     if age >= DOWN and (not down or (not built and time.time() - float(st['down']) >= 2 * 3600)):
         ok = tg('❌ <b>MATCH VISION BOT IS DOWN</b>\n'
                 '✅ Last sign of life: %s (%d minutes ago)\n%s\n'
                 '❌ Needs you: switch the laptop on, the bot starts by itself'
-                % (at or '?', int(age), '⏳ Today is safe: the cloud posts it on time' if built else
+                % (at or '?', int(age), still(dj) if built else
                    '❌ <b>TODAY IS NOT BUILT</b>: no video and no posts until the laptop is on'))
         if not ok:                                    # not told = tried again in 10 minutes
             return
