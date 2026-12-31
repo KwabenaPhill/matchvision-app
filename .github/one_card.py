@@ -108,7 +108,7 @@ def _row(p, r, i, y, h, own, winc, pick_col, crest, n):
     p.crest(crest(full[1]), away, tx, cy + (s + g) / 2, s)
     tx += s + (13 if one else 15)
     oz = 35 if one else 29 * max(.9, k)
-    p.text(516, y, h, odds, BLK, oz, ASH if res in ('lost', 'void') else winc if res else pick_col, -.6, right=True)
+    p.text(516, y, h, odds, BLK, oz, ASH if res == 'lost' else winc if res else pick_col, -.6, right=True)
     mw = 516 - p.tw(odds, BLK, oz, -.6) - 12 - tx
     vs = f'{home} vs {away}'
     ps = p.fit(pick, BLK, (PICK1 if res else POST1) if one else PICK * max(.84, k), -.5, mw)      # the post before the game: bigger (his word)
@@ -127,6 +127,20 @@ def _rows(p, rows, y0, own, winc, pick_col, crest):
         if i:
             p.d.rectangle((24 * p.K, int((y + i * h) * p.K), 516 * p.K, int((y + i * h) * p.K) + p.K), fill=(39, 39, 42))
         _row(p, r, i + 1, y + i * h, h, own, winc, pick_col, crest, n)
+
+
+SLANT = True                                          # S14.503: the VIP bar with the slanted end (the laptop's Setting VIP CARD BAR sets it)
+
+
+def slant(im, box, r, x, s, left, right):
+    """S14.503 (Philip 31 Dec, his number 2): the bar of a VIP card, dark on the left, the slanted full colour behind the number.
+    Everything in pixels: box, corner r, x = the middle of the slanted edge, s = half its lean."""
+    x0, y0, x1, y1 = (int(round(v)) for v in box)
+    w, h, k = x1 - x0, y1 - y0, 3
+    col, m = Image.new('RGB', (w * k, h * k), left), Image.new('L', (w * k, h * k), 0)
+    ImageDraw.Draw(col).polygon([((x - x0 + s) * k, -1), (w * k + 1, -1), (w * k + 1, h * k + 1), ((x - x0 - s) * k, h * k + 1)], fill=right)
+    ImageDraw.Draw(m).rounded_rectangle((0, 0, w * k - 1, h * k - 1), radius=r * k, fill=255)
+    im.paste(col.resize((w, h), Image.LANCZOS), (x0, y0), m.resize((w, h), Image.LANCZOS))
 
 
 def _mv(p):
@@ -179,8 +193,8 @@ def before(title, date, rows, crest, fonts, box=None, lost=False):
     return p.out()
 
 
-def vip_won(title, date, rows, crest, fonts, pill='WON', box=None):
-    """A VIP win, all or a part of the games ('3/5 WON')."""
+def vip_won(title, date, rows, crest, fonts, pill='WON', box=None, minus=False):
+    """A VIP win, all or a part of the games ('3/5 WON'). minus = the bar in grey (S14.505: only the days on the website)."""
     p, bar = N.Pen(SIZE, SIZE, fonts), 90
     K = p.K
     p.d.rectangle((0, 0, SIZE * K, bar * K - 1), fill=TOPB)
@@ -193,9 +207,16 @@ def vip_won(title, date, rows, crest, fonts, pill='WON', box=None):
     p.text(24, bar + 9, 34, date, BLK, 19, ASH)
     _rows(p, rows, bar + (46 if len(rows) > 3 else 44), GREEN, GREEN, GREEN, crest)
     lab, val = box or ('TOTAL ODDS', total_of(rows))
-    p.box(24, 440, 516, 496, 13, (20, 83, 45), G1, 1.6)
+    room = 498 - p.tw(val, BLK, 34, -.6)
+    if SLANT:
+        slant(p.im, (24 * K, 440 * K, 516 * K, 496 * K), 13 * K, (room - 27) * K, 13 * K, *(((32, 33, 37), (74, 74, 80)) if minus else ((15, 42, 26), G1)))
+        p.d = ImageDraw.Draw(p.im)
+        room -= 48
+    else:
+        p.box(24, 440, 516, 496, 13, (20, 83, 45), G1, 1.6)
+        room -= 60
     p.text(498, 440, 56, val, BLK, 34, WH, -.6, right=True)
-    p.text(42, 440, 56, lab, BLK, p.fit(lab, BLK, 23, -.3, 498 - p.tw(val, BLK, 34, -.6) - 60), WH, -.3)
+    p.text(42, 440, 56, lab, BLK, p.fit(lab, BLK, 23, -.3, room - (42 if SLANT else 0)), WH, -.3)
     _mv(p)
     return p.out()
 
