@@ -445,7 +445,7 @@ def main():
             tg_w = tg_r
             if cloud_wins.run(day, now, ROOT, tg_w, print):
                 dirty = True
-            if cloud_wins.banker(day, now, ROOT, tg_w, print):  # 3.9.3: the banker win at once
+            if cloud_wins.banker(day, now, ROOT, tg_w, print, lost, on_channel):  # 3.9.3: the banker win at once
                 dirty = True
             if cloud_wins.results(day, now, tg_w, print):     # 3.8.1: the end-of-day results too
                 dirty = True
@@ -466,7 +466,7 @@ def main():
     try:                                               # 3.10: Sunday weekly recap (laptop off)
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import cloud_wins
-        if cloud_wins.weekly(ROOT, now, tg, print):
+        if cloud_wins.weekly(ROOT, now, tg, print, lost, on_channel):
             changed.append('weekly')
     except Exception as ex:
         print(f'Weekly recap problem ({ex}).')
@@ -543,9 +543,11 @@ def wait_loop(minutes):
                 cloud_alive.main()                    # keeps its state in cloud/alive-state.json: ONE down message
             except Exception as ex:                   # and ONE back message, whichever job sees it first
                 print(f'Alive check problem: {type(ex).__name__}')
-        if _git('status', '--porcelain', 'cloud').stdout.strip():
+        new = _git('status', '--porcelain', 'cloud').stdout.strip()
+        if new:
             _git('add', 'cloud')
             _git('commit', '-q', '-m', 'cloud: posted')
+        if new or _git('rev-list', '@{u}..HEAD').stdout.strip():   # S14.489 (141): a save GitHub refused goes again every minute
             for _i in range(5):
                 if _git('push', '-q').returncode == 0:
                     break
