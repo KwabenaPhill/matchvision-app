@@ -107,8 +107,12 @@ def _channel(day, it, sec, pic, now, tg, lost):
             return
     it['fwd_ids'] = [new]
     day.setdefault('last_post', {})[str(chan)] = now.isoformat(timespec='seconds')
-    if not sec.get('join'):
-        return
+    if sec.get('join'):
+        it['join_due'] = new
+
+
+def _join(day, it, sec, now, tg):
+    chan, new = sec['chan'], it.pop('join_due')
     for old in day.get('slip_join') or sec.get('join_old') or []:
         try:
             tg('deleteMessage', {'chat_id': chan, 'message_id': old})
@@ -117,6 +121,7 @@ def _channel(day, it, sec, pic, now, tg, lost):
     try:
         it['join_ids'] = day['slip_join'] = [tg('sendMessage', {'chat_id': chan, 'text': sec['join'], 'parse_mode': 'HTML', 'reply_to_message_id': new,
                                                'allow_sending_without_reply': 'true', 'disable_web_page_preview': 'true'})['message_id']]
+        day.setdefault('last_post', {})[str(chan)] = now.isoformat(timespec='seconds')
     except Exception as ex:
         print(f'  join words under the slip not sent ({type(ex).__name__}).')
 
@@ -132,6 +137,16 @@ def run(day, now, root, tg, unlock, lost=lambda ex: False, wait_channel=lambda c
                 cache[d] = []
         return cache[d]
     for it in day.get('slip_results') or []:
+        if it.get('enc') and it.get('join_due'):
+            try:
+                sec = unlock(it['enc'])
+                if not wait_channel(sec['chan']):
+                    _join(day, it, sec, now, tg)
+                    it.pop('enc', None)
+                    changed = True
+            except Exception as ex:
+                print(f'{day.get("date")} {it.get("id")}: join words not sent ({type(ex).__name__}), tried again.')
+            continue
         if not it.get('enc') or (it.get('posted') and it.get('fwd') != 'due'):
             continue
         here, reply = _in_room(day, it)
@@ -178,7 +193,7 @@ def run(day, now, root, tg, unlock, lost=lambda ex: False, wait_channel=lambda c
             if it.get('fwd') == 'due' and not wait_channel(sec['chan']):
                 _channel(day, it, sec, lambda: pic or card(sec, res, root, fonts), now, tg, lost)
                 changed = True
-                if it['fwd'] != 'due':
+                if it['fwd'] != 'due' and not it.get('join_due'):
                     it.pop('enc', None)
         except Exception as ex:
             print(f'{day.get("date")} {it.get("id")}: slip result not posted ({type(ex).__name__}), tried again.')
