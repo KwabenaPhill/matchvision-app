@@ -1,6 +1,6 @@
 {
  "app": "Match Vision",
- "updated": "2026-12-31T14:41:47",
+ "updated": "2026-12-31T14:43:54",
  "builder": {
   "busy": false,
   "step": "Finished: 2026-12-31 Thursday",
@@ -37,14 +37,14 @@
      "ac": "media/crests/al-fayha.png",
      "live": {
       "st": "LIVE",
-      "min": 71,
+      "min": 73,
       "gh": 2,
       "ga": 0,
       "hh": 1,
       "ha": 0,
       "espn": "1603118",
       "src": "API-Football",
-      "at": "2026-12-31T14:40:10"
+      "at": "2026-12-31T14:42:21"
      },
      "picks": [
       {
@@ -475,14 +475,14 @@
      "ac": "media/crests/trefelin.png",
      "live": {
       "st": "LIVE",
-      "min": 7,
+      "min": 9,
       "gh": 0,
       "ga": 0,
       "hh": 0,
       "ha": 0,
       "espn": "1576053",
       "src": "API-Football",
-      "at": "2026-12-31T14:40:10"
+      "at": "2026-12-31T14:42:21"
      },
      "picks": [
       {
@@ -549,14 +549,14 @@
      "ac": "media/crests/national-bank-of-egypt.png",
      "live": {
       "st": "LIVE",
-      "min": 79,
+      "min": 81,
       "gh": 0,
       "ga": 0,
       "hh": 0,
       "ha": 0,
       "espn": "1649992",
       "src": "API-Football",
-      "at": "2026-12-31T14:40:10"
+      "at": "2026-12-31T14:42:21"
      },
      "picks": [
       {
@@ -625,14 +625,14 @@
      "ac": "media/crests/enppi.png",
      "live": {
       "st": "LIVE",
-      "min": 81,
+      "min": 83,
       "gh": 0,
       "ga": 1,
       "hh": 0,
       "ha": 0,
       "espn": "1649993",
       "src": "API-Football",
-      "at": "2026-12-31T14:40:10"
+      "at": "2026-12-31T14:42:21"
      },
      "picks": [
       {
@@ -699,15 +699,17 @@
      "hc": "media/crests/team.png",
      "ac": "media/crests/dayrout.png",
      "live": {
-      "st": "LIVE",
-      "min": 90,
+      "st": "FT",
+      "min": null,
       "gh": 3,
       "ga": 2,
       "hh": 1,
       "ha": 0,
       "espn": "1594964",
       "src": "API-Football",
-      "at": "2026-12-31T14:33:58"
+      "at": "2026-12-31T14:42:21",
+      "dtries": 1,
+      "done_details": true
      },
      "picks": [
       {
@@ -719,7 +721,7 @@
         "o": "u",
         "v": 3.5
        },
-       "live": null,
+       "live": false,
        "mine": false,
        "why": "Team's 9 home league games this season all finished with three total goals or fewer."
       },
@@ -732,7 +734,7 @@
         "s": "a",
         "v": 1.5
        },
-       "live": null,
+       "live": true,
        "mine": false,
        "why": "Team have not scored two goals in any of their last 8 home league games."
       },
@@ -744,7 +746,7 @@
         "t": "btts",
         "y": 0
        },
-       "live": null,
+       "live": false,
        "mine": false,
        "why": "Dayrout failed to score in 7 of 9 away league games, Team in 5 of 9 home."
       }
@@ -27364,5 +27366,5 @@
    "n": "Top10 On"
   }
  ],
- "priv_h": "88a23fa2750a"
+ "priv_h": "9b23b4b908a0"
 }
