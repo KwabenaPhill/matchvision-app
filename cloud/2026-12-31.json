@@ -21,6 +21,15 @@
  "date": "2026-12-31",
  "exact": true,
  "grace_minutes": 0,
+ "lap": {
+  "all_n": 30,
+  "all_w": 16,
+  "bn": 1,
+  "bw": 0,
+  "cs": 0,
+  "safe_n": 10,
+  "safe_w": 8
+ },
  "laptop_only": [],
  "last_post": {
   "@matchvision707": "2026-12-31T05:00:00"
@@ -183,7 +192,8 @@
  },
  "results_cloud_wait": 10,
  "results_on": false,
- "results_posted": null,
+ "results_posted": "laptop",
+ "results_posted_at": "2026-12-31T19:06",
  "slip_results": [
   {
    "id": "slips",
