@@ -1,14 +1,3 @@
-# -*- coding: utf-8 -*-
-"""MATCH VISION: THE NEW WINNING CARD (Philip 27 Dec 2026, confirmed numbers 28, 29, 30).
-
-Banker, Single Of The Day and Telegram Bonus WON in his card shape: the slanted name on the left, "N IN A ROW" (from the 2nd
-win) or "2/2 WON" on the right, the day and a WON pill, one straight row per game with the final score, the total odds box.
-The odds LOOK as big as the words beside them (his words of 27 Dec 22:51 and 22:57): thin figures need a little more than the same size. Green = won, the Telegram Bonus is Telegram blue, a refunded game = ash tick and ash odds. No foot.
-  card()   the Telegram post (1080 wide, as tall as its games) and, square=True, the YouTube post (1080 x 1080)
-  scene()  the long video (1920 x 1080) in parts, frame() = one moment of its movement
-Pillow only and nothing of the bot, so the laptop (mv_won9) and the cloud (cloud_wins) draw the very same card.
-rows = [(home, away, PICK, odds text, True / 'void', score text or '')]; crest(name) = a picture or None.
-"""
 import os
 import re
 from PIL import Image, ImageDraw, ImageFont
@@ -23,7 +12,6 @@ P_PLANE = ('M5.3 11.7l12-4.6c.6-.2 1.1.1.9 1l-2 9.6c-.2.7-.6.8-1.2.5l-3.1-2.3-1.
 
 
 def _path(s):
-    """A small SVG path as points (M L l h v c z)."""
     pts, x, y = [], 0.0, 0.0
     for c, a in re.findall(r'([MLlhvcz])([^MLlhvcz]*)', s):
         n = [float(v) for v in re.findall(r'-?(?:\d+\.\d+|\.\d+|\d+)', a)]
@@ -54,7 +42,6 @@ def _path(s):
 
 
 class Pen:
-    """Draws in the card's own units; K dots per unit, made smaller at the end so every edge is smooth."""
 
     def __init__(self, w, h, fonts, K=4, bg=BG):
         self.K, self.fonts, self.w, self.h, self._c = K, fonts, w, h, {}
@@ -78,7 +65,6 @@ class Pen:
         return size
 
     def text(self, x, top, lh, t, name, size, col, ls=0.0, right=False, fat=0):
-        """One line inside a line box (top, lh), like the app draws it. Returns where it ends."""
         F, K = self.f(name, size), self.K
         if right:
             x -= self.tw(t, name, size, ls)
@@ -110,7 +96,7 @@ class Pen:
 
     def crest(self, pic, name, x, cy, size):
         K = self.K
-        if pic is None:                               # no crest: a round badge with the team's first letters
+        if pic is None:
             self.box(x, cy - size / 2, x + size, cy + size / 2, size / 2, (38, 38, 43))
             ini = ''.join(w[0] for w in str(name).split()[:3]).upper()
             self.text(x + size / 2 - self.tw(ini, BLK, size * .36) / 2, cy - size / 2, size, ini, BLK, size * .36, WH)
@@ -145,20 +131,17 @@ def _kind(title):
 
 
 def name_of(title):
-    """'BANKER WON' -> 'BANKER': the pill says WON."""
     return re.sub(r'\s+WON$', '', str(title or '').strip().upper())
 
 
 def said(n, streak):
-    """The words top right: from the 2nd win in a row how many, else every game won."""
     return (str(int(streak)), 'IN A ROW') if int(streak or 0) >= 2 else (f'{n}/{n}', 'WON')
 
 
-STACK = True                                          # 5.25.1 (his Style 1): the two badges on top of each other; mv_won10 sets it from CARD CRESTS
+STACK = True
 
 
 def _row(p, r, y, z, L, line):
-    """One game. z = the sizes of this card."""
     home, away, pick, odds, mark, score = (list(r) + [''])[:6]
     void = mark == 'void'
     x, W, cy = z['x'], p.w, y + z['h'] / 2
@@ -177,11 +160,11 @@ def _row(p, r, y, z, L, line):
         p.crest(z['crest'](away), away, cx + z['cs'] + z['gap'], cy, z['cs'])
         tx, right = cx + 2 * z['cs'] + 2 * z['gap'] + z['tl'], W - x
     if z['os'] and odds:
-        p.text(right, cy - z['os'], z['os'] * 2, odds, BLK, z['os'], GREY if void else L['c'], z['ols'], right=True)
+        p.text(right, cy - z['os'], z['os'] * 2, odds, BLK, z['os'], L['c'], z['ols'], right=True)
         right -= p.tw(odds, BLK, z['os'], z['ols']) + z['gap']
     mw, y0 = right - tx, cy - (z['pl'] + z['sl']) / 2
     ps = p.fit(pick, BLK, z['ps'], z['pls'], mw)
-    p.text(tx, y0 + z['sl'], z['pl'], pick, BLK, ps, WH, z['pls'])   # S14.480: under the teams
+    p.text(tx, y0 + z['sl'], z['pl'], pick, BLK, ps, WH, z['pls'])
     a, b = (f'{home} ', f' {away}') if score else (f'{home} vs {away}', '')
     wd = lambda s: p.tw(a, SEMI, s) + p.tw(score, z.get('sf', BOLD), s) + p.tw(b, SEMI, s)
     ss = z['ss']
@@ -194,24 +177,22 @@ def _row(p, r, y, z, L, line):
 
 
 def card(rows, title, total, crest, fonts, blue=False, streak=0, date='', square=False):
-    """The Telegram post, or the square YouTube post."""
     L, n, W = _look(blue), max(1, len(rows)), 540
     nm, kind = name_of(title), _kind(title)
     small = kind != 'shield' or len(nm) > 10
     z = dict(x=24, gap=9, cl=5, tl=8, crest=crest)
     if n == 1:
-        # his pick of 27 Dec ("the card looks too big"): small crests beside the pick, the odds on the right, no box
         z.update(h=118, gap=11, cl=0, tl=0, tick=38, cs=38, ps=29, pl=36.25, ss=20, sl=27, os=33, sf=BLK, ols=-.6, pls=-.6) if square else \
             z.update(h=86, gap=12, cl=0, tl=0, tick=34, cs=32, ps=25, pl=31.25, ss=17.5, sl=24, os=28.5, sf=BLK, ols=-.6, pls=-.6)
     elif square and n == 2:
         z.update(h=108, tick=34, cs=48, ps=27, pl=35, ss=19, sl=26, os=31, ols=-.6, pls=-.6)
     else:
         z.update(h=86, tick=34, cs=40, ps=25, pl=31, ss=17.5, sl=24, os=28.5, ols=-.6, pls=-.6)
-        if STACK and not square:                      # the rows breathe, the words bigger
+        if STACK and not square:
             z.update(h=98, ps=28.5, pl=35, ss=19.5, sl=27, os=30)
     if square:
         bar, dt, db, ds, bt, bh, bb, ls = (80, 22, 10, 20, 0, 0, 12, 0) if n == 1 else (80, 20, 14, 20, 14, 82, 15, 27)
-        if n > 2:                                     # 3 or more games: lower rows, never off the card
+        if n > 2:
             dt, db, bt, bb = 14, 6, 8, 8
             h = min(86.0, (540 - bar - dt - 42 - db - bt - bh - bb - 44) / n)
             k = min(1.0, h / 70.0)
@@ -221,8 +202,7 @@ def card(rows, title, total, crest, fonts, blue=False, streak=0, date='', square
         bar, dt, db, ds, bt, bh, bb, ls = (70, 15, 8, 18, 0, 0, 8, 0) if n == 1 else (70, 17, 12, 19, 14, 70, 13, 24)
         H = bar + dt + 42 + db + n * z['h'] + bt + bh + bb + (42 if n == 1 else 46)
     p = Pen(W, H, fonts)
-    t0 = 110 if square and n == 1 else 0              # the square single stands in the middle
-    # the top: the slanted name, then what was won
+    t0 = 110 if square and n == 1 else 0
     p.d.rectangle((0, t0 * p.K, W * p.K, (t0 + bar) * p.K - 1), fill=BAR)
     p.d.rectangle((0, (t0 + bar - 3) * p.K, W * p.K, (t0 + bar) * p.K - 1), fill=L['top'])
     fs, g, pl, pr = (25, 10, 18, 42 if t0 else 40) if small else (30, 13, 24, 50)
@@ -237,7 +217,6 @@ def card(rows, title, total, crest, fonts, blue=False, streak=0, date='', square
     x = pw + (W - pw - (wa + 9 + p.tw(b, BLK, bs, -.6))) / 2
     p.text(x, t0, bar, a, BLK, bs, L['c'], -.6)
     p.text(x + wa + 9, t0, bar, b, BLK, bs, WH, -.6)
-    # the day and WON
     y = t0 + bar + dt
     df, dl, fat = (BLK, -.2, 0) if n == 1 else (BOLD, 0, 1)
     p.text(24, y, 42, date, df, ds, GREY, dl, fat=fat)
@@ -260,7 +239,6 @@ def card(rows, title, total, crest, fonts, blue=False, streak=0, date='', square
 
 
 def scene(rows, title, total, crest, fonts, blue=False, streak=0, date=''):
-    """The parts of the video scene, 1920 x 1080. Every part = (picture, x, y); one colour behind them all, so a part may move."""
     L, n, W, H = _look(blue), max(1, len(rows)), 960, 540
     nm, kind = name_of(title), _kind(title)
     one = n == 1
@@ -268,10 +246,10 @@ def scene(rows, title, total, crest, fonts, blue=False, streak=0, date=''):
     z = dict(x=44, lx=44, gap=14, cl=8, tl=12, crest=crest, tick=50 if one else 48, cs=56 if one else 58, h=124 if one else 106,
              ps=41 if one else 37, ss=24 if one else 23, os=47 if one else 42, sf=BLK, ols=-1, pls=-1)
     room = H - 92 - dh - 126 - (10 if n > 2 else 0)
-    if not one and n * z['h'] > room:                 # 3 or more games: lower rows, the same card
+    if not one and n * z['h'] > room:
         k = room / (n * z['h'])
         z.update({q: z[q] * max(.5, k * 1.12 if k < .9 else 1) for q in ('tick', 'cs', 'ps', 'ss', 'os')}, h=room / n)
-    if STACK:                                         # the words get the room of the second badge
+    if STACK:
         z.update(ps=z['ps'] * 1.1, ss=z['ss'] * 1.1)
     z.update(pl=z['ps'] * 1.2, sl=z['ss'] * 1.3)
     top = (H - 92 - dh - 6 - z['h'] - 10) / 2 if one else 0
@@ -299,7 +277,6 @@ def scene(rows, title, total, crest, fonts, blue=False, streak=0, date=''):
         p.text(77, by, 92, 'TOTAL ODDS', BLK, 38, WH, -.8)
         take('box', 44, by, W - 44, by + 92)
         P['_num'] = (float(total or 0), W - 77, by, 92, L)
-    # the bar and its two parts
     p.d.rectangle((0, top * K, W * K, (top + 92) * K - 1), fill=BAR)
     p.d.rectangle((0, (top + 88) * K, W * K, (top + 92) * K - 1), fill=L['top'])
     base = p.im.copy()
@@ -329,7 +306,6 @@ def scene(rows, title, total, crest, fonts, blue=False, streak=0, date=''):
 
 
 def number(P, v):
-    """The total odds of the video box at one moment of its count, on the box's own colour: (picture, x, y)."""
     _t, right, by, bh, L = P['_num']
     p = Pen(260, bh - 10, P['_fonts'], bg=L['box'])
     p.text(256, -5, bh, f'{v:.2f}', BLK, 45, L['c'], -1, right=True)
@@ -337,19 +313,16 @@ def number(P, v):
 
 
 def times(n, at=None):
-    """When each part comes in (seconds)."""
     b0 = 0.7 + n * 0.3
     return {'box': b0, 'num': b0 + .1, 'flash': b0 + 1.0, 'streak': float(at) if at else b0 + .3 if n > 1 else 1.0}
 
 
 def seconds(n, streak=False):
-    """How long until everything stands still."""
     t = times(n)
     return t['flash'] + .6 if n > 1 else t['streak'] + .45
 
 
 def still(P):
-    """The finished scene."""
     im = P['base'][0].convert('RGB').copy()
     for k in ['plate', 'date', 'pill', 'streak'] + [f'row{i}' for i in range(P['_n'])] + (['box'] if 'box' in P else []):
         a, x, y = P[k]
