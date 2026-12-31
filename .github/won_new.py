@@ -177,7 +177,7 @@ def _row(p, r, y, z, L, line):
         p.crest(z['crest'](away), away, cx + z['cs'] + z['gap'], cy, z['cs'])
         tx, right = cx + 2 * z['cs'] + 2 * z['gap'] + z['tl'], W - x
     if z['os'] and odds:
-        p.text(right, cy - z['os'], z['os'] * 2, odds, BLK, z['os'], GREY if void else L['c'], z['ols'], right=True)
+        p.text(right, cy - z['os'], z['os'] * 2, odds, BLK, z['os'], L['c'], z['ols'], right=True)
         right -= p.tw(odds, BLK, z['os'], z['ols']) + z['gap']
     mw, y0 = right - tx, cy - (z['pl'] + z['sl']) / 2
     ps = p.fit(pick, BLK, z['ps'], z['pls'], mw)
