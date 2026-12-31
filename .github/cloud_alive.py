@@ -1,3 +1,16 @@
+# -*- coding: utf-8 -*-
+"""MATCH VISION - THE OUTSIDE WATCHDOG (runs on GitHub, never on the laptop).
+
+Philip, 20 Nov 2026 (#1795176233072): "all bots stop ... nobody can subscribe to VIP while this happens ... a separate
+monitoring service checks every bot and alerts my phone before customers notice."
+
+The laptop bot writes cloud/alive.json every few minutes (mv_cloud.alive). GitHub runs this file every 10 minutes:
+  - the file is older than DOWN minutes  -> ONE message to Philip: the bot is down since <time>.
+  - today has no posts in the cloud (not built) -> the message says so and comes again every 2 hours (S14.125).
+  - it is fresh again after a down message -> ONE message: the bot is back.
+Nothing else: it never posts on the channel and never touches a build. The token is the GitHub secret TG_TOKEN and
+the chat is the secret TG_CHAT; neither is ever printed.
+"""
 import os
 import json
 import time
@@ -73,7 +86,7 @@ def main():
     st, sha = read_state()
     down = bool(st.get('down'))
     print('heartbeat %.1f min old, already told: %s' % (age, down))
-    today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+    today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()   # Ghana time = UTC
     built = os.path.isfile(os.path.join(ROOT, 'cloud', today + '.json'))
     if age >= DOWN and (not down or (not built and time.time() - float(st['down']) >= 2 * 3600)):
         ok = tg('❌ <b>MATCH VISION BOT IS DOWN</b>\n'
@@ -81,7 +94,7 @@ def main():
                 '❌ Needs you: switch the laptop on, the bot starts by itself'
                 % (at or '?', int(age), '⏳ Today is safe: the cloud posts it on time' if built else
                    '❌ <b>TODAY IS NOT BUILT</b>: no video and no posts until the laptop is on'))
-        if not ok:
+        if not ok:                                    # not told = tried again in 10 minutes
             return
         st['down'] = time.time()
         st['since'] = at
