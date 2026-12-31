@@ -1,8 +1,3 @@
-# -*- coding: utf-8 -*-
-"""S14.443 (Philip 28 Dec 2026, approved): the result of a VIP slip (SAFE 3 / SOLID 5) with the laptop off. When the last game of a slip
-is over and the laptop did not take it (it writes 'laptop' in the day file first), this helper posts the same card and words in the VIP
-room; a WON slip then goes to the channel, a lost one never. The slip is locked in the public file with the bot key. This log is public:
-no pick, no team and no score is ever printed here."""
 import datetime
 import os
 import tempfile
@@ -18,7 +13,6 @@ def _int(v):
 
 
 def af_game(leg, games):
-    """This leg in the API-Football list: both names and the kick-off (75 minutes) must fit, and only one game may fit."""
     ko, hit = datetime.datetime.fromisoformat(leg['ko']), []
     for x in games:
         try:
@@ -33,7 +27,6 @@ def af_game(leg, games):
 
 
 def leg_result(leg, games, espn, sec):
-    """'won' / 'lost' / 'void', or None: it still plays, or only the laptop can say (corners, cards)."""
     x = af_game(leg, games)
     if x is not None:
         st = str((x['fixture'].get('status') or {}).get('short') or '')
@@ -47,7 +40,9 @@ def leg_result(leg, games, espn, sec):
             ft = x.get('goals') or {}
         g = {'gh': _int(ft.get('home')), 'ga': _int(ft.get('away')), 'hh': _int(ht.get('home')), 'ha': _int(ht.get('away'))}
     else:
-        g = W.find(espn(leg['ko'][:10]), leg)
+        g = W.find(espn(W.day_key(leg['ko'])), leg)
+        if g and g.get('off'):
+            return 'void' if sec.get('void_won', True) else None
         if not g or not g['done']:
             return None
     if g['gh'] is None or g['ga'] is None:
@@ -56,14 +51,12 @@ def leg_result(leg, games, espn, sec):
     if r is None:
         return None
     if r and sec.get('moneyback', True):
-        import mv_settle
-        if mv_settle.settle(leg.get('text') or '', g['gh'], g['ga'], leg['home'], leg['away'], g.get('hh'), g.get('ha')) == 'void':
+        if W.money_back(leg, leg, g):
             return 'void'
     return 'won' if r else 'lost'
 
 
 def card(sec, res, root, fonts=None):
-    """The same picture as on the laptop (one_card.vip_won): the won games first, then a refund, then the lost ones."""
     import one_card
     from PIL import Image
     pics = {}
@@ -91,15 +84,13 @@ def _photo(tg, chat, pic, words, reply=None):
 
 
 def _in_room(day, it):
-    """The slip itself is in the room (posted by the laptop or by the cloud): only then it gets a result."""
     p = next((x for x in day.get('posts') or [] if x.get('id') == it['id']), {})
     return bool(it.get('in_room') or p.get('posted') in ('cloud', 'laptop')), (p.get('msg_ids') or [None])[0]
 
 
 def _channel(day, it, sec, pic, now, tg, lost):
-    """A WON slip goes from the room to the channel, then 'Not A Member Yet?' once, under the newest win."""
     chan, mid = sec['chan'], (it.get('msg_ids') or [None])[0]
-    it['fwd'] = 'cloud'                                # said before it is sent: never twice
+    it['fwd'] = 'cloud'
     new = None
     try:
         if mid:
@@ -112,7 +103,7 @@ def _channel(day, it, sec, pic, now, tg, lost):
             new = _photo(tg, chan, pic(), sec['words'][-1])
         except Exception as ex:
             if not lost(ex):
-                it['fwd'] = 'due'                      # not sent: the next round tries again
+                it['fwd'] = 'due'
             return
     it['fwd_ids'] = [new]
     day.setdefault('last_post', {})[str(chan)] = now.isoformat(timespec='seconds')
@@ -122,7 +113,7 @@ def _channel(day, it, sec, pic, now, tg, lost):
         try:
             tg('deleteMessage', {'chat_id': chan, 'message_id': old})
         except Exception:
-            pass                                       # already gone
+            pass
     try:
         it['join_ids'] = day['slip_join'] = [tg('sendMessage', {'chat_id': chan, 'text': sec['join'], 'parse_mode': 'HTML', 'reply_to_message_id': new,
                                                'allow_sending_without_reply': 'true', 'disable_web_page_preview': 'true'})['message_id']]
@@ -131,7 +122,6 @@ def _channel(day, it, sec, pic, now, tg, lost):
 
 
 def run(day, now, root, tg, unlock, lost=lambda ex: False, wait_channel=lambda chat: False, fonts=None):
-    """One look at every slip of the day. True = the day file changed."""
     changed, cache = False, {}
 
     def espn(d):
@@ -151,7 +141,8 @@ def run(day, now, root, tg, unlock, lost=lambda ex: False, wait_channel=lambda c
         try:
             sec = unlock(it['enc'])
             last = max(datetime.datetime.fromisoformat(leg['ko']) for leg in sec['legs'])
-            if not last + datetime.timedelta(minutes=95) <= now <= last + datetime.timedelta(hours=12):
+            end = max(last, datetime.datetime.fromisoformat(sec['last_all'])) if sec.get('last_all') else last
+            if not last + datetime.timedelta(minutes=95) <= now <= end + datetime.timedelta(hours=12):
                 continue
             games = [x for d in list(cloud_live.G['games'].values()) for x in d]
             res = [leg_result(leg, games, espn, sec) for leg in sec['legs']] if not it.get('posted') else ['won'] * len(sec['legs'])
@@ -159,7 +150,13 @@ def run(day, now, root, tg, unlock, lost=lambda ex: False, wait_channel=lambda c
                 continue
             won = len(res) - res.count('lost')
             if not it.get('posted'):
-                if not it.get('seen'):                 # the laptop goes first: it has 'wait' minutes to take it
+                if sec.get('last_all'):
+                    if won < len(res) and now < end + datetime.timedelta(minutes=150):
+                        continue
+                    if any(x.get('posted') == 'cloud' and x.get('posted_at') and now < datetime.datetime.fromisoformat(x['posted_at']) + datetime.timedelta(minutes=int(sec.get('gap') or 0))
+                           for x in day.get('slip_results') or []):
+                        continue
+                if not it.get('seen'):
                     it['seen'] = now.isoformat(timespec='minutes')
                     changed = True
                 if now < datetime.datetime.fromisoformat(it['seen']) + datetime.timedelta(minutes=int(sec.get('wait', 20))):
@@ -170,7 +167,7 @@ def run(day, now, root, tg, unlock, lost=lambda ex: False, wait_channel=lambda c
                 except Exception as ex:
                     if not lost(ex):
                         raise
-                    it['msg_ids'] = []                 # the answer was lost: it may be there, so never a second time
+                    it['msg_ids'] = []
                 it.update(posted='cloud', posted_at=now.isoformat(timespec='minutes'))
                 if won == len(res) and sec.get('forward'):
                     it['fwd'] = 'due'
