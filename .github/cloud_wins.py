@@ -20,7 +20,26 @@ ESPN = 'https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?date
 
 
 # ------------------------------------------------------------------------------------------------ scores
+def day_key(ko):
+    """147: ESPN lists a game of 00:00 to 05:59 under the day before: '2026-12-27 night' = look in both days."""
+    return ko[:10] + (' night' if '00:00' <= ko[11:16] < '06:00' else '')
+
+
+# 269: ESPN writes women's, youth and reserve games with the men's names; only its league (or the name) says it
+OTHER_TEAMS = re.compile(r'women|vrouwen|femen|femin|reina|\bliga f\b|nwsl|ncaaw|\bwsl\b|premi[e\u00e8]re ligue|(northern|usl) super league|'
+                         r'frauen|\bu-?(1[5-9]|2[0-3])s?\b|under.?(1[5-9]|2[0-3])|youth|reserve|primavera|premier league 2', re.I)
+
+
+def other_team(ev, comp, *names):
+    s = f"{comp.get('altGameNote') or ''} {str((ev.get('season') or {}).get('slug') or '').replace('-', ' ')} " + ' '.join(str(n) for n in names)
+    return bool(OTHER_TEAMS.search(s))
+
+
 def espn_day(date_iso):
+    if date_iso.endswith(' night'):
+        d = date_iso[:10]
+        y = (datetime.date.fromisoformat(d) - datetime.timedelta(days=1)).isoformat()
+        return espn_day(d) + [g for g in espn_day(y) if str(g.get('at') or '')[:10] == d]
     req = urllib.request.Request(ESPN.format(date_iso.replace('-', '')), headers={'User-Agent': 'Mozilla/5.0'})
     with urllib.request.urlopen(req, timeout=30) as r:
         j = json.loads(r.read().decode('utf-8'))
@@ -31,6 +50,7 @@ def espn_day(date_iso):
             typ = ((comp.get('status') or ev.get('status') or {}).get('type') or {})
             name = str(typ.get('name', ''))
             done = typ.get('state') == 'post' and not re.search(r'POSTPONED|CANCEL|ABANDON|SUSPEND|DELAYED', name, re.I)
+            off = bool(re.search(r'POSTPONED|CANCEL|ABANDON|FORFEIT', name, re.I))   # S14.489 (127)
             cs = {c.get('homeAway'): c for c in comp.get('competitors') or []}
             h, a = cs.get('home') or {}, cs.get('away') or {}
             goals = [x for x in comp.get('details') or [] if x.get('scoringPlay') and not x.get('shootout')]
@@ -56,10 +76,11 @@ def espn_day(date_iso):
                 return v[0] + v[1] if len(v) == 2 and None not in v else by(c, 5400) if full else None
             et = bool(re.search(r'AET|PEN|EXTRA|SHOOTOUT', name, re.I)) or \
                 any(len(c.get('linescores') or []) > 2 for c in (h, a))
-            out.append({'id': str(ev.get('id')), 'home': (h.get('team') or {}).get('displayName', ''),
+            out.append({'id': str(ev.get('id')), 'at': str(ev.get('date') or comp.get('date') or ''), 'home': (h.get('team') or {}).get('displayName', ''),
                         'away': (a.get('team') or {}).get('displayName', ''), 'done': done and (not et or ninety(h) is not None),
                         'gh': ninety(h) if et else gi(h.get('score')), 'ga': ninety(a) if et else gi(a.get('score')),
-                        'hh': fh(h), 'ha': fh(a)})
+                        'hh': fh(h), 'ha': fh(a), 'off': off,
+                        'other': other_team(ev, comp, (h.get('team') or {}).get('displayName', ''), (a.get('team') or {}).get('displayName', ''))})
         except Exception:
             continue
     return out
@@ -85,10 +106,27 @@ def find(games, m):
         g = next((x for x in games if x['id'] == str(m['espn'])), None)
         if g:
             return g
+    mine = bool(OTHER_TEAMS.search(f"{m.get('home')} {m.get('away')} {m.get('league') or ''}"))
     for g in games:
+        if g.get('other') and not mine:               # 269: the women's game of the same two clubs is never our game
+            continue
         if _same(m['home'], g['home']) and _same(m['away'], g['away']):
             return g
     return None
+
+
+def table(rule, gh, ga, hh, ha):
+    """S14.489 (126): the laptop's own table of a pick ("x" rule): 'w' / 'l' / 'v', None = it cannot say."""
+    if not rule or rule.get('t') != 'x':
+        return None
+    d = ''.join(c * int(n) for c, n in re.findall(r'([a-z?])(\d+)', str(rule.get('d') or '')))
+    if rule.get('k') == 1 and len(d) == 100 and gh < 10 and ga < 10:
+        r = d[gh * 10 + ga]
+    elif rule.get('k') == 2 and len(d) == 900 and None not in (hh, ha) and hh < 5 and ha < 5 and 0 <= gh - hh < 6 and 0 <= ga - ha < 6:
+        r = d[((hh * 5 + ha) * 6 + gh - hh) * 6 + ga - ha]
+    else:
+        return None
+    return r if r in 'wlv' else None
 
 
 def won(rule, gh, ga, hh, ha):
@@ -112,7 +150,10 @@ def won(rule, gh, ga, hh, ha):
         return gh >= ga if rule['s'] == 'h' else ga >= gh
     if t == 'ts':
         return (gh if rule['s'] == 'h' else ga) > rule.get('v', 0.5)
-    return None
+    if t == 'hc':
+        return (gh - ga if rule['s'] == 'h' else ga - gh) + rule['v'] > 0
+    x = table(rule, gh, ga, hh, ha)
+    return None if x is None else x != 'l'             # money back = the slip goes on, like mv_settle
 
 
 def wonp(p, m, g):
@@ -129,12 +170,20 @@ def wonp(p, m, g):
         return None
 
 
+def money_back(p, m, g):
+    """S14.489 (126, 127): True = this pick is a refund: the game is off, or the money comes back."""
+    if g.get('off'):
+        return True
+    if table(p.get('rule'), g['gh'], g['ga'], g['hh'], g['ha']) == 'v':
+        return True
+    import mv_settle
+    return mv_settle.settle(p.get('text') or '', g['gh'], g['ga'], m.get('home') or '', m.get('away') or '', g.get('hh'), g.get('ha')) == 'void'
+
+
 def refunds_last(m, g):
     """S14.12: the same match with its money-back picks marked 'void' and put after the won ones (a copy, never the day file)."""
     try:
-        import mv_settle
-        ps = [dict(p, void=mv_settle.settle(p.get('text') or '', g['gh'], g['ga'], m.get('home') or '', m.get('away') or '',
-                                            g.get('hh'), g.get('ha')) == 'void') for p in m['picks']]
+        ps = [dict(p, void=money_back(p, m, g)) for p in m['picks']]
         return dict(m, picks=sorted(ps, key=lambda p: p['void']))
     except Exception:
         return m
@@ -457,7 +506,7 @@ def run(day, now, root, tg, log=print):
             m['posted'] = 'missed'
             dirty = True
             continue
-        d = m['ko'][:10]
+        d = day_key(m['ko'])
         if d not in games:
             try:
                 games[d] = espn_day(d)
@@ -539,7 +588,7 @@ def results(day, now, tg, log=print):
     games, won_list, w, n = {}, [], 0, 0
     p23 = [[0, 0], [0, 0]]                               # 5.9.5 #559 (lab look-further, his GO 20 Dec 13:22): Pick 2 / Pick 3
     for m in wins:
-        d = m['ko'][:10]
+        d = day_key(m['ko'])
         if d not in games:
             try:
                 games[d] = espn_day(d)
@@ -912,11 +961,30 @@ def in_a_row(bk, root):
     return n + 1 if n else 0
 
 
-def banker(day, now, root, tg, log=print):
+def _maybe(it, now, chat, look, log, what):
+    """S14.489 (142): Telegram's answer was lost last time: look on the channel first. 'wait' / 'there' / 'gone' ('' = no question open)."""
+    if not it.get('maybe'):
+        return ''
+    n = look(chat, it.get('maybe_text'), it['maybe']) if look else None
+    if n is None and now <= datetime.datetime.fromisoformat(it['maybe']) + datetime.timedelta(minutes=15):
+        log(f'{what}: may be on the channel, waits until the channel can be read.')
+        return 'wait'
+    it.pop('maybe')
+    it.pop('maybe_text', None)
+    log(f'{what}: ' + ('is NOT on the channel: posted now.' if n == 0 else 'IS on the channel (only the answer was lost).'))
+    return 'gone' if n == 0 else 'there'
+
+
+def banker(day, now, root, tg, log=print, lost=None, look=None):
     """The banker win on the channel as soon as its last game is over and every leg won (when the laptop did not)."""
     bk = day.get('banker') or {}
     if not bk.get('games') or bk.get('posted') or day.get('paused') or not day.get('banker_on', True):
         return False
+    was = _maybe(bk, now, day.get('win_chat') or '', look, log, 'Banker win')
+    if was in ('wait', 'there'):
+        if was == 'there':
+            bk['posted'] = 'cloud'
+        return was == 'there'
     wins = day.get('wins') or []
     legs, kos = [], []
     for bg in bk['games']:
@@ -933,16 +1001,16 @@ def banker(day, now, root, tg, log=print):
         return True
     games, out = {}, []
     for m, p, bg in legs:
-        dd = m['ko'][:10]
+        dd = day_key(m['ko'])
         if dd not in games:
             try:
                 games[dd] = espn_day(dd)
             except Exception:
                 return False
         g = find(games[dd], m)
-        if not g or not g['done'] or not p:
+        if not g or not (g['done'] or g.get('off')) or not p:
             return False
-        r = wonp(p, m, g)
+        r = True if g.get('off') else wonp(p, m, g)    # S14.489 (127): postponed = a refund, it counts as won
         if r is False:
             bk['posted'] = 'lost'
             return True
@@ -951,11 +1019,12 @@ def banker(day, now, root, tg, log=print):
         out.append({'home': m['home'], 'away': m['away'], 'gh': g['gh'], 'ga': g['ga'], 'text': p['text'],
                     'odds': bg.get('odds'), 'hc': m.get('hc'), 'ac': m.get('ac')})
         try:                                          # S3.6 FIX-REFUND-ASH: money back = refund (ash tick, the total as posted: S14.21)
-            import mv_settle
-            out[-1]['void'] = mv_settle.settle(p.get('text') or '', g['gh'], g['ga'], m.get('home') or '',
-                                               m.get('away') or '', g.get('hh'), g.get('ha')) == 'void'
+            out[-1]['void'] = money_back(p, m, g)
         except Exception:
             out[-1]['void'] = False
+    if all(o.get('void') for o in out):               # S14.489 (127): every game off = nothing was won: no post
+        bk['posted'] = 'void'
+        return True
     out.sort(key=lambda o: bool(o.get('void')))       # S13.34: a refunded leg under the wins
     _tot = bk.get('total')                            # the day file keeps its morning total (bk is not changed)
     c = day.get('win_caption') or {}
@@ -996,7 +1065,9 @@ def banker(day, now, root, tg, log=print):
         bk['posted'] = 'cloud'
         log(f'{day["date"]}: BANKER WIN POSTED by the cloud.')
     except Exception as ex:
-        log(f'Banker win not posted ({ex}). Next run tries again.')
+        if lost and lost(ex) and str(day.get('win_chat') or '').startswith('@'):
+            bk.update(maybe=now.isoformat(timespec='minutes'), maybe_text=body)
+        log(f'Banker win not posted ({ex}). Next run ' + ('looks on the channel.' if bk.get('maybe') else 'tries again.'))
     return True
 
 
@@ -1056,17 +1127,17 @@ def day_stats(day, now):
     games = {}
     st = {'all_w': 0, 'all_n': 0, 'safe_w': 0, 'safe_n': 0, 'cs': 0, 'bw': 0, 'bn': 0}
     for m in wins:
-        d = m['ko'][:10]
+        d = day_key(m['ko'])
         if d not in games:
             try:
                 games[d] = espn_day(d)
             except Exception:
                 return False
         g = find(games[d], m)
-        if not g or not g['done'] or g['gh'] is None:
+        if not g or not (g.get('off') or g['done'] and g['gh'] is not None):
             continue
         for i, p in enumerate(m.get('picks') or []):
-            r = wonp(p, m, g)
+            r = True if g.get('off') else wonp(p, m, g)   # S14.489 (127): as the laptop counts it
             if r is None:
                 continue
             st['all_n'] += 1
@@ -1086,7 +1157,7 @@ def day_stats(day, now):
             m = next((x for x in wins if x.get('n') == bg.get('n')), None)
             p = next((q for q in (m or {}).get('picks') or [] if q.get('text') == bg.get('text')), None)
             g = find(games.get(m['ko'][:10]) or [], m) if m else None
-            rs.append(wonp(p, m, g) if (p and g and g['done'] and g['gh'] is not None) else None)
+            rs.append(True if (p and g and g.get('off')) else wonp(p, m, g) if (p and g and g['done'] and g['gh'] is not None) else None)
         if False in rs or all(r is True for r in rs):
             st['bn'] = 1
             st['bw'] = 0 if False in rs else 1
@@ -1094,21 +1165,37 @@ def day_stats(day, now):
     return True
 
 
-def weekly(root, now, tg, log=print):
+def weekly(root, now, tg, log=print, lost=None, look=None):
     """Sunday, after the day's games: the weekly recap on the channel when the laptop did not post it."""
     day0 = (now - datetime.timedelta(hours=6)).date()      # S14.257: Sunday, also until 06:00 on Monday (late results)
     if day0.weekday() != 6:
         return False
     sunday = day0.isoformat()
     mark = os.path.join(root, 'cloud', f'week-{sunday}.json')
+    mk = {}
     if os.path.isfile(mark):
-        return False
+        try:
+            with open(mark, encoding='utf-8') as f:
+                mk = json.load(f)
+        except Exception:
+            return False
+        if not mk.get('maybe'):
+            return False
     p = os.path.join(root, 'cloud', f'{sunday}.json')
     try:
         with open(p, encoding='utf-8') as f:
             today = json.load(f)
     except Exception:
         return False
+    if mk:                                             # S14.489 (142)
+        was = _maybe(mk, now, today.get('win_chat') or '', look, log, 'Weekly recap')
+        if was == 'wait':
+            return False
+        if was == 'there':
+            with open(mark, 'w', encoding='utf-8') as f:
+                json.dump({'posted': 'cloud', 'at': now.isoformat(timespec='minutes')}, f)
+            return True
+        os.remove(mark)
     cfg = today.get('weekly') or {}
     if not cfg.get('on', True) or not today.get('lap'):    # S14.257 (audit H1-4, L-6): only the laptop's own finished numbers
         return False                                       # (the cloud reads about half of the games: 342 of 458 was 545 of 749)
@@ -1155,6 +1242,9 @@ def weekly(root, now, tg, log=print):
         log('WEEKLY RECAP POSTED by the cloud.')
     except Exception as ex:
         log(f'Weekly recap not posted ({ex}).')
+        if lost and lost(ex) and str(today.get('win_chat') or '').startswith('@'):
+            with open(mark, 'w', encoding='utf-8') as f:
+                json.dump({'maybe': now.isoformat(timespec='minutes'), 'maybe_text': to_html(txt)}, f)
     return True
 
 
