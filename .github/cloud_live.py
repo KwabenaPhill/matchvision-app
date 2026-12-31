@@ -1,7 +1,3 @@
-# -*- coding: utf-8 -*-
-"""S14.438 (Philip 28 Dec 2026 "the live score, it doesn't update when my laptop is off ... It should always update"): while the laptop
-is silent this helper (GitHub, always on) reads API-Football and sends the scores to the live server, signed with the bot key. The
-laptop sends them itself when it is on: then nothing is asked here. The key is the locked secret AF_KEY: never printed, never in a file."""
 import datetime
 import hashlib
 import hmac
@@ -14,8 +10,8 @@ import urllib.request
 
 AF = os.environ.get('AF_BASE', 'https://v3.football.api-sports.io')
 API = os.environ.get('LIVE_API', 'https://mv-vip.matchvision707.workers.dev')
-KEEP = 800                     # requests left for the laptop (games sheet, results)
-GAP, SLOW, SEND = 20, 600, 30  # seconds: asked while our games play / after them / sent to the live server
+KEEP = 800
+GAP, SLOW, SEND = 20, 600, 30
 FINAL = ('FT', 'AET', 'PEN', 'PST', 'CANC', 'ABD', 'AWD', 'WO')
 G = {'asked': 0, 'games': {}, 'left': None, 'bad': 0, 'told': '', 'at': 0, 'day': ''}
 
@@ -26,7 +22,6 @@ def _open(req, timeout=15):
 
 
 def ours(root, now):
-    """Our games of today and yesterday evening that are not in the app's feed as finished: [(kick-off, date)]."""
     with open(os.path.join(root, 'feed.json'), encoding='utf-8') as f:
         feed = json.load(f)
     out = []
@@ -52,12 +47,11 @@ def slim(x):
 
 
 def ask(date, kos, key):
-    """The day's games that kick off within an hour of one of ours and have started."""
     q = urllib.parse.urlencode({'date': date, 'timezone': 'Africa/Accra'})
     body, hd = _open(urllib.request.Request(f'{AF}/fixtures?{q}', headers={'x-apisports-key': key}))
     j = json.loads(body.decode('utf-8'))
     if j.get('errors'):
-        raise RuntimeError('API-Football said no')     # its words can hold the account: never printed
+        raise RuntimeError('API-Football said no')
     left = str(hd.get('x-ratelimit-requests-remaining') or '')
     G['left'] = int(left) if left.isdigit() else G['left']
     out = []
@@ -72,7 +66,6 @@ def ask(date, kos, key):
 
 
 def send(body, token):
-    """Signed with the bot key, like the VIP private copies. Returns the server's answer."""
     raw = json.dumps(dict(body, t=int(time.time() * 1000)), separators=(',', ':')).encode('utf-8')
     sig = hmac.new(token.encode(), b'live|' + hashlib.sha256(raw).hexdigest().encode(), hashlib.sha256).hexdigest()
     ans, _ = _open(urllib.request.Request(API + '/cloud/live', data=raw, method='POST',
@@ -81,13 +74,12 @@ def send(body, token):
 
 
 def step(root, key, token, tell=None, now=None):
-    """One look. Returns the seconds to wait."""
-    now = now or datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)   # Ghana time = GMT
+    now = now or datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
     kos = ours(root, now)
     if not kos:
         G['games'] = {}
         return 60
-    if send({'peek': 1}, token).get('laptop'):         # the laptop sends them itself
+    if send({'peek': 1}, token).get('laptop'):
         G['games'], G['bad'] = {}, 0
         return SEND
     playing = any(k <= now + datetime.timedelta(minutes=3) and now <= k + datetime.timedelta(minutes=170) for k in kos)
@@ -104,7 +96,7 @@ def step(root, key, token, tell=None, now=None):
                 G['told'] = now.date().isoformat()
                 tell('⚠️ Live scores: the laptop is off and the cloud cannot read the scores either. I keep trying by myself.')
     games = [x for d in G['games'].values() for x in d]
-    if playing and time.time() - G['at'] > 180:        # too old to call live: only the finished ones stay
+    if playing and time.time() - G['at'] > 180:
         games = [x for x in games if x['fixture']['status']['short'] in FINAL]
     if games:
         send({'games': games[:1200], 'left': G['left'], 'age_ms': int(min(60, time.time() - G['at']) * 1000) if playing else 0}, token)
@@ -120,7 +112,7 @@ def loop(root, tell=None):
         try:
             wait = step(root, key, token, tell)
         except Exception as ex:
-            print(f'Live scores: {type(ex).__name__}.')   # never the text: it could hold an address with a key
+            print(f'Live scores: {type(ex).__name__}.')
             wait = 30
         time.sleep(wait)
 
