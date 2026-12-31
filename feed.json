@@ -1,6 +1,6 @@
 {
  "app": "Match Vision",
- "updated": "2026-12-31T15:11:22",
+ "updated": "2026-12-31T15:13:33",
  "builder": {
   "busy": false,
   "step": "Finished: 2026-12-31 Thursday",
@@ -36,15 +36,19 @@
      "hc": "media/crests/al-ettifaq.png",
      "ac": "media/crests/al-fayha.png",
      "live": {
-      "st": "LIVE",
-      "min": 90,
+      "st": "FT",
+      "min": null,
       "gh": 2,
       "ga": 1,
       "hh": 1,
       "ha": 0,
       "espn": "1603118",
       "src": "API-Football",
-      "at": "2026-12-31T15:02:17"
+      "at": "2026-12-31T15:11:53",
+      "corners": 10,
+      "cards": 4,
+      "dtries": 1,
+      "done_details": true
      },
      "picks": [
       {
@@ -56,7 +60,7 @@
         "o": "o",
         "v": 1.5
        },
-       "live": null,
+       "live": true,
        "mine": false,
        "why": "7 of Al-Ettifaq's 8 home league games this season ended with two or more goals in total."
       },
@@ -69,7 +73,7 @@
         "s": "a",
         "v": 1.5
        },
-       "live": null,
+       "live": true,
        "mine": false,
        "why": "Al-Ettifaq won only once in their last 6 home league games, and that win came by one goal."
       },
@@ -82,7 +86,7 @@
         "k": 2,
         "d": "w36l180w36l180w36l180w36l180w36"
        },
-       "live": null,
+       "live": false,
        "mine": false,
        "why": "Al-Fayha were level at the break in 7 of their 8 away league games this season."
       }
@@ -485,14 +489,14 @@
      "ac": "media/crests/trefelin.png",
      "live": {
       "st": "LIVE",
-      "min": 38,
+      "min": 39,
       "gh": 1,
       "ga": 1,
       "hh": 1,
       "ha": 1,
       "espn": "1576053",
       "src": "API-Football",
-      "at": "2026-12-31T15:10:33"
+      "at": "2026-12-31T15:11:53"
      },
      "picks": [
       {
@@ -27380,5 +27384,5 @@
    "n": "Top10 On"
   }
  ],
- "priv_h": "fd3c14a88ee3"
+ "priv_h": "636a3d2d8821"
 }
