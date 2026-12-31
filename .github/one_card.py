@@ -1,3 +1,16 @@
+# -*- coding: utf-8 -*-
+"""MATCH VISION: ONE CARD EVERYWHERE (Philip 28 Dec 2026, his final pictures FINAL 1, FINAL 2 and 13).
+
+Every post is 1080 x 1080 with the same row: number or tick on the left, the two badges on top of each other, the pick on ONE
+line, 'Home vs Away' under it (never a score), the odds on the right.
+  before()   before the games: the slanted name, the day, the rows, the total odds in the card's own colour (Banker and Single
+             lime, Telegram Bonus blue, VIP gold)
+  vip_won()  every VIP result, won, a part won or lost (28 Dec: 'use our old style', no ash card): black top, gold crown and name, green line, white WON box, full green box at the bottom
+  won()      Banker / Single / Telegram Bonus WON = his old card: coloured bar, big WON, total odds, N IN A ROW, the games in
+             their boxes with the coloured edge
+Pillow only and nothing of the bot (the drawing pen is won_new.Pen), so the laptop and the cloud draw the very same card.
+rows = [(home, away, PICK, odds text, None / True / 'lost' / 'void')]; crest(name) = a picture or None.
+"""
 import math
 import os
 
@@ -9,10 +22,11 @@ LIME, GOLD, BLUE, GREEN, WH, DARK = (223, 255, 79), (233, 196, 110), (42, 171, 2
 G1, ASH, FAINT, TOPB = (22, 163, 74), (142, 142, 147), (100, 100, 106), (12, 12, 14)
 YEL, GRY = (250, 204, 21), (150, 150, 158)
 BLK, SEMI, ITA = N.BLK, N.SEMI, N.ITA
-BADGE = 0.9
-PICK, PICK1, POST1, TEAM, TEAM1 = 30, 32, 35, 20, 23
-TEAMS = .76
-SIZE = 540
+BADGE = 0.9                                           # Philip 28 Dec 21:2x: 'the sizes of the crest is big. Reduce it by 10%'
+PICK, PICK1, POST1, TEAM, TEAM1 = 30, 32, 35, 20, 23              # 28 Dec 22:2x, his word: every text has a limit. The biggest pick (2 games and
+# more, one game) and the biggest team names, the same on every card; the longer the words, the smaller they get
+TEAMS = .76                                           # the team names are never bigger than this part of the pick
+SIZE = 540                                            # the card's own units; the picture is 1080 x 1080
 DROP = ('fc', 'united', 'utd', 'warriors', 'rovers', 'wanderers', 'athletic', 'albion', 'rangers', 'town', 'city', 'club', 'sc')
 
 
@@ -29,11 +43,14 @@ def _num(o):
 
 
 def total_of(rows):
+    """The product of the odds as they were posted ('' when a price is missing)."""
     v = [_num(r[3]) for r in rows]
     return f'{math.prod(v):.2f}' if v and all(v) else ''
 
 
 def short(pick, home, away):
+    """One game with long words: the last common word of a team name goes (Nasarawa United -> Nasarawa), so the words can be big.
+    Never when the two names would look the same or too little is left."""
     def cut(n):
         w = str(n).split()
         return ' '.join(w[:-1]) if len(w) > 1 and w[-1].lower() in DROP and len(' '.join(w[:-1])) >= 4 else str(n)
@@ -47,6 +64,7 @@ def short(pick, home, away):
 
 
 def _crown(p, x, y, s, col):
+    """The crown of the VIP win: three balls and a foot."""
     K = p.K
     p.d.polygon([((x + a * s) * K, (y + b * s) * K) for a, b in
                  ((.12, .62), (.02, .20), (.30, .46), (.50, .04), (.70, .46), (.98, .20), (.88, .62))], fill=col)
@@ -69,12 +87,13 @@ def _cross(p, x, cy, size, col=ASH):
 
 
 def _row(p, r, i, y, h, own, winc, pick_col, crest, n):
+    """One game of the open rows (before the games, VIP win, lost)."""
     home, away, pick, odds, res = r
     cy, one, x, k = y + h / 2, n == 1, 24, min(1.0, h / 84.0)
     full = (home, away)
     if one:
         pick, home, away = short(pick, home, away)
-        one = p.tw(pick, BLK, 21, -.5) <= 283
+        one = p.tw(pick, BLK, 21, -.5) <= 283         # very long words: the smaller badges of the other cards, so the words stay big
     tk = 40 if one else 33 * max(.86, k)
     if res is None:
         z = 33 if one else 27 * max(.9, k)
@@ -92,11 +111,11 @@ def _row(p, r, i, y, h, own, winc, pick_col, crest, n):
     p.text(516, y, h, odds, BLK, oz, ASH if res in ('lost', 'void') else winc if res else pick_col, -.6, right=True)
     mw = 516 - p.tw(odds, BLK, oz, -.6) - 12 - tx
     vs = f'{home} vs {away}'
-    ps = p.fit(pick, BLK, (PICK1 if res else POST1) if one else PICK * max(.84, k), -.5, mw)
+    ps = p.fit(pick, BLK, (PICK1 if res else POST1) if one else PICK * max(.84, k), -.5, mw)      # the post before the game: bigger (his word)
     ss = min(p.fit(vs, SEMI, TEAM1 if one else TEAM * max(.84, k), 0, mw), ps * TEAMS)
     a, b = ps * 1.25, ss * 1.4
     t = cy - (a + b) / 2
-    p.text(tx, t, b, vs, SEMI, ss, (90, 90, 96) if res == 'lost' else N.SUB)
+    p.text(tx, t, b, vs, SEMI, ss, (90, 90, 96) if res == 'lost' else N.SUB)   # S14.480 (Philip 29 Dec): the teams on top, the pick under them
     p.text(tx, t + b, a, pick, BLK, ps, FAINT if res == 'lost' else WH, -.5)
 
 
@@ -115,6 +134,7 @@ def _mv(p):
 
 
 def before(title, date, rows, crest, fonts, box=None, lost=False):
+    """Before the games (number, odds), or lost=True: the ash card with ticks and crosses. box = (label, value) of the bottom."""
     kind, n = kind_of(title), len(rows)
     top, tc = (GOLD, DARK) if kind == 'crown' else (BLUE, WH) if kind == 'tg' else (LIME, DARK)
     own, winc = top, BLUE if kind == 'tg' else GREEN
@@ -147,7 +167,7 @@ def before(title, date, rows, crest, fonts, box=None, lost=False):
     _rows(p, rows, bar + 50, own, winc, BLUE if kind == 'tg' else GOLD, crest)
     lab, val = box or ('TOTAL ODDS', total_of(rows))
     y, h, r, k = 440, 56, 13, 516 - p.tw(val, BLK, 31, -.6) - 46
-    p.box(24, y, 516, y + h, r, top)
+    p.box(24, y, 516, y + h, r, top)                  # the slanted total: the card's own colour behind the number
     full, cut = Image.new('L', p.im.size, 0), Image.new('L', p.im.size, 0)
     ImageDraw.Draw(full).rounded_rectangle((24 * K, y * K, 516 * K - 1, (y + h) * K - 1), radius=r * K, fill=255)
     ImageDraw.Draw(cut).polygon([(0, 0), ((k + 14) * K, 0), ((k + 14) * K, y * K), ((k - 14) * K, (y + h) * K), (0, (y + h) * K)], fill=255)
@@ -160,6 +180,7 @@ def before(title, date, rows, crest, fonts, box=None, lost=False):
 
 
 def vip_won(title, date, rows, crest, fonts, pill='WON', box=None):
+    """A VIP win, all or a part of the games ('3/5 WON')."""
     p, bar = N.Pen(SIZE, SIZE, fonts), 90
     K = p.K
     p.d.rectangle((0, 0, SIZE * K, bar * K - 1), fill=TOPB)
@@ -185,6 +206,7 @@ def won_title(title):
 
 
 def _tray(im, F, n, cy, fill, tc):
+    """The 'N IN A ROW' box with its glow, right of the big WON."""
     W = im.width
     k = W / 1080.0
     x1, w, h = W - 56 * k, 236 * k, 156 * k
@@ -200,12 +222,13 @@ def _tray(im, F, n, cy, fill, tc):
 
 
 def won(rows, title, total, crest, fonts, blue=False, streak=0, date='', mark=None):
+    """Banker / Single Of The Day / Telegram Bonus WON: his old card with the new rows. One game = everything in the middle."""
     title, n = won_title(title), max(1, len(rows))
     streak = int(streak or 0) if int(streak or 0) >= 2 else 0
     ac, bar, tc, oc = (BLUE, BLUE, WH, BLUE) if blue else (GREEN, G1, YEL, YEL)
     p = N.Pen(SIZE, SIZE, fonts)
-    K, k = p.K, p.K / 2.0
-    gl = Image.new('RGB', (270, 270), (0, 0, 0))
+    K, k = p.K, p.K / 2.0                             # k = dots of the big picture per dot of 1080
+    gl = Image.new('RGB', (270, 270), (0, 0, 0))      # the soft light behind WON (small, then made big: the same and fast)
     ImageDraw.Draw(gl).ellipse((17, 15, 253, 130), fill=(11, 44, 62) if blue else (52, 59, 11))
     gl = gl.filter(ImageFilter.GaussianBlur(37.5)).resize(p.im.size, Image.BICUBIC)
     im = ImageChops.add(Image.new('RGB', p.im.size, (4, 4, 6)), gl)
@@ -229,7 +252,7 @@ def won(rows, title, total, crest, fonts, blue=False, streak=0, date='', mark=No
     d.text((tx * k, 59 * k), title, font=F(z * k), fill=WH, anchor='lm')
     d.rounded_rectangle((x0, 24 * k, W - 56 * k, 94 * k), radius=35 * k, fill=WH)
     d.text((x0 + 30 * k + tw / 2, 59 * k), 'WON', font=fw, fill=bar, anchor='mm')
-    hx, dy = W / 2 - (120 * k if streak else 0), 79 if n == 1 else 0
+    hx, dy = W / 2 - (120 * k if streak else 0), 79 if n == 1 else 0      # one game: WON, the total and the game stand in the middle
     d.text((hx, (148 + dy) * k), str(date or ''), font=F(24 * k), fill=GRY, anchor='mm')
     d.text((hx, (262 + dy) * k), 'WON', font=F(205 * k), fill=ac, anchor='mm')
     d.text((hx, (412 + dy) * k), f'{_num(total):.2f} TOTAL ODDS', font=F(46 * k), fill=tc, anchor='mm')
@@ -266,11 +289,12 @@ def won(rows, title, total, crest, fonts, blue=False, streak=0, date='', mark=No
         ss = min(p.fit(vs, SEMI, ss0, 0, mw), ps * TEAMS)
         a, b = ps * 1.25, ss * 1.4
         t = cy - (a + b) / 2
-        p.text(x, t, b, vs, SEMI, ss, N.SUB)
+        p.text(x, t, b, vs, SEMI, ss, N.SUB)               # S14.480: the teams on top, the pick under them
         p.text(x, t + b, a, pick, BLK, ps, WH, -.5)
     return p.out()
 
 
 def mark_of(*places):
+    """The MV mark picture, from the first place that has it."""
     f = next((q for q in places if q and os.path.isfile(q)), None)
     return Image.open(f) if f else None
