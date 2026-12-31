@@ -19,7 +19,7 @@ window.setInterval=function(fn,ms,...a){if(typeof fn!=='function'||!(ms>=500))re
 <link rel="manifest" href="manifest-members.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<title>Match Vision VIP 5.13</title>
+<title>Match Vision VIP 5.14</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -1230,7 +1230,7 @@ html body .mg5 .cpill.cf-g,html body .cpill.cf-g{color:#22C55E!important;border-
 html body .mg5 .cpill.cf-l,html body .cpill.cf-l{color:#DFFB51!important;border-color:rgba(223,251,81,.55)!important;background:rgba(223,251,81,.12)!important}
 html body .mg5 .cpill.cf-y,html body .cpill.cf-y{color:#FACC15!important;border-color:rgba(250,204,21,.5)!important;background:rgba(250,204,21,.12)!important}
 html body .mg5 .cpill.cf-r,html body .cpill.cf-r{color:#F97316!important;border-color:rgba(249,115,22,.55)!important;background:rgba(249,115,22,.12)!important}</style>
-<script>window.MV_VER="5.13";try{document.documentElement.classList.toggle("crd",localStorage.getItem("mvCardLook")!=="Original");}catch(e){document.documentElement.classList.add("crd");}</script>
+<script>window.MV_VER="5.14";try{document.documentElement.classList.toggle("crd",localStorage.getItem("mvCardLook")!=="Original");}catch(e){document.documentElement.classList.add("crd");}</script>
 <script> 
 (function(){var R={};try{R=JSON.parse(localStorage.getItem('mvPicR')||'{}')||{};}catch(e){}var key=function(s){return String(s||'').split('?')[0].slice(-160);};
 function put(im){try{var r=R[key(im.getAttribute('src'))];if(r&&!im.style.aspectRatio)im.style.aspectRatio=r;}catch(e){}}var sv=0;
@@ -1441,7 +1441,7 @@ try{if(!localStorage.getItem('mv_mem_moved')){for(const k of Object.keys(localSt
 
 
 
-const VERSION='5.13';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '5.13' (the laptop reads this line for its "APP UPDATED" message)
+const VERSION='5.14';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '5.14' (the laptop reads this line for its "APP UPDATED" message)
 try{document.getElementById('tver').textContent='v'+VERSION;}catch(e){}
 
 function tpOn(){try{const x=((typeof feed!=='undefined'&&feed&&feed.settings)||[]).find(s=>s.k==='TOPPICKS_ALL_ON');return !x||x.v!==false;}catch(e){return true;}}
@@ -2760,6 +2760,23 @@ setInterval(()=>{if(document.visibilityState==='visible')liveTick(false);},windo
 setInterval(()=>{if(document.visibilityState==='visible')loadFeed(true);},120000);
 setInterval(()=>{try{renderHeader();}catch(e){}if(document.visibilityState==='visible'&&tab==='home'&&!subRender&&!$('sheet').classList.contains('open'))renderHome(true);},60000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){loadFeed(true);liveTick(true);}});
+/* S14.555 (31 Dec): the app stays open on a phone for days: it looks for the new version by itself, when it comes to the front and every 10 minutes */
+let naAt=0,naTap=0,naBusy=false;
+['pointerdown','touchmove','keydown'].forEach(n=>addEventListener(n,()=>{naTap=Date.now();},{passive:true,capture:true}));
+async function newApp(now){
+  if(naBusy||document.visibilityState!=='visible'||navigator.onLine===false||(!now&&Date.now()-naAt<120000))return;naBusy=true;naAt=Date.now();let wait=false;
+  try{const get=async f=>{const r=await fetch('https://kwabenaphill.github.io/matchvision-app/'+f+'?full='+Date.now(),{cache:'no-store'});return r.ok?r.text():'';};
+    const v=((await get('sw.js')).match(/const VERSION = '([\d.]+)'/)||[])[1],a=String(v||0).split('.').map(Number),b=VERSION.split('.').map(Number);
+    if(!v||((a[0]-b[0])||((a[1]||0)-(b[1]||0)))<=0)return;
+    const old=JSON.parse(sessionStorage.getItem('mv_new_app')||'{}'),n=old.v===v?old.n:0;if(n>2)return;
+    const h=await get('members.html');if(!h.includes("APP_VERSION = '"+v+"'"))return;   /* GitHub gives the old page for a minute: asked again later */
+    wait=true;const t=setInterval(go,1000);document.addEventListener('visibilitychange',go);
+    function go(){const e=document.activeElement,free=document.visibilityState==='hidden'||(!$('sheet').classList.contains('open')&&!(e&&/INPUT|TEXTAREA|SELECT/.test(e.tagName))&&Date.now()-naTap>12000);
+      if(!free)return;clearInterval(t);document.removeEventListener('visibilitychange',go);sessionStorage.setItem('mv_new_app',JSON.stringify({v,n:n+1,tab,at:Date.now()}));location.reload();}
+    go();
+  }catch(e){}finally{naBusy=wait;}}
+document.addEventListener('visibilitychange',()=>newApp());setInterval(()=>newApp(),600000);setTimeout(()=>newApp(),4000);
+try{const o=JSON.parse(sessionStorage.getItem('mv_new_app')||'{}');if(o.tab&&Date.now()-o.at<30000){o.at=0;sessionStorage.setItem('mv_new_app',JSON.stringify(o));if(o.tab!=='home')setTimeout(()=>showTab(o.tab),1200);}}catch(e){}   /* the same page as before */
 window.addEventListener('online',()=>{loadFeed(true);liveTick(true);});
 
 
