@@ -19,7 +19,7 @@ window.setInterval=function(fn,ms,...a){if(typeof fn!=='function'||!(ms>=500))re
 <link rel="manifest" href="manifest-members.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<title>Match Vision VIP 5.15</title>
+<title>Match Vision VIP 5.16</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -1230,7 +1230,7 @@ html body .mg5 .cpill.cf-g,html body .cpill.cf-g{color:#22C55E!important;border-
 html body .mg5 .cpill.cf-l,html body .cpill.cf-l{color:#DFFB51!important;border-color:rgba(223,251,81,.55)!important;background:rgba(223,251,81,.12)!important}
 html body .mg5 .cpill.cf-y,html body .cpill.cf-y{color:#FACC15!important;border-color:rgba(250,204,21,.5)!important;background:rgba(250,204,21,.12)!important}
 html body .mg5 .cpill.cf-r,html body .cpill.cf-r{color:#F97316!important;border-color:rgba(249,115,22,.55)!important;background:rgba(249,115,22,.12)!important}</style>
-<script>window.MV_VER="5.15";try{document.documentElement.classList.toggle("crd",localStorage.getItem("mvCardLook")!=="Original");}catch(e){document.documentElement.classList.add("crd");}</script>
+<script>window.MV_VER="5.16";try{document.documentElement.classList.toggle("crd",localStorage.getItem("mvCardLook")!=="Original");}catch(e){document.documentElement.classList.add("crd");}</script>
 <script> 
 (function(){var R={};try{R=JSON.parse(localStorage.getItem('mvPicR')||'{}')||{};}catch(e){}var key=function(s){return String(s||'').split('?')[0].slice(-160);};
 function put(im){try{var r=R[key(im.getAttribute('src'))];if(r&&!im.style.aspectRatio)im.style.aspectRatio=r;}catch(e){}}var sv=0;
@@ -1441,7 +1441,7 @@ try{if(!localStorage.getItem('mv_mem_moved')){for(const k of Object.keys(localSt
 
 
 
-const VERSION='5.15';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '5.15' (the laptop reads this line for its "APP UPDATED" message)
+const VERSION='5.16';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '5.16' (the laptop reads this line for its "APP UPDATED" message)
 try{document.getElementById('tver').textContent='v'+VERSION;}catch(e){}
 
 function tpOn(){try{const x=((typeof feed!=='undefined'&&feed&&feed.settings)||[]).find(s=>s.k==='TOPPICKS_ALL_ON');return !x||x.v!==false;}catch(e){return true;}}
@@ -3435,18 +3435,30 @@ const _m8re=renderElite;renderElite=function(){const el=$('p-elite');if(!feed||!
 
 let mvSrDraw=null;const MVS_IC='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#DFFF4F" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>';
 const MVS_BTN='<button class="mvlb-s" type="button">'+MVS_IC+'Search</button>';
-(function(){const N=s=>' '+String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9.&+-]+/g,' ').trim();
- const PT=t=>N(t)+(/btts/i.test(t)?' both teams to score':/both teams to score/i.test(t)?' btts':'');
- const has=(h,W)=>W.every(w=>h.includes(' '+w));
+(function(){
  const CW=/^(fc|afc|sc|ac|cf|cd|fk|sk|bk|sv|as|ss|us|kv|ud|if)$/;    /* club letters are not the start of a name */
- const NT=n=>[...new Set([n,shortTeam(n),window.mvOne?mvOne(n):n].map(x=>N(x).trim().split(' ').filter((w,i,a)=>a.length<2||!CW.test(w)).join(' ')))].map(x=>' '+x+' ').join('|');
  let bar=null,box=null,last='';const MAX=60;
- function find(q){const W=N(q).trim().split(' ').filter(Boolean);if(!W.length)return null;const t=todayKey(),out=[];
-  /* S14.509: only the games of today; one letter is enough (then only teams, a league or a pick when no team starts with it); the best match first */
-  const d=todayDay();if(!d)return out;const one=W.join('').length<2,q1=' '+W.join(' ');
-  for(const m of (d.matches||[])){if((m.date||d.date)!==t&&d.date!==t)continue;const P=m.picks||[],T=[m.home,m.away].map(n=>NT(n)),tm=T.join(''),base=tm+N(m.league);
-   const r=T.some(x=>x.startsWith(q1)||x.includes('|'+q1))?0:has(tm,W)?1:has(base,W)?2:3;let i=r<3?0:P.findIndex(p=>has(base+PT(p.text),W));if(i<0)continue;
-   const L=liveOf(m,d),f=!!(L&&['FT','AET','PEN','PST','CANC','ABD'].includes(L.st));out.push({d,m,i,r,f});}
+ /* audit 40 (1 Jan 2027): every word alone; GG, NG, DNB, 1X, X2, "over 1,5", "15:00", "westham", "utd"; then one or two wrong letters; then a game with one of the teams */
+ const SY={gg:'btts yes',ng:'btts no',dnb:'draw no bet',o:'over',u:'under',utd:'united',man:'manchester',dc:'dblchance',wins:'win',tie:'draw',spurs:'tottenham',wolverhampton:'wolves',barca:'barcelona',nottm:'nottingham'},SKIP=/^(vs?|versus|and|the|to|game|match|today|&|-|\+|\.)$/;
+ const Z=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/(\d),(\d)/g,'$1.$2').replace(/\b(over|under|o|u)\s*(\d)/g,'$1 $2').replace(/[^a-z0-9.:+]+/g,' ').split(' ').map(w=>w.replace(/^[.:]+|[.:]+$/g,'')).filter(Boolean);
+ const Y=L=>L.flatMap((w,i)=>!(w in SY)||(/^(o|u)$/.test(w)&&!/^\d/.test(L[i+1]||''))||(w==='man'&&L.length<2)?[w]:SY[w].split(' ')).filter(w=>w&&!SKIP.test(w));
+ const TT=n=>{const a=[n,shortTeam(n),window.mvOne?mvOne(n):n].map(Z);return {w:[...new Set(a.flatMap(x=>[...x,...Y(x)]))],j:[...new Set(a.flatMap(x=>[x.join(''),x.filter(w=>!CW.test(w)).join('')]))]};};
+ const PW=(p,m)=>{const t=String(p.text||''),x=Z(t),l=' '+x.join(' ')+' ',A=(c,...w)=>{if(c)x.push(...w);};
+  A(/ btts | both teams to score /.test(l),'btts','both','teams','score',/ no /.test(l)?'no':'yes');A(/ or draw /.test(l),'dblchance','double','chance',T1(t,m.home)?'1x':'x2');A(/ 1st half /.test(l),'first','ht');A(/ 2nd half /.test(l),'second');
+  if(p.odds)x.push(Number(p.odds).toFixed(2));return [...x,...Y(x)];};
+ const T1=(t,h)=>{const a=TT(h).w.filter(w=>w.length>2),b=Z(t);return b.some(w=>a.includes(w));};
+ const ED=(a,b,k)=>{if(Math.abs(a.length-b.length)>k)return 9;let p=[...Array(b.length+1).keys()],q=null;for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++){c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));if(q&&i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])c[j]=Math.min(c[j],q[j-2]+1);}q=p;p=c;}return p[b.length];};
+ const near=(w,t)=>{if(w.length<4||/\d/.test(w)||t.length<4)return false;const k=w.length>7?2:1;return [t,t.slice(0,w.length),t.slice(0,w.length+1)].some(x=>ED(w,x,k)<=k);};
+ const hit=(w,L,f)=>L.some(t=>t.startsWith(w)||(f&&near(w,t)));
+ function find(q){const W=Y(Z(q));if(!W.length)return Z(q).length?[]:null;const t=todayKey(),out=[];
+  const d=todayDay();if(!d)return out;const one=W.join('').length<2,J=W.join('');
+  const G=(d.matches||[]).filter(m=>(m.date||d.date)===t||d.date===t).map(m=>{const k=koDate(m,d),p2=n=>String(n).padStart(2,'0'),tm=k?[p2(k.getHours())+':'+p2(k.getMinutes()),k.getHours()+':'+p2(k.getMinutes()),((k.getHours()+11)%12+1)+':'+p2(k.getMinutes())]:[];
+   return {m,A:[TT(m.home),TT(m.away)],lg:[...Z(m.league),...Y(Z(m.league)),...tm],P:(m.picks||[]).map(p=>PW(p,m))};});
+  const go=f=>{for(const g of G){const tw=w=>g.A.some(a=>hit(w,a.w,f)||(w.length>3&&a.j.some(x=>x.includes(w)))),bs=w=>tw(w)||hit(w,g.lg,f);
+    const r=g.A.some(a=>a.j.some(x=>x.startsWith(J)))?0:W.every(tw)?1:W.every(bs)?2:3;let i=r<3?0:g.P.findIndex(p=>W.every(w=>bs(w)||hit(w,p,f)));if(i<0)continue;
+    const L=liveOf(g.m,d),e=!!(L&&['FT','AET','PEN','PST','CANC','ABD'].includes(L.st));out.push({d,m:g.m,i,r,f:e});}};
+  go(false);if(!out.length&&!one)go(true);
+  if(!out.length&&W.length>1)for(const g of G){if(!W.some(w=>w.length>3&&!/\d/.test(w)&&g.A.some(a=>hit(w,a.w.filter(x=>!/^(united|city|town|county)$/.test(x)),true))))continue;const L=liveOf(g.m,d);out.push({d,m:g.m,i:0,r:4,f:!!(L&&['FT','AET','PEN','PST','CANC','ABD'].includes(L.st))});}
   const b=one&&out.some(x=>x.r<2)?out.filter(x=>x.r<2):out;return b.sort((x,y)=>x.r-y.r||x.f-y.f||String(x.m.kickoff||'').localeCompare(String(y.m.kickoff||'')));}
  function row(x){const {d,m,i}=x,p=(m.picks||[])[i],L=liveOf(m,d),sc=L&&L.gh!=null&&L.st!=='NS';
   return `<button type="button" class="mvs-r" data-sd="${esc(d.date)}" data-sn="${esc(m.n)}"><span class="mvs-h"><span>${esc(m.league||'')}</span>${statePill(L,m,p?pickState(p,i,m,d,L):null)}</span>
