@@ -176,9 +176,9 @@ def vip_won(title, date, rows, crest, fonts, pill='WON', box=None, minus=False):
     K = p.K
     p.d.rectangle((0, 0, SIZE * K, bar * K - 1), fill=TOPB)
     t = p.tw(pill, BLK, 27, -.5) + 34
-    p.box(516 - t, 21, 516, bar - 24, 11, WH)
-    p.text(516 - t + 17, 20, bar - 45, pill, BLK, 27, G1, -.5)
-    p.d.rectangle((0, (bar - 3) * K, SIZE * K, bar * K - 1), fill=G1)
+    p.box(516 - t, 21, 516, bar - 24, 11, (209, 209, 214) if minus else WH)
+    p.text(516 - t + 17, 20, bar - 45, pill, BLK, 27, (72, 72, 77) if minus else G1, -.5)
+    p.d.rectangle((0, (bar - 3) * K, SIZE * K, bar * K - 1), fill=(74, 74, 79) if minus else G1)
     _crown(p, 23, 26, 44, GOLD)
     p.text(78, 0, bar - 3, title, BLK, p.fit(title, BLK, 37, -.8, 516 - t - 90), GOLD, -.8)
     p.text(24, bar + 9, 34, date, BLK, 19, ASH)
