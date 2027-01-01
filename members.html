@@ -19,7 +19,7 @@ window.setInterval=function(fn,ms,...a){if(typeof fn!=='function'||!(ms>=500))re
 <link rel="manifest" href="manifest-members.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<title>Match Vision VIP 5.14</title>
+<title>Match Vision VIP 5.15</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -1230,7 +1230,7 @@ html body .mg5 .cpill.cf-g,html body .cpill.cf-g{color:#22C55E!important;border-
 html body .mg5 .cpill.cf-l,html body .cpill.cf-l{color:#DFFB51!important;border-color:rgba(223,251,81,.55)!important;background:rgba(223,251,81,.12)!important}
 html body .mg5 .cpill.cf-y,html body .cpill.cf-y{color:#FACC15!important;border-color:rgba(250,204,21,.5)!important;background:rgba(250,204,21,.12)!important}
 html body .mg5 .cpill.cf-r,html body .cpill.cf-r{color:#F97316!important;border-color:rgba(249,115,22,.55)!important;background:rgba(249,115,22,.12)!important}</style>
-<script>window.MV_VER="5.14";try{document.documentElement.classList.toggle("crd",localStorage.getItem("mvCardLook")!=="Original");}catch(e){document.documentElement.classList.add("crd");}</script>
+<script>window.MV_VER="5.15";try{document.documentElement.classList.toggle("crd",localStorage.getItem("mvCardLook")!=="Original");}catch(e){document.documentElement.classList.add("crd");}</script>
 <script> 
 (function(){var R={};try{R=JSON.parse(localStorage.getItem('mvPicR')||'{}')||{};}catch(e){}var key=function(s){return String(s||'').split('?')[0].slice(-160);};
 function put(im){try{var r=R[key(im.getAttribute('src'))];if(r&&!im.style.aspectRatio)im.style.aspectRatio=r;}catch(e){}}var sv=0;
@@ -1441,7 +1441,7 @@ try{if(!localStorage.getItem('mv_mem_moved')){for(const k of Object.keys(localSt
 
 
 
-const VERSION='5.14';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '5.14' (the laptop reads this line for its "APP UPDATED" message)
+const VERSION='5.15';try{if(!localStorage.getItem('mv341cs')){localStorage.setItem('mv341cs','1');setTimeout(()=>{try{if(typeof SET!=='undefined'&&(!SET.csStyle||SET.csStyle==='gold')){SET.csStyle='mv';if(typeof saveSet==='function')saveSet();}}catch(e){}},500);}}catch(e){}   // APP_VERSION = '5.15' (the laptop reads this line for its "APP UPDATED" message)
 try{document.getElementById('tver').textContent='v'+VERSION;}catch(e){}
 
 function tpOn(){try{const x=((typeof feed!=='undefined'&&feed&&feed.settings)||[]).find(s=>s.k==='TOPPICKS_ALL_ON');return !x||x.v!==false;}catch(e){return true;}}
@@ -1486,7 +1486,7 @@ const savePosted=()=>{const keep=addDays(todayKey(),-21);for(const k of Object.k
 let feed=null,source='',prem=null,premErr='',lastLoad=0,premLate=false;    const vipDay=()=>((prem&&prem.days)||[]).reduce((a,d)=>d.date>a?d.date:a,'');const vipOld=()=>{const n=new Date(),h=n.getUTCHours();return !!prem&&prem.__h==='member'&&h>0&&h<12&&vipDay()<n.toISOString().slice(0,10);};    
  
 function mvTgId(){try{const W=window.Telegram&&Telegram.WebApp;const a=String(W&&W.initDataUnsafe&&W.initDataUnsafe.user&&W.initDataUnsafe.user.id||'');if(a)return a;const h=new URLSearchParams(location.hash.slice(1)).get('tgWebAppData');const u=h?JSON.parse(new URLSearchParams(h).get('user')||'null'):null;return u&&u.id?String(u.id):'';}catch(e){return '';}}    
-function mvSavedPrem(){try{const u=mvTgId();const m=JSON.parse(localStorage.getItem('mvMem')||'null');const s=JSON.parse(localStorage.getItem('mvPremS')||'null');if(u&&m&&String(m.id)===u&&Date.now()-(+m.at||0)<7*864e5&&s&&String(s.id)===u&&s.b&&s.b.days){const b=s.b;b.__h='member';return b;}}catch(e){}return null;}
+function mvSavedPrem(){try{const u=mvTgId();const m=JSON.parse(localStorage.getItem('mvMem')||'null');const s=JSON.parse(localStorage.getItem('mvPremS')||'null');if(u&&m&&String(m.id)===u&&Date.now()-(+m.at||0)<7*864e5&&s&&String(s.id)===u&&s.b&&s.b.days){const b=noRo(s.b);b.__h='member';return b;}}catch(e){}return null;}
 
 
 function fetchT(url,opt,ms){if(typeof url==='string'&&url.indexOf(MV_API+'/api/')===0&&!/\/api\/(check|pub)/.test(url)&&(!(MVH()||{})['X-Init-Data']||window.__mvShut))return Promise.resolve(new Response('{"ok":false,"member":false}',{status:403,headers:{'Content-Type':'application/json'}}));    const c=new AbortController();const tm=setTimeout(()=>c.abort(),ms||20000);return fetch(url,Object.assign({},opt||{},{signal:c.signal})).finally(()=>clearTimeout(tm));}
@@ -1520,7 +1520,8 @@ const media=p=>p?(/^https?:/.test(p)?p:p.replace(/^\.?\//,'')):'';
 
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 function cat(a,b){const r=new Uint8Array(a.length+b.length);r.set(a);r.set(b,a.length);return r;}
-async function unlockPremium(quiet){premErr='';try{if(window.__mvTgP)await window.__mvTgP;const r=await fetchT(MV_API+'/api/vip?t='+Date.now(),{headers:MVH(),cache:'no-store'},12000); if(r.ok){const b=await r.json();if(b&&b.days){premLate=false;prem=b;prem.__h='member';try{const u=mvTgId();if(u)localStorage.setItem('mvPremS',JSON.stringify({id:u,b:b}));}catch(_){}return true;}}else if(r.status>=500||r.status===429)throw new Error(r.status);premLate=false;}catch(e){premLate=true;const _p=mvSavedPrem();if(_p){if(!prem||prem.__h!=='member')prem=_p;return false;}premErr='wait';  }prem=null;return false;}
+function noRo(b){/* S14.563 (Philip 1 Jan 2027): no more Rollover, from 2 January it is not shown anywhere */if(b&&new Date().toISOString().slice(0,10)>='2027-01-02')(b.days||[]).forEach(d=>{delete d.rollover;});return b;}
+async function unlockPremium(quiet){premErr='';try{if(window.__mvTgP)await window.__mvTgP;const r=await fetchT(MV_API+'/api/vip?t='+Date.now(),{headers:MVH(),cache:'no-store'},12000); if(r.ok){const b=await r.json();if(b&&b.days){premLate=false;prem=noRo(b);prem.__h='member';try{const u=mvTgId();if(u)localStorage.setItem('mvPremS',JSON.stringify({id:u,b:b}));}catch(_){}return true;}}else if(r.status>=500||r.status===429)throw new Error(r.status);premLate=false;}catch(e){premLate=true;const _p=mvSavedPrem();if(_p){if(!prem||prem.__h!=='member')prem=_p;return false;}premErr='wait';  }prem=null;return false;}
 
 
 
