@@ -1,6 +1,6 @@
 {
  "app": "Match Vision",
- "updated": "2027-01-01T16:57:54",
+ "updated": "2027-01-01T17:00:01",
  "builder": {
   "busy": false,
   "step": "Finished: 2027-01-01 Friday",
@@ -101,15 +101,19 @@
      "hc": "media/crests/bristol-city.png",
      "ac": "media/crests/west-ham-united.png",
      "live": {
-      "st": "LIVE",
-      "min": 90,
+      "st": "FT",
+      "min": null,
       "gh": 1,
       "ga": 2,
       "hh": 0,
       "ha": 1,
       "espn": "1563372",
       "src": "API-Football",
-      "at": "2027-01-01T16:47:28"
+      "at": "2027-01-01T16:58:26",
+      "corners": 8,
+      "cards": 1,
+      "dtries": 1,
+      "done_details": true
      },
      "picks": [
       {
@@ -121,7 +125,7 @@
         "s": "a",
         "v": 0.5
        },
-       "live": null,
+       "live": true,
        "mine": false,
        "why": "Bristol City conceded in eight straight home league games while West Ham scored in eleven of twelve away."
       },
@@ -133,7 +137,7 @@
         "t": "win",
         "s": "a"
        },
-       "live": null,
+       "live": true,
        "mine": false,
        "why": "Bristol City lost seven of eight home league matches while West Ham won away at Southampton and Birmingham."
       },
@@ -146,7 +150,7 @@
         "k": 2,
         "d": "l1w5l2w4l3w3l4w2l5w1l7w5l2w4l3w3l4w2l5w1l7w5l2w4l3w3l4w2l5w1l7w5l2w4l3w3l4w2l5w1l7w5l2w4l3w3l4w2l5w1l7w5l2w4l3w3l4w2l5w1l7w5l2w4l3w3l4w2l5w1l7w5l2w4l3w3l4w2l5w1l7w5l2w4l3w3l4w2l5w1l7w5l2w4l3w3l4w2l5w1l7w5l2w4l3w3l4w2l5w1l7w5l2w4l3w3l4w2l5w1l7w5l2w4l3w3l4w2l5w1l7w5l2w4l3w3l4w2l5w1l7w5l2w4l3w3l4w2l5w1l7w5l2w4l3w3l4w2l5w1l7w5l2w4l3w3l4w2l5w1l7w5l2w4l3w3l4w2l5w1l7w5l2w4l3w3l4w2l5w1l7w5l2w4l3w3l4w2l5w1l7w5l2w4l3w3l4w2l5w1l7w5l2w4l3w3l4w2l5w1l7w5l2w4l3w3l4w2l5w1l7w5l2w4l3w3l4w2l5w1l7w5l2w4l3w3l4w2l5w1l6"
        },
-       "live": null,
+       "live": false,
        "mine": false,
        "why": "West Ham won five of eight away second halves while Bristol City lost five of eight at home."
       }
@@ -548,15 +552,19 @@
      "hc": "media/crests/norwich.png",
      "ac": "media/crests/lincoln.png",
      "live": {
-      "st": "LIVE",
-      "min": 90,
+      "st": "FT",
+      "min": null,
       "gh": 3,
       "ga": 0,
       "hh": 1,
       "ha": 0,
       "espn": "1563377",
       "src": "API-Football",
-      "at": "2027-01-01T16:47:28"
+      "at": "2027-01-01T16:58:26",
+      "corners": 9,
+      "cards": 2,
+      "dtries": 1,
+      "done_details": true
      },
      "picks": [
       {
@@ -568,7 +576,7 @@
         "k": 1,
         "d": "v1l9w1v1l8w2v1l7w3v1l6w4v1l5w5v1l4w6v1l3w7v1l2w8v1l1w9v1"
        },
-       "live": null,
+       "live": true,
        "mine": false,
        "why": "Norwich are unbeaten in ten league games while Lincoln went winless across eight away trips with six defeats."
       },
@@ -581,7 +589,7 @@
         "k": 2,
         "d": "l6w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l1w36l6w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l1w72l6w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l1w108l6w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l1w144l6w1l5w2l4w3l3w4l2w5l1"
        },
-       "live": null,
+       "live": true,
        "mine": false,
        "why": "Norwich won a half in five of six home games; Lincoln lost six of eight away second halves."
       },
@@ -594,7 +602,7 @@
         "k": 1,
         "d": "l20w2l8w3l7w4l6w5l5w6l4w7l3w8l2w9l1"
        },
-       "live": null,
+       "live": true,
        "mine": false,
        "why": "Nine of Norwich's twelve home games reached two goals and Lincoln conceded nineteen across twelve away trips."
       }
@@ -624,15 +632,19 @@
      "hc": "media/crests/southampton.png",
      "ac": "media/crests/cardiff.png",
      "live": {
-      "st": "LIVE",
-      "min": 90,
+      "st": "FT",
+      "min": null,
       "gh": 2,
       "ga": 1,
       "hh": 1,
       "ha": 0,
       "espn": "1563378",
       "src": "API-Football",
-      "at": "2027-01-01T16:47:28"
+      "at": "2027-01-01T16:58:26",
+      "corners": 8,
+      "cards": 4,
+      "dtries": 1,
+      "done_details": true
      },
      "picks": [
       {
@@ -644,7 +656,7 @@
         "o": "o",
         "v": 2.5
        },
-       "live": null,
+       "live": true,
        "mine": false,
        "why": "Nine of twelve Cardiff away games and seven of twelve Southampton home matches reached three total goals."
       },
@@ -657,7 +669,7 @@
         "k": 1,
         "d": "v1l9w1v1l8w2v1l7w3v1l6w4v1l5w5v1l4w6v1l3w7v1l2w8v1l1w9v1"
        },
-       "live": null,
+       "live": true,
        "mine": false,
        "why": "Southampton lost once in twelve home games; Cardiff won twice away and miss suspended Yousef Salech."
       },
@@ -670,7 +682,7 @@
         "k": 2,
         "d": "l1w35l2w4l1w29l3w3l2w4l1w23l4w2l3w3l2w4l1w17l5w1l4w2l3w3l2w4l1w11l2w4l1w29l3w3l2w4l1w23l4w2l3w3l2w4l1w17l5w1l4w2l3w3l2w4l1w11l11w1l4w2l3w3l2w4l1w5l3w3l2w4l1w23l4w2l3w3l2w4l1w17l5w1l4w2l3w3l2w4l1w11l11w1l4w2l3w3l2w4l1w5l17w1l4w2l3w3l2w4l4w2l3w3l2w4l1w17l5w1l4w2l3w3l2w4l1w11l11w1l4w2l3w3l2w4l1w5l17w1l4w2l3w3l2w4l23w1l4w2l3w3l5w1l4w2l3w3l2w4l1w11l11w1l4w2l3w3l2w4l1w5l17w1l4w2l3w3l2w4l23w1l4w2l3w3l29w1l4w2"
        },
-       "live": null,
+       "live": true,
        "mine": false,
        "why": "Six of Southampton's eight home games and all three recent meetings with Cardiff saw more goals after halftime."
       }
@@ -700,15 +712,19 @@
      "hc": "media/crests/swansea.png",
      "ac": "media/crests/charlton.png",
      "live": {
-      "st": "LIVE",
-      "min": 90,
+      "st": "FT",
+      "min": null,
       "gh": 3,
       "ga": 1,
       "hh": 3,
       "ha": 1,
       "espn": "1563379",
       "src": "API-Football",
-      "at": "2027-01-01T16:51:46"
+      "at": "2027-01-01T16:58:26",
+      "corners": 12,
+      "cards": 1,
+      "dtries": 1,
+      "done_details": true
      },
      "picks": [
       {
@@ -720,7 +736,7 @@
         "k": 1,
         "d": "v1l9w1v1l8w2v1l7w3v1l6w4v1l5w5v1l4w6v1l3w7v1l2w8v1l1w9v1"
        },
-       "live": null,
+       "live": true,
        "mine": false,
        "why": "Swansea lost twice in twelve home league games while Charlton lost six of eight winless away league trips."
       },
@@ -733,7 +749,7 @@
         "k": 2,
         "d": "l6w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l1w36l6w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l1w72l6w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l1w108l6w1l5w2l4w3l3w4l2w5l7w1l5w2l4w3l3w4l2w5l1w144l6w1l5w2l4w3l3w4l2w5l1"
        },
-       "live": null,
+       "live": true,
        "mine": false,
        "why": "Charlton lost six of their last eight away league games and five of eight away second halves."
       },
@@ -746,7 +762,7 @@
         "o": "u",
         "v": 3.5
        },
-       "live": null,
+       "live": false,
        "mine": false,
        "why": "Eight of twelve Swansea home games and nine of twelve Charlton away matches stayed under four total goals."
       }
@@ -776,15 +792,19 @@
      "hc": "media/crests/watford.png",
      "ac": "media/crests/qpr.png",
      "live": {
-      "st": "LIVE",
-      "min": 90,
+      "st": "FT",
+      "min": null,
       "gh": 0,
       "ga": 1,
       "hh": 0,
       "ha": 1,
       "espn": "1563380",
       "src": "API-Football",
-      "at": "2027-01-01T16:51:46"
+      "at": "2027-01-01T16:58:26",
+      "corners": 11,
+      "cards": 4,
+      "dtries": 1,
+      "done_details": true
      },
      "picks": [
       {
@@ -796,7 +816,7 @@
         "s": "a",
         "v": 0.5
        },
-       "live": null,
+       "live": true,
        "mine": false,
        "why": "QPR scored in nine of twelve away league games while Watford conceded in eight of twelve at home."
       },
@@ -808,7 +828,7 @@
         "t": "dc",
         "s": "a"
        },
-       "live": null,
+       "live": true,
        "mine": false,
        "why": "QPR went unbeaten in eight of twelve away games while Watford won once across ten league matches."
       },
@@ -821,7 +841,7 @@
         "o": "u",
         "v": 1.5
        },
-       "live": null,
+       "live": true,
        "mine": false,
        "why": "Five of six Watford home games and five of six QPR away matches had under two first-half goals."
       }
@@ -1007,14 +1027,14 @@
      "ac": "media/crests/al-hilal.png",
      "live": {
       "st": "LIVE",
-      "min": 26,
+      "min": 28,
       "gh": 0,
       "ga": 0,
       "hh": 0,
       "ha": 0,
       "espn": "1603122",
       "src": "API-Football",
-      "at": "2027-01-01T16:56:17"
+      "at": "2027-01-01T16:58:26"
      },
      "picks": [
       {
@@ -1400,14 +1420,14 @@
      "ac": "media/crests/doncaster.png",
      "live": {
       "st": "LIVE",
-      "min": 87,
+      "min": 89,
       "gh": 2,
       "ga": 2,
       "hh": 2,
       "ha": 1,
       "espn": "1564501",
       "src": "API-Football",
-      "at": "2027-01-01T16:56:17"
+      "at": "2027-01-01T16:58:26"
      },
      "picks": [
       {
@@ -25525,6 +25545,31 @@
  "bot": "MatchVision707Bot",
  "vip_record": [
   {
+   "date": "2027-01-01",
+   "won": 3,
+   "of": 3,
+   "odds": 3.84,
+   "void": 0,
+   "mode": "singles",
+   "units": 1.7,
+   "fwd": true,
+   "img": "media/vip/c32/2027-01-01-picks-376b23.jpg",
+   "sm": "media/vip/c32/2027-01-01-picks-376b23.webp",
+   "cards": [
+    {
+     "key": "picks",
+     "name": "VIP PICKS",
+     "won": 3,
+     "of": 3,
+     "win": true,
+     "units": 1.7,
+     "img": "media/vip/c32/2027-01-01-picks-376b23.webp"
+    }
+   ],
+   "day": 1.7,
+   "win": true
+  },
+  {
    "date": "2026-12-31",
    "won": 1,
    "of": 1,
@@ -27314,5 +27359,5 @@
    "n": "Top10 On"
   }
  ],
- "priv_h": "c586354d2ae8"
+ "priv_h": "9acdab3c9cb9"
 }
