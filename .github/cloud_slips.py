@@ -69,7 +69,7 @@ def card(sec, res, root, fonts=None):
     rows = [(leg['h'], leg['a'], leg['pick'], leg['odds'], {'won': True}.get(r, r)) for leg, r in two]
     n, won = len(res), len(res) - res.count('lost')
     im = one_card.vip_won(sec['title'], sec['day'], rows, pics.get, fonts or W.FONTS, 'WON' if won == n else f'{won}/{n} WON',
-                          ('TOTAL ODDS', sec['total']) if won == n else ('GAMES WON', f'{won} OF {n}'))
+                          ('TOTAL ODDS', sec['total']) if won == n else (f'{won} OF {n} WON', '\u22121.00 U'), minus=won != n)
     fd, out = tempfile.mkstemp(suffix='.jpg')
     os.close(fd)
     im.convert('RGB').save(out, quality=94)
