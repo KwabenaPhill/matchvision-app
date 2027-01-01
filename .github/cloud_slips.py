@@ -106,6 +106,9 @@ def _channel(day, it, sec, pic, now, tg, lost):
                 it['fwd'] = 'due'
             return
     it['fwd_ids'] = [new]
+    for o in day.get('slip_results') or []:
+        if o is not it and o.pop('join_due', None):
+            o.pop('enc', None)
     day.setdefault('last_post', {})[str(chan)] = now.isoformat(timespec='seconds')
     if sec.get('join'):
         it['join_due'] = new
@@ -126,6 +129,11 @@ def _join(day, it, sec, now, tg):
         print(f'  join words under the slip not sent ({type(ex).__name__}).')
 
 
+def _other_waits(day, it, now):
+    return any(o is not it and o.get('enc') and not o.get('join_due') and o.get('seen') and (not o.get('posted') or o.get('fwd') == 'due') and
+               now < datetime.datetime.fromisoformat(o['seen']) + datetime.timedelta(minutes=60) for o in day.get('slip_results') or [])
+
+
 def run(day, now, root, tg, unlock, lost=lambda ex: False, wait_channel=lambda chat: False, fonts=None):
     changed, cache = False, {}
 
@@ -138,6 +146,8 @@ def run(day, now, root, tg, unlock, lost=lambda ex: False, wait_channel=lambda c
         return cache[d]
     for it in day.get('slip_results') or []:
         if it.get('enc') and it.get('join_due'):
+            if _other_waits(day, it, now):
+                continue
             try:
                 sec = unlock(it['enc'])
                 if not wait_channel(sec['chan']):
