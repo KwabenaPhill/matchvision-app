@@ -248,7 +248,7 @@ def won(rows, title, total, crest, fonts, blue=False, streak=0, date='', mark=No
     d.text((tx * k, 59 * k), title, font=F(z * k), fill=WH, anchor='lm')
     d.rounded_rectangle((x0, 24 * k, W - 56 * k, 94 * k), radius=35 * k, fill=WH)
     d.text((x0 + 30 * k + tw / 2, 59 * k), 'WON', font=fw, fill=bar, anchor='mm')
-    hx, dy = W / 2 - (120 * k if streak else 0), 79 if n == 1 else 0
+    hx, dy = W / 2 - (120 * k if streak else 0), 79 if n == 1 else 8
     d.text((hx, (148 + dy) * k), str(date or ''), font=F(24 * k), fill=GRY, anchor='mm')
     d.text((hx, (262 + dy) * k), 'WON', font=F(205 * k), fill=ac, anchor='mm')
     d.text((hx, (412 + dy) * k), f'{_num(total):.2f} TOTAL ODDS', font=F(46 * k), fill=tc, anchor='mm')
@@ -261,10 +261,12 @@ def won(rows, title, total, crest, fonts, blue=False, streak=0, date='', mark=No
         p.im.paste(m, (int(W / 2 - m.width / 2), int(1002 * k)), m)
     else:
         _mv(p)
-    g = 10 if n < 4 else 6
-    h = 160 if n == 1 else (260 - g * (n - 1)) / n
-    y0, one, q = 281 if n == 1 else 234, n == 1, min(1.0, h / 100.0)
+    g = 8 if n < 4 else 6
+    h = 160 if n == 1 else (250 - g * (n - 1)) / n
+    y0, one, q = 281 if n == 1 else 237, n == 1, min(1.0, h / 100.0)
     tk, s, ps0, ss0, os0 = (36, 56 * BADGE, PICK1, TEAM1, 32) if one else (38 * q, 51 * BADGE * q, PICK * max(.7, q), TEAM * max(.7, q), 34 * max(.7, q))
+    if not one:
+        s = min(s, (h * .86 - 3) / 2)
     for i, (home, away, pick, odds, res) in enumerate(rows):
         yy, hs, as_ = y0 + i * (h + g), home, away
         cy = yy + h / 2
