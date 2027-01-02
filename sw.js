@@ -33,7 +33,7 @@
 
 
 
-const VERSION = '5.18';
+const VERSION = '5.19';
 const CACHE = 'mv-app-' + VERSION;          
 const PICS = 'mv-pics';                      
 const FONTS = 'mv-fonts';                    
